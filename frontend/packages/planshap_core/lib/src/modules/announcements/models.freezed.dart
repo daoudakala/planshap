@@ -940,4 +940,308 @@ $CoordinatesCopyWith<$Res>? get coordinates {
 }
 }
 
+
+/// @nodoc
+mixin _$AnnouncementBusiness {
+
+@JsonKey(readValue: readSelf, includeToJson: false) AnnouncementDetail get detail;@JsonKey(unknownEnumValue: AnnouncementStatus.unknown) AnnouncementStatus get status;/// Motif d'un retrait par la modération.
+ String? get removedReason; int get viewCount; DateTime? get publishedAt; DateTime? get featuredUntil; DateTime get createdAt; DateTime get updatedAt;
+/// Create a copy of AnnouncementBusiness
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$AnnouncementBusinessCopyWith<AnnouncementBusiness> get copyWith => _$AnnouncementBusinessCopyWithImpl<AnnouncementBusiness>(this as AnnouncementBusiness, _$identity);
+
+  /// Serializes this AnnouncementBusiness to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AnnouncementBusiness&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.status, status) || other.status == status)&&(identical(other.removedReason, removedReason) || other.removedReason == removedReason)&&(identical(other.viewCount, viewCount) || other.viewCount == viewCount)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.featuredUntil, featuredUntil) || other.featuredUntil == featuredUntil)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,detail,status,removedReason,viewCount,publishedAt,featuredUntil,createdAt,updatedAt);
+
+@override
+String toString() {
+  return 'AnnouncementBusiness(detail: $detail, status: $status, removedReason: $removedReason, viewCount: $viewCount, publishedAt: $publishedAt, featuredUntil: $featuredUntil, createdAt: $createdAt, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $AnnouncementBusinessCopyWith<$Res>  {
+  factory $AnnouncementBusinessCopyWith(AnnouncementBusiness value, $Res Function(AnnouncementBusiness) _then) = _$AnnouncementBusinessCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(readValue: readSelf, includeToJson: false) AnnouncementDetail detail,@JsonKey(unknownEnumValue: AnnouncementStatus.unknown) AnnouncementStatus status, String? removedReason, int viewCount, DateTime? publishedAt, DateTime? featuredUntil, DateTime createdAt, DateTime updatedAt
+});
+
+
+$AnnouncementDetailCopyWith<$Res> get detail;
+
+}
+/// @nodoc
+class _$AnnouncementBusinessCopyWithImpl<$Res>
+    implements $AnnouncementBusinessCopyWith<$Res> {
+  _$AnnouncementBusinessCopyWithImpl(this._self, this._then);
+
+  final AnnouncementBusiness _self;
+  final $Res Function(AnnouncementBusiness) _then;
+
+/// Create a copy of AnnouncementBusiness
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? detail = null,Object? status = null,Object? removedReason = freezed,Object? viewCount = null,Object? publishedAt = freezed,Object? featuredUntil = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+  return _then(_self.copyWith(
+detail: null == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
+as AnnouncementDetail,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AnnouncementStatus,removedReason: freezed == removedReason ? _self.removedReason : removedReason // ignore: cast_nullable_to_non_nullable
+as String?,viewCount: null == viewCount ? _self.viewCount : viewCount // ignore: cast_nullable_to_non_nullable
+as int,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,featuredUntil: freezed == featuredUntil ? _self.featuredUntil : featuredUntil // ignore: cast_nullable_to_non_nullable
+as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+/// Create a copy of AnnouncementBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AnnouncementDetailCopyWith<$Res> get detail {
+  
+  return $AnnouncementDetailCopyWith<$Res>(_self.detail, (value) {
+    return _then(_self.copyWith(detail: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [AnnouncementBusiness].
+extension AnnouncementBusinessPatterns on AnnouncementBusiness {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _AnnouncementBusiness value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _AnnouncementBusiness() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _AnnouncementBusiness value)  $default,){
+final _that = this;
+switch (_that) {
+case _AnnouncementBusiness():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _AnnouncementBusiness value)?  $default,){
+final _that = this;
+switch (_that) {
+case _AnnouncementBusiness() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  AnnouncementDetail detail, @JsonKey(unknownEnumValue: AnnouncementStatus.unknown)  AnnouncementStatus status,  String? removedReason,  int viewCount,  DateTime? publishedAt,  DateTime? featuredUntil,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _AnnouncementBusiness() when $default != null:
+return $default(_that.detail,_that.status,_that.removedReason,_that.viewCount,_that.publishedAt,_that.featuredUntil,_that.createdAt,_that.updatedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  AnnouncementDetail detail, @JsonKey(unknownEnumValue: AnnouncementStatus.unknown)  AnnouncementStatus status,  String? removedReason,  int viewCount,  DateTime? publishedAt,  DateTime? featuredUntil,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
+switch (_that) {
+case _AnnouncementBusiness():
+return $default(_that.detail,_that.status,_that.removedReason,_that.viewCount,_that.publishedAt,_that.featuredUntil,_that.createdAt,_that.updatedAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: readSelf, includeToJson: false)  AnnouncementDetail detail, @JsonKey(unknownEnumValue: AnnouncementStatus.unknown)  AnnouncementStatus status,  String? removedReason,  int viewCount,  DateTime? publishedAt,  DateTime? featuredUntil,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _AnnouncementBusiness() when $default != null:
+return $default(_that.detail,_that.status,_that.removedReason,_that.viewCount,_that.publishedAt,_that.featuredUntil,_that.createdAt,_that.updatedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _AnnouncementBusiness extends AnnouncementBusiness {
+  const _AnnouncementBusiness({@JsonKey(readValue: readSelf, includeToJson: false) required this.detail, @JsonKey(unknownEnumValue: AnnouncementStatus.unknown) required this.status, this.removedReason, this.viewCount = 0, this.publishedAt, this.featuredUntil, required this.createdAt, required this.updatedAt}): super._();
+  factory _AnnouncementBusiness.fromJson(Map<String, dynamic> json) => _$AnnouncementBusinessFromJson(json);
+
+@override@JsonKey(readValue: readSelf, includeToJson: false) final  AnnouncementDetail detail;
+@override@JsonKey(unknownEnumValue: AnnouncementStatus.unknown) final  AnnouncementStatus status;
+/// Motif d'un retrait par la modération.
+@override final  String? removedReason;
+@override@JsonKey() final  int viewCount;
+@override final  DateTime? publishedAt;
+@override final  DateTime? featuredUntil;
+@override final  DateTime createdAt;
+@override final  DateTime updatedAt;
+
+/// Create a copy of AnnouncementBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$AnnouncementBusinessCopyWith<_AnnouncementBusiness> get copyWith => __$AnnouncementBusinessCopyWithImpl<_AnnouncementBusiness>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$AnnouncementBusinessToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnnouncementBusiness&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.status, status) || other.status == status)&&(identical(other.removedReason, removedReason) || other.removedReason == removedReason)&&(identical(other.viewCount, viewCount) || other.viewCount == viewCount)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.featuredUntil, featuredUntil) || other.featuredUntil == featuredUntil)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,detail,status,removedReason,viewCount,publishedAt,featuredUntil,createdAt,updatedAt);
+
+@override
+String toString() {
+  return 'AnnouncementBusiness(detail: $detail, status: $status, removedReason: $removedReason, viewCount: $viewCount, publishedAt: $publishedAt, featuredUntil: $featuredUntil, createdAt: $createdAt, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$AnnouncementBusinessCopyWith<$Res> implements $AnnouncementBusinessCopyWith<$Res> {
+  factory _$AnnouncementBusinessCopyWith(_AnnouncementBusiness value, $Res Function(_AnnouncementBusiness) _then) = __$AnnouncementBusinessCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(readValue: readSelf, includeToJson: false) AnnouncementDetail detail,@JsonKey(unknownEnumValue: AnnouncementStatus.unknown) AnnouncementStatus status, String? removedReason, int viewCount, DateTime? publishedAt, DateTime? featuredUntil, DateTime createdAt, DateTime updatedAt
+});
+
+
+@override $AnnouncementDetailCopyWith<$Res> get detail;
+
+}
+/// @nodoc
+class __$AnnouncementBusinessCopyWithImpl<$Res>
+    implements _$AnnouncementBusinessCopyWith<$Res> {
+  __$AnnouncementBusinessCopyWithImpl(this._self, this._then);
+
+  final _AnnouncementBusiness _self;
+  final $Res Function(_AnnouncementBusiness) _then;
+
+/// Create a copy of AnnouncementBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? detail = null,Object? status = null,Object? removedReason = freezed,Object? viewCount = null,Object? publishedAt = freezed,Object? featuredUntil = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+  return _then(_AnnouncementBusiness(
+detail: null == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
+as AnnouncementDetail,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as AnnouncementStatus,removedReason: freezed == removedReason ? _self.removedReason : removedReason // ignore: cast_nullable_to_non_nullable
+as String?,viewCount: null == viewCount ? _self.viewCount : viewCount // ignore: cast_nullable_to_non_nullable
+as int,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,featuredUntil: freezed == featuredUntil ? _self.featuredUntil : featuredUntil // ignore: cast_nullable_to_non_nullable
+as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+/// Create a copy of AnnouncementBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$AnnouncementDetailCopyWith<$Res> get detail {
+  
+  return $AnnouncementDetailCopyWith<$Res>(_self.detail, (value) {
+    return _then(_self.copyWith(detail: value));
+  });
+}
+}
+
 // dart format on

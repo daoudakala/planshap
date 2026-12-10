@@ -1523,4 +1523,326 @@ $CoordinatesCopyWith<$Res>? get coordinates {
 }
 }
 
+
+/// @nodoc
+mixin _$SpaceBusiness {
+
+@JsonKey(readValue: readSelf, includeToJson: false) SpaceDetail get detail;/// Identifiants des listes du formulaire (les noms sont dans `detail.summary`).
+ String? get spaceTypeId; String get cityId; String? get communeId; String? get neighborhoodId;@JsonKey(unknownEnumValue: SpaceStatus.unknown) SpaceStatus get status; String? get rejectionReason; int get viewCount;@JsonKey(unknownEnumValue: SpaceManagerRole.unknown) SpaceManagerRole? get myRole; DateTime? get submittedAt; DateTime? get publishedAt; DateTime? get featuredUntil; DateTime get createdAt; DateTime get updatedAt;
+/// Create a copy of SpaceBusiness
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$SpaceBusinessCopyWith<SpaceBusiness> get copyWith => _$SpaceBusinessCopyWithImpl<SpaceBusiness>(this as SpaceBusiness, _$identity);
+
+  /// Serializes this SpaceBusiness to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SpaceBusiness&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.spaceTypeId, spaceTypeId) || other.spaceTypeId == spaceTypeId)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.communeId, communeId) || other.communeId == communeId)&&(identical(other.neighborhoodId, neighborhoodId) || other.neighborhoodId == neighborhoodId)&&(identical(other.status, status) || other.status == status)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&(identical(other.viewCount, viewCount) || other.viewCount == viewCount)&&(identical(other.myRole, myRole) || other.myRole == myRole)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.featuredUntil, featuredUntil) || other.featuredUntil == featuredUntil)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,detail,spaceTypeId,cityId,communeId,neighborhoodId,status,rejectionReason,viewCount,myRole,submittedAt,publishedAt,featuredUntil,createdAt,updatedAt);
+
+@override
+String toString() {
+  return 'SpaceBusiness(detail: $detail, spaceTypeId: $spaceTypeId, cityId: $cityId, communeId: $communeId, neighborhoodId: $neighborhoodId, status: $status, rejectionReason: $rejectionReason, viewCount: $viewCount, myRole: $myRole, submittedAt: $submittedAt, publishedAt: $publishedAt, featuredUntil: $featuredUntil, createdAt: $createdAt, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $SpaceBusinessCopyWith<$Res>  {
+  factory $SpaceBusinessCopyWith(SpaceBusiness value, $Res Function(SpaceBusiness) _then) = _$SpaceBusinessCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(readValue: readSelf, includeToJson: false) SpaceDetail detail, String? spaceTypeId, String cityId, String? communeId, String? neighborhoodId,@JsonKey(unknownEnumValue: SpaceStatus.unknown) SpaceStatus status, String? rejectionReason, int viewCount,@JsonKey(unknownEnumValue: SpaceManagerRole.unknown) SpaceManagerRole? myRole, DateTime? submittedAt, DateTime? publishedAt, DateTime? featuredUntil, DateTime createdAt, DateTime updatedAt
+});
+
+
+$SpaceDetailCopyWith<$Res> get detail;
+
+}
+/// @nodoc
+class _$SpaceBusinessCopyWithImpl<$Res>
+    implements $SpaceBusinessCopyWith<$Res> {
+  _$SpaceBusinessCopyWithImpl(this._self, this._then);
+
+  final SpaceBusiness _self;
+  final $Res Function(SpaceBusiness) _then;
+
+/// Create a copy of SpaceBusiness
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? detail = null,Object? spaceTypeId = freezed,Object? cityId = null,Object? communeId = freezed,Object? neighborhoodId = freezed,Object? status = null,Object? rejectionReason = freezed,Object? viewCount = null,Object? myRole = freezed,Object? submittedAt = freezed,Object? publishedAt = freezed,Object? featuredUntil = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+  return _then(_self.copyWith(
+detail: null == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
+as SpaceDetail,spaceTypeId: freezed == spaceTypeId ? _self.spaceTypeId : spaceTypeId // ignore: cast_nullable_to_non_nullable
+as String?,cityId: null == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
+as String,communeId: freezed == communeId ? _self.communeId : communeId // ignore: cast_nullable_to_non_nullable
+as String?,neighborhoodId: freezed == neighborhoodId ? _self.neighborhoodId : neighborhoodId // ignore: cast_nullable_to_non_nullable
+as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as SpaceStatus,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
+as String?,viewCount: null == viewCount ? _self.viewCount : viewCount // ignore: cast_nullable_to_non_nullable
+as int,myRole: freezed == myRole ? _self.myRole : myRole // ignore: cast_nullable_to_non_nullable
+as SpaceManagerRole?,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,featuredUntil: freezed == featuredUntil ? _self.featuredUntil : featuredUntil // ignore: cast_nullable_to_non_nullable
+as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+/// Create a copy of SpaceBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SpaceDetailCopyWith<$Res> get detail {
+  
+  return $SpaceDetailCopyWith<$Res>(_self.detail, (value) {
+    return _then(_self.copyWith(detail: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [SpaceBusiness].
+extension SpaceBusinessPatterns on SpaceBusiness {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _SpaceBusiness value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _SpaceBusiness() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _SpaceBusiness value)  $default,){
+final _that = this;
+switch (_that) {
+case _SpaceBusiness():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _SpaceBusiness value)?  $default,){
+final _that = this;
+switch (_that) {
+case _SpaceBusiness() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  SpaceDetail detail,  String? spaceTypeId,  String cityId,  String? communeId,  String? neighborhoodId, @JsonKey(unknownEnumValue: SpaceStatus.unknown)  SpaceStatus status,  String? rejectionReason,  int viewCount, @JsonKey(unknownEnumValue: SpaceManagerRole.unknown)  SpaceManagerRole? myRole,  DateTime? submittedAt,  DateTime? publishedAt,  DateTime? featuredUntil,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _SpaceBusiness() when $default != null:
+return $default(_that.detail,_that.spaceTypeId,_that.cityId,_that.communeId,_that.neighborhoodId,_that.status,_that.rejectionReason,_that.viewCount,_that.myRole,_that.submittedAt,_that.publishedAt,_that.featuredUntil,_that.createdAt,_that.updatedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  SpaceDetail detail,  String? spaceTypeId,  String cityId,  String? communeId,  String? neighborhoodId, @JsonKey(unknownEnumValue: SpaceStatus.unknown)  SpaceStatus status,  String? rejectionReason,  int viewCount, @JsonKey(unknownEnumValue: SpaceManagerRole.unknown)  SpaceManagerRole? myRole,  DateTime? submittedAt,  DateTime? publishedAt,  DateTime? featuredUntil,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
+switch (_that) {
+case _SpaceBusiness():
+return $default(_that.detail,_that.spaceTypeId,_that.cityId,_that.communeId,_that.neighborhoodId,_that.status,_that.rejectionReason,_that.viewCount,_that.myRole,_that.submittedAt,_that.publishedAt,_that.featuredUntil,_that.createdAt,_that.updatedAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: readSelf, includeToJson: false)  SpaceDetail detail,  String? spaceTypeId,  String cityId,  String? communeId,  String? neighborhoodId, @JsonKey(unknownEnumValue: SpaceStatus.unknown)  SpaceStatus status,  String? rejectionReason,  int viewCount, @JsonKey(unknownEnumValue: SpaceManagerRole.unknown)  SpaceManagerRole? myRole,  DateTime? submittedAt,  DateTime? publishedAt,  DateTime? featuredUntil,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _SpaceBusiness() when $default != null:
+return $default(_that.detail,_that.spaceTypeId,_that.cityId,_that.communeId,_that.neighborhoodId,_that.status,_that.rejectionReason,_that.viewCount,_that.myRole,_that.submittedAt,_that.publishedAt,_that.featuredUntil,_that.createdAt,_that.updatedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _SpaceBusiness extends SpaceBusiness {
+  const _SpaceBusiness({@JsonKey(readValue: readSelf, includeToJson: false) required this.detail, this.spaceTypeId, required this.cityId, this.communeId, this.neighborhoodId, @JsonKey(unknownEnumValue: SpaceStatus.unknown) required this.status, this.rejectionReason, this.viewCount = 0, @JsonKey(unknownEnumValue: SpaceManagerRole.unknown) this.myRole, this.submittedAt, this.publishedAt, this.featuredUntil, required this.createdAt, required this.updatedAt}): super._();
+  factory _SpaceBusiness.fromJson(Map<String, dynamic> json) => _$SpaceBusinessFromJson(json);
+
+@override@JsonKey(readValue: readSelf, includeToJson: false) final  SpaceDetail detail;
+/// Identifiants des listes du formulaire (les noms sont dans `detail.summary`).
+@override final  String? spaceTypeId;
+@override final  String cityId;
+@override final  String? communeId;
+@override final  String? neighborhoodId;
+@override@JsonKey(unknownEnumValue: SpaceStatus.unknown) final  SpaceStatus status;
+@override final  String? rejectionReason;
+@override@JsonKey() final  int viewCount;
+@override@JsonKey(unknownEnumValue: SpaceManagerRole.unknown) final  SpaceManagerRole? myRole;
+@override final  DateTime? submittedAt;
+@override final  DateTime? publishedAt;
+@override final  DateTime? featuredUntil;
+@override final  DateTime createdAt;
+@override final  DateTime updatedAt;
+
+/// Create a copy of SpaceBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$SpaceBusinessCopyWith<_SpaceBusiness> get copyWith => __$SpaceBusinessCopyWithImpl<_SpaceBusiness>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$SpaceBusinessToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SpaceBusiness&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.spaceTypeId, spaceTypeId) || other.spaceTypeId == spaceTypeId)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.communeId, communeId) || other.communeId == communeId)&&(identical(other.neighborhoodId, neighborhoodId) || other.neighborhoodId == neighborhoodId)&&(identical(other.status, status) || other.status == status)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&(identical(other.viewCount, viewCount) || other.viewCount == viewCount)&&(identical(other.myRole, myRole) || other.myRole == myRole)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.featuredUntil, featuredUntil) || other.featuredUntil == featuredUntil)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,detail,spaceTypeId,cityId,communeId,neighborhoodId,status,rejectionReason,viewCount,myRole,submittedAt,publishedAt,featuredUntil,createdAt,updatedAt);
+
+@override
+String toString() {
+  return 'SpaceBusiness(detail: $detail, spaceTypeId: $spaceTypeId, cityId: $cityId, communeId: $communeId, neighborhoodId: $neighborhoodId, status: $status, rejectionReason: $rejectionReason, viewCount: $viewCount, myRole: $myRole, submittedAt: $submittedAt, publishedAt: $publishedAt, featuredUntil: $featuredUntil, createdAt: $createdAt, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$SpaceBusinessCopyWith<$Res> implements $SpaceBusinessCopyWith<$Res> {
+  factory _$SpaceBusinessCopyWith(_SpaceBusiness value, $Res Function(_SpaceBusiness) _then) = __$SpaceBusinessCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(readValue: readSelf, includeToJson: false) SpaceDetail detail, String? spaceTypeId, String cityId, String? communeId, String? neighborhoodId,@JsonKey(unknownEnumValue: SpaceStatus.unknown) SpaceStatus status, String? rejectionReason, int viewCount,@JsonKey(unknownEnumValue: SpaceManagerRole.unknown) SpaceManagerRole? myRole, DateTime? submittedAt, DateTime? publishedAt, DateTime? featuredUntil, DateTime createdAt, DateTime updatedAt
+});
+
+
+@override $SpaceDetailCopyWith<$Res> get detail;
+
+}
+/// @nodoc
+class __$SpaceBusinessCopyWithImpl<$Res>
+    implements _$SpaceBusinessCopyWith<$Res> {
+  __$SpaceBusinessCopyWithImpl(this._self, this._then);
+
+  final _SpaceBusiness _self;
+  final $Res Function(_SpaceBusiness) _then;
+
+/// Create a copy of SpaceBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? detail = null,Object? spaceTypeId = freezed,Object? cityId = null,Object? communeId = freezed,Object? neighborhoodId = freezed,Object? status = null,Object? rejectionReason = freezed,Object? viewCount = null,Object? myRole = freezed,Object? submittedAt = freezed,Object? publishedAt = freezed,Object? featuredUntil = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+  return _then(_SpaceBusiness(
+detail: null == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
+as SpaceDetail,spaceTypeId: freezed == spaceTypeId ? _self.spaceTypeId : spaceTypeId // ignore: cast_nullable_to_non_nullable
+as String?,cityId: null == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
+as String,communeId: freezed == communeId ? _self.communeId : communeId // ignore: cast_nullable_to_non_nullable
+as String?,neighborhoodId: freezed == neighborhoodId ? _self.neighborhoodId : neighborhoodId // ignore: cast_nullable_to_non_nullable
+as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as SpaceStatus,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
+as String?,viewCount: null == viewCount ? _self.viewCount : viewCount // ignore: cast_nullable_to_non_nullable
+as int,myRole: freezed == myRole ? _self.myRole : myRole // ignore: cast_nullable_to_non_nullable
+as SpaceManagerRole?,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,featuredUntil: freezed == featuredUntil ? _self.featuredUntil : featuredUntil // ignore: cast_nullable_to_non_nullable
+as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+/// Create a copy of SpaceBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$SpaceDetailCopyWith<$Res> get detail {
+  
+  return $SpaceDetailCopyWith<$Res>(_self.detail, (value) {
+    return _then(_self.copyWith(detail: value));
+  });
+}
+}
+
 // dart format on

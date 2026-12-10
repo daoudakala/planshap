@@ -1,5 +1,4 @@
 {
   "API_BASE_URL": "http://localhost:8000",
-  "APP_ENV": "local",
-  "QR_PUBLIC_KEY": ""
+  "APP_ENV": "local"
 }

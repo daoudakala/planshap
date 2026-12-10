@@ -7,6 +7,8 @@ Socle des tests PLAN SHAP.
 - Chaque test tourne dans une transaction annulée à la fin ; les commit() des services
   deviennent des SAVEPOINT (join_transaction_mode="create_savepoint").
 - Redis : base 15, vidée avant chaque test.
+- Journal d'audit (core/audit.py) : écrit d'ordinaire dans sa propre session ; en test, il écrit
+  dans la transaction du test (SAVEPOINT) → rien ne reste en base et les lignes sont vérifiables.
 - Les variables d'environnement ci-dessous sont posées AVANT tout import de `app`
   (config.settings est créé à l'import et l'environnement prime sur le .env).
 """
@@ -152,13 +154,22 @@ async def db(test_engine) -> AsyncGenerator[AsyncSession, None]:
 
 
 @pytest.fixture
-async def client(db: AsyncSession) -> AsyncGenerator[AsyncClient, None]:
+async def client(db: AsyncSession, monkeypatch: pytest.MonkeyPatch) -> AsyncGenerator[AsyncClient, None]:
     """Client HTTP sur l'app, préfixe /api/v1 inclus (`/health` : URL absolue http://test/health)."""
+    from app.core import audit
     from app.core.database import get_db
     from app.main import app
 
     async def _get_test_db() -> AsyncGenerator[AsyncSession, None]:
         yield db
+
+    # Audit : session dédiée, mais sur la connexion du test (annulée en fin de test).
+    # Fermer cette session ne ferme pas la connexion ; son commit libère un SAVEPOINT.
+    monkeypatch.setattr(
+        audit,
+        "async_session_factory",
+        lambda: AsyncSession(bind=db.bind, expire_on_commit=False, join_transaction_mode="create_savepoint"),
+    )
 
     app.dependency_overrides[get_db] = _get_test_db
     try:

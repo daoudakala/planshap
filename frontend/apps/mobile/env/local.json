@@ -1,7 +1,6 @@
 {
   "API_BASE_URL": "http://192.168.1.8:8000",
   "APP_ENV": "local",
-  "QR_PUBLIC_KEY": "",
   "GOOGLE_SERVER_CLIENT_ID": "1066125626499-s7ht23j8b9moj0hl9qv7k5iqm1go9ks9.apps.googleusercontent.com",
   "GOOGLE_IOS_CLIENT_ID": "1066125626499-nouqpmbkrm41ts1obs2gpaviv95g9nv5.apps.googleusercontent.com"
 }

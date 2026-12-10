@@ -18,21 +18,20 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.core.enums import SpaceManagerRole, SpaceStatus, UserRole
+from app.core.enums import ReviewStatus, SpaceManagerRole, SpaceStatus, UserRole
 from app.core.exceptions import BadRequestError, BusinessRuleError, NotFoundError
 from app.core.pagination import Page, PaginationParams, paginate
 from app.core.permissions import ensure_space_access
 from app.core.utils import slugify, utcnow
-from app.modules.notifications import service as notifications_service
 from app.modules.catalog import service as catalog_service
 from app.modules.catalog.models import Category, Service, SpaceType
 from app.modules.catalog.schemas import ServiceOut
 from app.modules.geo import service as geo_service
 from app.modules.geo.models import City, Commune, Neighborhood
+from app.modules.notifications import service as notifications_service
 from app.modules.spaces import opening, search
-from app.core.enums import ReviewStatus
-from app.modules.reviews.models import Review
 from app.modules.favorites.models import FavoriteSpace
+from app.modules.reviews.models import Review
 from app.modules.spaces.models import (
     Space,
     SpaceManager,
@@ -193,6 +192,11 @@ async def _business_out(
     data = await _detail_data(db, space, refs)
     data.update(
         {
+            # Identifiants des listes du formulaire de modification (dashboard)
+            "space_type_id": space.space_type_id,
+            "city_id": space.city_id,
+            "commune_id": space.commune_id,
+            "neighborhood_id": space.neighborhood_id,
             "status": space.status,
             "rejection_reason": space.rejection_reason,
             "view_count": space.view_count,
@@ -205,6 +209,7 @@ async def _business_out(
         }
     )
     return SpaceBusinessOut(**data)
+
 
 async def _favorite_ids(
     db: AsyncSession, viewer: User | None, space_ids: list[uuid.UUID]
@@ -219,6 +224,7 @@ async def _favorite_ids(
         )
     )
     return set(rows)
+
 
 # ======================================================================
 # Public
@@ -340,27 +346,51 @@ async def _replace_hours(db: AsyncSession, space_id: uuid.UUID, slots: list[Open
     )
 
 
-def _missing_for_publication(space: Space) -> list[str]:
+# Statuts dans lesquels la fiche doit rester complète (déjà validée ou en cours de validation)
+_MUST_STAY_COMPLETE = (SpaceStatus.PUBLISHED, SpaceStatus.PENDING_REVIEW)
+
+
+def _missing_fields(
+    space: Space,
+    changes: dict | None = None,
+    *,
+    coordinates_sent: bool = False,
+    coordinates: object = None,
+) -> list[str]:
+    """
+    Champs exigés pour publier qui manquent — sur la fiche telle qu'elle est,
+    ou telle qu'elle serait après `changes` (vérification AVANT toute écriture).
+    """
+    changes = changes or {}
+
+    def value(key: str):  # noqa: ANN202
+        return changes[key] if key in changes else getattr(space, key)
+
+    has_location = coordinates is not None if coordinates_sent else space.location is not None
     missing = []
-    if space.location is None:
+    if not has_location:
         missing.append("coordonnées GPS")
-    if not space.cover_url:
+    if not value("cover_url"):
         missing.append("image de couverture")
-    if not space.description:
+    if not value("description"):
         missing.append("description")
-    if not space.phone and not space.whatsapp:
+    if not value("phone") and not value("whatsapp"):
         missing.append("téléphone ou WhatsApp")
     return missing
 
 
+def _raise_incomplete(missing: list[str], message: str) -> None:
+    raise BusinessRuleError(
+        message + " : " + ", ".join(missing),
+        code="space_incomplete",
+        details={"missing": missing},
+    )
+
+
 def _ensure_publishable(space: Space) -> None:
-    missing = _missing_for_publication(space)
+    missing = _missing_fields(space)
     if missing:
-        raise BusinessRuleError(
-            "Informations manquantes pour publier : " + ", ".join(missing),
-            code="space_incomplete",
-            details={"missing": missing},
-        )
+        _raise_incomplete(missing, "Informations manquantes pour publier")
 
 
 async def _create(db: AsyncSession, data: SpaceCreate, created_by: uuid.UUID | None) -> Space:
@@ -444,6 +474,15 @@ async def _apply_update(db: AsyncSession, space: Space, data: SpaceUpdate) -> No
             commune_id=changes.get("commune_id", space.commune_id),
             neighborhood_id=changes.get("neighborhood_id", space.neighborhood_id),
         )
+
+    # Une fiche publiée ou en attente de validation ne peut pas perdre un champ exigé.
+    # Vérifié avant toute écriture : en cas de refus, l'objet en session reste intact.
+    if space.status in _MUST_STAY_COMPLETE:
+        missing = _missing_fields(
+            space, changes, coordinates_sent=coordinates_sent, coordinates=coordinates
+        )
+        if missing:
+            _raise_incomplete(missing, "Une fiche publiée ou en attente doit rester complète")
 
     # Le slug ne change pas au renommage : les liens déjà partagés restent valides
     if "name" in changes:
@@ -573,8 +612,12 @@ async def reorder_media(
         m.id: m
         for m in await db.scalars(select(SpaceMedia).where(SpaceMedia.space_id == space_id))
     }
-    if set(media_ids) != set(media.keys()):
-        raise BadRequestError("La liste doit contenir toutes les photos de la galerie")
+    # Chaque photo exactement une fois (un doublon donnerait deux photos au même rang)
+    if len(media_ids) != len(media) or set(media_ids) != set(media.keys()):
+        raise BadRequestError(
+            "La liste doit contenir chaque photo de la galerie une seule fois",
+            code="invalid_media_order",
+        )
     for position, media_id in enumerate(media_ids):
         media[media_id].sort_order = position
     await db.commit()
@@ -647,6 +690,7 @@ async def admin_reject(db: AsyncSession, space_id: uuid.UUID, reason: str) -> Sp
     await notifications_service.notify_space_rejected(db, space)
     await db.commit()
     return await _business_out(db, space)
+
 
 async def admin_suspend(db: AsyncSession, space_id: uuid.UUID) -> SpaceBusinessOut:
     space = await _get_space(db, space_id)

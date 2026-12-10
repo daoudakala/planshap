@@ -73,10 +73,23 @@ def _should_log(request: Request) -> bool:
     return request.method in WRITE_METHODS or "/finance/" in request.url.path
 
 
+def _template(request: Request) -> str:
+    """
+    Chemin complet de la route, paramètres remplacés par leur nom :
+    « /business/organizers/{organizer_id} ».
+
+    Reconstruit depuis l'URL : la route résolue (scope["route"]) ne porte pas toujours les préfixes
+    des routeurs parents (« /organizers/{organizer_id} »), ce qui confondait /admin et /business.
+    """
+    path = request.url.path.removeprefix(settings.API_V1_PREFIX)
+    parts = path.split("/")
+    names = {str(value): name for name, value in request.path_params.items()}
+    return "/".join(f"{{{names[part]}}}" if part in names else part for part in parts)
+
+
 def _describe(request: Request) -> tuple[str, str, uuid.UUID | None]:
-    """(action, ressource, identifiant ciblé) à partir de la route résolue."""
-    route = request.scope.get("route")
-    template = getattr(route, "path", request.url.path).removeprefix(settings.API_V1_PREFIX)
+    """(action, ressource, identifiant ciblé) à partir de l'URL et des paramètres de la route."""
+    template = _template(request)
     segments = [s for s in template.split("/") if s and not s.startswith("{")]
     resource = next((s for s in segments if s not in ("admin", "business")), "unknown")
 

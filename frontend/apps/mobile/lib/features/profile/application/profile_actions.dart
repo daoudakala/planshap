@@ -3,6 +3,7 @@ import 'package:planshap_core/planshap_core.dart';
 
 import '../../tickets/application/my_tickets.dart';
 import '../../scan/application/scan_controller.dart';
+import '../../notifications/application/push_service.dart';
 
 /// Nombre de billets à venir (compteur du Profil).
 final upcomingTicketCountProvider = FutureProvider.autoDispose<int>((ref) async {
@@ -28,6 +29,7 @@ class ProfileActions {
   final Ref _ref;
 
   Future<void> logout({bool everywhere = false}) async {
+    await _ref.read(pushServiceProvider).unregister();
     await _ref.read(ticketCacheProvider).clearAll();
     await _ref.read(scanDatabaseProvider).clearAll();
     await _ref.read(sessionProvider.notifier).logout(everywhere: everywhere);

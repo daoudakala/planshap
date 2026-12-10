@@ -99,6 +99,11 @@ class SpaceDetailOut(SpaceCardOut):
 # ----------------------------------------------------------------------
 
 class SpaceBusinessOut(SpaceDetailOut):
+        # Identifiants des listes du formulaire de modification (dashboard)
+    space_type_id: uuid.UUID | None
+    city_id: uuid.UUID
+    commune_id: uuid.UUID | None
+    neighborhood_id: uuid.UUID | None
     status: SpaceStatus
     rejection_reason: str | None
     view_count: int

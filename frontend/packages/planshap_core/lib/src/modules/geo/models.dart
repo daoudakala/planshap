@@ -57,3 +57,33 @@ abstract class LocationOption with _$LocationOption {
 
   bool get isCommune => level == LocationLevel.commune;
 }
+
+/// CommuneOut : commune d'une ville (Cocody, Plateau…), liste liée du formulaire de lieu.
+@freezed
+abstract class Commune with _$Commune {
+  const factory Commune({
+    required String id,
+    required String cityId,
+    required String name,
+    required String slug,
+    Coordinates? coordinates,
+  }) = _Commune;
+
+  factory Commune.fromJson(Map<String, dynamic> json) =>
+      _$CommuneFromJson(json);
+}
+
+/// NeighborhoodOut : quartier d'une commune (Riviera 2, Angré…).
+@freezed
+abstract class Neighborhood with _$Neighborhood {
+  const factory Neighborhood({
+    required String id,
+    required String communeId,
+    required String name,
+    required String slug,
+    Coordinates? coordinates,
+  }) = _Neighborhood;
+
+  factory Neighborhood.fromJson(Map<String, dynamic> json) =>
+      _$NeighborhoodFromJson(json);
+}

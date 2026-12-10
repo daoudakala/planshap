@@ -108,3 +108,46 @@ Map<String, dynamic> _$AnnouncementDetailToJson(_AnnouncementDetail instance) =>
       'whatsapp': instance.whatsapp,
       'share_url': instance.shareUrl,
     };
+
+_AnnouncementBusiness _$AnnouncementBusinessFromJson(
+  Map<String, dynamic> json,
+) => _AnnouncementBusiness(
+  detail: AnnouncementDetail.fromJson(
+    readSelf(json, 'detail') as Map<String, dynamic>,
+  ),
+  status: $enumDecode(
+    _$AnnouncementStatusEnumMap,
+    json['status'],
+    unknownValue: AnnouncementStatus.unknown,
+  ),
+  removedReason: json['removed_reason'] as String?,
+  viewCount: (json['view_count'] as num?)?.toInt() ?? 0,
+  publishedAt: json['published_at'] == null
+      ? null
+      : DateTime.parse(json['published_at'] as String),
+  featuredUntil: json['featured_until'] == null
+      ? null
+      : DateTime.parse(json['featured_until'] as String),
+  createdAt: DateTime.parse(json['created_at'] as String),
+  updatedAt: DateTime.parse(json['updated_at'] as String),
+);
+
+Map<String, dynamic> _$AnnouncementBusinessToJson(
+  _AnnouncementBusiness instance,
+) => <String, dynamic>{
+  'status': _$AnnouncementStatusEnumMap[instance.status]!,
+  'removed_reason': instance.removedReason,
+  'view_count': instance.viewCount,
+  'published_at': instance.publishedAt?.toIso8601String(),
+  'featured_until': instance.featuredUntil?.toIso8601String(),
+  'created_at': instance.createdAt.toIso8601String(),
+  'updated_at': instance.updatedAt.toIso8601String(),
+};
+
+const _$AnnouncementStatusEnumMap = {
+  AnnouncementStatus.draft: 'draft',
+  AnnouncementStatus.published: 'published',
+  AnnouncementStatus.withdrawn: 'withdrawn',
+  AnnouncementStatus.removed: 'removed',
+  AnnouncementStatus.unknown: 'unknown',
+};

@@ -34,9 +34,13 @@ export 'src/modules/spaces/models.dart';
 
 export 'src/modules/catalog/catalog_repository.dart';
 export 'src/modules/spaces/spaces_repository.dart';
+export 'src/modules/spaces/business_spaces_repository.dart';
+export 'src/modules/media/models.dart';
+export 'src/modules/media/media_repository.dart';
 
 export 'src/modules/announcements/announcements_repository.dart';
 export 'src/modules/announcements/models.dart';
+export 'src/modules/announcements/business_announcements_repository.dart';
 export 'src/modules/events/events_repository.dart';
 export 'src/modules/events/models.dart';
 export 'src/modules/ticketing/models.dart';

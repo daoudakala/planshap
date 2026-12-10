@@ -1,9 +1,15 @@
 """
-Crée le bucket de stockage s'il n'existe pas et autorise la lecture publique des images.
+Crée le bucket de stockage s'il n'existe pas, autorise la lecture publique des images
+et l'envoi direct depuis les navigateurs autorisés (CORS).
 
 Fonctionne avec le stockage local (pgsty/minio) et avec Cloudflare R2.
 Sur R2, la lecture publique se configure dans le tableau de bord Cloudflare
 (domaine public du bucket) : le script le signale sans échouer.
+
+CORS : le dashboard Web envoie les images par PUT sur l'URL présignée, depuis son origine
+(ex. http://localhost:5200). Les origines autorisées sont celles de CORS_ORIGINS.
+MinIO n'implémente pas toujours PutBucketCors : il autorise alors toutes les origines par défaut
+(variable MINIO_API_CORS_ALLOW_ORIGIN) et le script le signale sans échouer.
 
 Usage (depuis backend/) : python scripts/init_storage.py
 """
@@ -60,6 +66,31 @@ def main() -> None:
             "Politique publique non appliquée "
             f"({exc.response['Error'].get('Code')}). "
             "Sur Cloudflare R2, activez l'accès public depuis le tableau de bord."
+        )
+
+    # 3. CORS : envoi direct (PUT) depuis le dashboard Web et lecture des images
+    origins = settings.cors_origins_list
+    if not origins:
+        print("CORS non configuré : CORS_ORIGINS est vide")
+        return
+    cors = {
+        "CORSRules": [
+            {
+                "AllowedOrigins": origins,
+                "AllowedMethods": ["GET", "PUT", "HEAD"],
+                "AllowedHeaders": ["*"],  # en-têtes du ticket (Content-Type…)
+                "MaxAgeSeconds": 3600,
+            }
+        ]
+    }
+    try:
+        client.put_bucket_cors(Bucket=bucket, CORSConfiguration=cors)
+        print("CORS appliqué pour : " + ", ".join(origins))
+    except ClientError as exc:
+        print(
+            f"CORS non appliqué par le stockage ({exc.response['Error'].get('Code')}). "
+            "MinIO : toutes les origines sont autorisées par défaut (MINIO_API_CORS_ALLOW_ORIGIN). "
+            "Cloudflare R2 : appliquer r2-cors.json depuis le tableau de bord ou wrangler."
         )
 
 

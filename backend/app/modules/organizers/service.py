@@ -10,7 +10,9 @@ Règles :
 - le créateur devient propriétaire et reçoit le rôle global « organizer » ;
 - modifier les informations légales d'un organisateur vérifié (niveau ≥ 3)
   le ramène au niveau 2 : la nouvelle identité doit être revérifiée ;
-- un organisateur garde toujours au moins un propriétaire.
+- un organisateur garde toujours au moins un propriétaire ;
+- tout membre ajouté à une équipe reçoit le rôle global « organizer » : les gestionnaires
+  accèdent ainsi au dashboard et les contrôleurs au mode scan de l'app (droits fins par rôle d'équipe).
 """
 
 import uuid
@@ -18,7 +20,6 @@ import uuid
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.modules.notifications import service as notifications_service
 from app.core.enums import OrganizerMemberRole, OrganizerStatus, UserRole, UserStatus, VerificationLevel
 from app.core.exceptions import BusinessRuleError, ConflictError, ForbiddenError, NotFoundError
 from app.core.pagination import Page, PaginationParams, paginate
@@ -30,6 +31,7 @@ from app.core.permissions import (
 )
 from app.core.utils import slugify, utcnow
 from app.modules.geo import service as geo_service
+from app.modules.notifications import service as notifications_service
 from app.modules.organizers.models import Organizer, OrganizerMember
 from app.modules.organizers.schemas import (
     OrganizerBusinessOut,
@@ -300,6 +302,8 @@ async def add_member(
         raise ConflictError("Cette personne fait déjà partie de l'équipe", code="already_member")
 
     db.add(OrganizerMember(organizer_id=organizer_id, user_id=new_member.id, role=data.role))
+    # Sans ce rôle, le membre ne voit ni l'espace organisateur du dashboard ni le mode scan
+    users_service.add_role(new_member, UserRole.ORGANIZER)
     await db.commit()
     return await list_members(db, user, organizer_id)
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:planshap_core/planshap_core.dart';
 import 'package:planshap_ui/planshap_ui.dart';
+import '../application/push_service.dart';
 
 /// Préférences de notification (GET / PATCH /me/notifications/preferences).
 /// Chaque interrupteur s'enregistre immédiatement ; en cas d'échec, il revient en arrière.
@@ -88,6 +89,7 @@ class _NotificationPreferencesScreenState extends ConsumerState<NotificationPref
         padding: const EdgeInsets.only(bottom: AppSpacing.xxl),
         children: [
           section('Général'),
+          const PushPermissionTile(),
           toggle(
             'Notifications push',
             'Alertes sur ce téléphone. Les notifications restent visibles dans l\'application.',

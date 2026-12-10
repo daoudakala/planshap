@@ -889,4 +889,602 @@ $CoordinatesCopyWith<$Res>? get coordinates {
 }
 }
 
+
+/// @nodoc
+mixin _$Commune {
+
+ String get id; String get cityId; String get name; String get slug; Coordinates? get coordinates;
+/// Create a copy of Commune
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$CommuneCopyWith<Commune> get copyWith => _$CommuneCopyWithImpl<Commune>(this as Commune, _$identity);
+
+  /// Serializes this Commune to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Commune&&(identical(other.id, id) || other.id == id)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,cityId,name,slug,coordinates);
+
+@override
+String toString() {
+  return 'Commune(id: $id, cityId: $cityId, name: $name, slug: $slug, coordinates: $coordinates)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $CommuneCopyWith<$Res>  {
+  factory $CommuneCopyWith(Commune value, $Res Function(Commune) _then) = _$CommuneCopyWithImpl;
+@useResult
+$Res call({
+ String id, String cityId, String name, String slug, Coordinates? coordinates
+});
+
+
+$CoordinatesCopyWith<$Res>? get coordinates;
+
+}
+/// @nodoc
+class _$CommuneCopyWithImpl<$Res>
+    implements $CommuneCopyWith<$Res> {
+  _$CommuneCopyWithImpl(this._self, this._then);
+
+  final Commune _self;
+  final $Res Function(Commune) _then;
+
+/// Create a copy of Commune
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? cityId = null,Object? name = null,Object? slug = null,Object? coordinates = freezed,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,cityId: null == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,coordinates: freezed == coordinates ? _self.coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as Coordinates?,
+  ));
+}
+/// Create a copy of Commune
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CoordinatesCopyWith<$Res>? get coordinates {
+    if (_self.coordinates == null) {
+    return null;
+  }
+
+  return $CoordinatesCopyWith<$Res>(_self.coordinates!, (value) {
+    return _then(_self.copyWith(coordinates: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [Commune].
+extension CommunePatterns on Commune {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Commune value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Commune() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Commune value)  $default,){
+final _that = this;
+switch (_that) {
+case _Commune():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Commune value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Commune() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String cityId,  String name,  String slug,  Coordinates? coordinates)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Commune() when $default != null:
+return $default(_that.id,_that.cityId,_that.name,_that.slug,_that.coordinates);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String cityId,  String name,  String slug,  Coordinates? coordinates)  $default,) {final _that = this;
+switch (_that) {
+case _Commune():
+return $default(_that.id,_that.cityId,_that.name,_that.slug,_that.coordinates);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String cityId,  String name,  String slug,  Coordinates? coordinates)?  $default,) {final _that = this;
+switch (_that) {
+case _Commune() when $default != null:
+return $default(_that.id,_that.cityId,_that.name,_that.slug,_that.coordinates);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Commune implements Commune {
+  const _Commune({required this.id, required this.cityId, required this.name, required this.slug, this.coordinates});
+  factory _Commune.fromJson(Map<String, dynamic> json) => _$CommuneFromJson(json);
+
+@override final  String id;
+@override final  String cityId;
+@override final  String name;
+@override final  String slug;
+@override final  Coordinates? coordinates;
+
+/// Create a copy of Commune
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$CommuneCopyWith<_Commune> get copyWith => __$CommuneCopyWithImpl<_Commune>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$CommuneToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Commune&&(identical(other.id, id) || other.id == id)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,cityId,name,slug,coordinates);
+
+@override
+String toString() {
+  return 'Commune(id: $id, cityId: $cityId, name: $name, slug: $slug, coordinates: $coordinates)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$CommuneCopyWith<$Res> implements $CommuneCopyWith<$Res> {
+  factory _$CommuneCopyWith(_Commune value, $Res Function(_Commune) _then) = __$CommuneCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String cityId, String name, String slug, Coordinates? coordinates
+});
+
+
+@override $CoordinatesCopyWith<$Res>? get coordinates;
+
+}
+/// @nodoc
+class __$CommuneCopyWithImpl<$Res>
+    implements _$CommuneCopyWith<$Res> {
+  __$CommuneCopyWithImpl(this._self, this._then);
+
+  final _Commune _self;
+  final $Res Function(_Commune) _then;
+
+/// Create a copy of Commune
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? cityId = null,Object? name = null,Object? slug = null,Object? coordinates = freezed,}) {
+  return _then(_Commune(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,cityId: null == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,coordinates: freezed == coordinates ? _self.coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as Coordinates?,
+  ));
+}
+
+/// Create a copy of Commune
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CoordinatesCopyWith<$Res>? get coordinates {
+    if (_self.coordinates == null) {
+    return null;
+  }
+
+  return $CoordinatesCopyWith<$Res>(_self.coordinates!, (value) {
+    return _then(_self.copyWith(coordinates: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$Neighborhood {
+
+ String get id; String get communeId; String get name; String get slug; Coordinates? get coordinates;
+/// Create a copy of Neighborhood
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$NeighborhoodCopyWith<Neighborhood> get copyWith => _$NeighborhoodCopyWithImpl<Neighborhood>(this as Neighborhood, _$identity);
+
+  /// Serializes this Neighborhood to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is Neighborhood&&(identical(other.id, id) || other.id == id)&&(identical(other.communeId, communeId) || other.communeId == communeId)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,communeId,name,slug,coordinates);
+
+@override
+String toString() {
+  return 'Neighborhood(id: $id, communeId: $communeId, name: $name, slug: $slug, coordinates: $coordinates)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $NeighborhoodCopyWith<$Res>  {
+  factory $NeighborhoodCopyWith(Neighborhood value, $Res Function(Neighborhood) _then) = _$NeighborhoodCopyWithImpl;
+@useResult
+$Res call({
+ String id, String communeId, String name, String slug, Coordinates? coordinates
+});
+
+
+$CoordinatesCopyWith<$Res>? get coordinates;
+
+}
+/// @nodoc
+class _$NeighborhoodCopyWithImpl<$Res>
+    implements $NeighborhoodCopyWith<$Res> {
+  _$NeighborhoodCopyWithImpl(this._self, this._then);
+
+  final Neighborhood _self;
+  final $Res Function(Neighborhood) _then;
+
+/// Create a copy of Neighborhood
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? communeId = null,Object? name = null,Object? slug = null,Object? coordinates = freezed,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,communeId: null == communeId ? _self.communeId : communeId // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,coordinates: freezed == coordinates ? _self.coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as Coordinates?,
+  ));
+}
+/// Create a copy of Neighborhood
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CoordinatesCopyWith<$Res>? get coordinates {
+    if (_self.coordinates == null) {
+    return null;
+  }
+
+  return $CoordinatesCopyWith<$Res>(_self.coordinates!, (value) {
+    return _then(_self.copyWith(coordinates: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [Neighborhood].
+extension NeighborhoodPatterns on Neighborhood {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _Neighborhood value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _Neighborhood() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _Neighborhood value)  $default,){
+final _that = this;
+switch (_that) {
+case _Neighborhood():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _Neighborhood value)?  $default,){
+final _that = this;
+switch (_that) {
+case _Neighborhood() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String communeId,  String name,  String slug,  Coordinates? coordinates)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _Neighborhood() when $default != null:
+return $default(_that.id,_that.communeId,_that.name,_that.slug,_that.coordinates);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String communeId,  String name,  String slug,  Coordinates? coordinates)  $default,) {final _that = this;
+switch (_that) {
+case _Neighborhood():
+return $default(_that.id,_that.communeId,_that.name,_that.slug,_that.coordinates);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String communeId,  String name,  String slug,  Coordinates? coordinates)?  $default,) {final _that = this;
+switch (_that) {
+case _Neighborhood() when $default != null:
+return $default(_that.id,_that.communeId,_that.name,_that.slug,_that.coordinates);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _Neighborhood implements Neighborhood {
+  const _Neighborhood({required this.id, required this.communeId, required this.name, required this.slug, this.coordinates});
+  factory _Neighborhood.fromJson(Map<String, dynamic> json) => _$NeighborhoodFromJson(json);
+
+@override final  String id;
+@override final  String communeId;
+@override final  String name;
+@override final  String slug;
+@override final  Coordinates? coordinates;
+
+/// Create a copy of Neighborhood
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$NeighborhoodCopyWith<_Neighborhood> get copyWith => __$NeighborhoodCopyWithImpl<_Neighborhood>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$NeighborhoodToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _Neighborhood&&(identical(other.id, id) || other.id == id)&&(identical(other.communeId, communeId) || other.communeId == communeId)&&(identical(other.name, name) || other.name == name)&&(identical(other.slug, slug) || other.slug == slug)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,communeId,name,slug,coordinates);
+
+@override
+String toString() {
+  return 'Neighborhood(id: $id, communeId: $communeId, name: $name, slug: $slug, coordinates: $coordinates)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$NeighborhoodCopyWith<$Res> implements $NeighborhoodCopyWith<$Res> {
+  factory _$NeighborhoodCopyWith(_Neighborhood value, $Res Function(_Neighborhood) _then) = __$NeighborhoodCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String communeId, String name, String slug, Coordinates? coordinates
+});
+
+
+@override $CoordinatesCopyWith<$Res>? get coordinates;
+
+}
+/// @nodoc
+class __$NeighborhoodCopyWithImpl<$Res>
+    implements _$NeighborhoodCopyWith<$Res> {
+  __$NeighborhoodCopyWithImpl(this._self, this._then);
+
+  final _Neighborhood _self;
+  final $Res Function(_Neighborhood) _then;
+
+/// Create a copy of Neighborhood
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? communeId = null,Object? name = null,Object? slug = null,Object? coordinates = freezed,}) {
+  return _then(_Neighborhood(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,communeId: null == communeId ? _self.communeId : communeId // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,slug: null == slug ? _self.slug : slug // ignore: cast_nullable_to_non_nullable
+as String,coordinates: freezed == coordinates ? _self.coordinates : coordinates // ignore: cast_nullable_to_non_nullable
+as Coordinates?,
+  ));
+}
+
+/// Create a copy of Neighborhood
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$CoordinatesCopyWith<$Res>? get coordinates {
+    if (_self.coordinates == null) {
+    return null;
+  }
+
+  return $CoordinatesCopyWith<$Res>(_self.coordinates!, (value) {
+    return _then(_self.copyWith(coordinates: value));
+  });
+}
+}
+
 // dart format on

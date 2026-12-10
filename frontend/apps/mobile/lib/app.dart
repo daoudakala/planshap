@@ -6,6 +6,7 @@ import 'package:planshap_ui/planshap_ui.dart';
 
 import 'router/router.dart';
 import 'features/auth/application/google_auth.dart';
+import 'features/notifications/application/push_service.dart';
 
 /// Messages globaux (session expirée…), affichables depuis n'importe où.
 final scaffoldMessengerKey = GlobalKey<ScaffoldMessengerState>();
@@ -71,6 +72,7 @@ class _PlanShapAppState extends ConsumerState<PlanShapApp> {
       locale: const Locale('fr'),
       supportedLocales: const [Locale('fr')],
       localizationsDelegates: GlobalMaterialLocalizations.delegates,
+      builder: (context, child) => PushBinding(child: child ?? const SizedBox.shrink()),
     );
   }
 }

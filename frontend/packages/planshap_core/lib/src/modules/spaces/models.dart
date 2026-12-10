@@ -138,3 +138,181 @@ abstract class SpaceDetail with _$SpaceDetail {
 
   bool get hasContact => phone != null || whatsapp != null || website != null;
 }
+
+// ---------------------------------------------------------------------------
+// Espace Business (gestionnaire de lieu) — /business/spaces
+// ---------------------------------------------------------------------------
+
+/// core/enums.SpaceStatus.
+@JsonEnum(valueField: 'wire')
+enum SpaceStatus {
+  draft('draft', 'Brouillon', 'Complétez la fiche, puis soumettez-la à la validation de l’équipe PLAN SHAP.'),
+  pendingReview(
+    'pending_review',
+    'En attente de validation',
+    'L’équipe PLAN SHAP vérifie votre fiche. Vous serez notifié dès sa publication.',
+  ),
+  published('published', 'Publié', 'Votre lieu est visible dans l’application. Vos modifications sont publiées aussitôt.'),
+  rejected('rejected', 'Refusé', 'Corrigez les points signalés, puis soumettez de nouveau la fiche.'),
+  suspended('suspended', 'Suspendu', 'Votre lieu est masqué par l’équipe PLAN SHAP. Contactez le support.'),
+  archived('archived', 'Archivé', 'Ce lieu est archivé et ne peut plus être modifié.'),
+  unknown('unknown', 'Inconnu', '');
+
+  const SpaceStatus(this.wire, this.label, this.description);
+  final String wire;
+  final String label;
+  final String description;
+
+  /// Affichage du bouton « Soumettre à validation » (le backend reste juge : invalid_status).
+  bool get canSubmit => this == draft || this == rejected;
+}
+
+/// core/enums.SpaceManagerRole.
+@JsonEnum(valueField: 'wire')
+enum SpaceManagerRole {
+  owner('owner', 'Propriétaire'),
+  editor('editor', 'Éditeur'),
+  unknown('unknown', 'Inconnu');
+
+  const SpaceManagerRole(this.wire, this.label);
+  final String wire;
+  final String label;
+}
+
+/// SpaceBusinessOut (hérite de SpaceDetailOut → detail) : fiche vue par son gestionnaire.
+@freezed
+abstract class SpaceBusiness with _$SpaceBusiness {
+  const SpaceBusiness._();
+
+  const factory SpaceBusiness({
+    @JsonKey(readValue: readSelf, includeToJson: false)
+    required SpaceDetail detail,
+
+    /// Identifiants des listes du formulaire (les noms sont dans `detail.summary`).
+    String? spaceTypeId,
+    required String cityId,
+    String? communeId,
+    String? neighborhoodId,
+    @JsonKey(unknownEnumValue: SpaceStatus.unknown)
+    required SpaceStatus status,
+    String? rejectionReason,
+    @Default(0) int viewCount,
+    @JsonKey(unknownEnumValue: SpaceManagerRole.unknown)
+    SpaceManagerRole? myRole,
+    DateTime? submittedAt,
+    DateTime? publishedAt,
+    DateTime? featuredUntil,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) = _SpaceBusiness;
+
+  factory SpaceBusiness.fromJson(Map<String, dynamic> json) =>
+      _$SpaceBusinessFromJson(json);
+
+  SpaceSummary get summary => detail.summary;
+  String get id => summary.id;
+  String get name => summary.name;
+}
+
+/// Corps de POST /business/spaces (SpaceCreate) et PATCH /business/spaces/{id} (SpaceUpdate).
+///
+/// Le formulaire envoie toujours la fiche complète : une valeur vide est envoyée à null
+/// (champ effacé), services et horaires remplacent l'existant.
+class SpaceInput {
+  const SpaceInput({
+    required this.name,
+    required this.categoryId,
+    required this.cityId,
+    this.spaceTypeId,
+    this.description,
+    this.logoUrl,
+    this.coverUrl,
+    this.address,
+    this.communeId,
+    this.neighborhoodId,
+    this.coordinates,
+    this.phone,
+    this.whatsapp,
+    this.website,
+    this.priceLevel,
+    this.priceIndicative,
+    this.serviceIds = const [],
+    this.openingHours = const [],
+  });
+
+  /// Formulaire pré-rempli depuis la fiche existante.
+  factory SpaceInput.fromBusiness(SpaceBusiness space) {
+    final detail = space.detail;
+    return SpaceInput(
+      name: space.name,
+      categoryId: space.summary.category.id,
+      cityId: space.cityId,
+      spaceTypeId: space.spaceTypeId,
+      description: detail.description,
+      logoUrl: detail.logoUrl,
+      coverUrl: space.summary.coverUrl,
+      address: detail.address,
+      communeId: space.communeId,
+      neighborhoodId: space.neighborhoodId,
+      coordinates: detail.coordinates,
+      phone: detail.phone,
+      whatsapp: detail.whatsapp,
+      website: detail.website,
+      priceLevel: space.summary.priceLevel,
+      priceIndicative: space.summary.priceIndicative,
+      serviceIds: [for (final service in detail.services) service.id],
+      openingHours: detail.openingHours,
+    );
+  }
+
+  final String name;
+  final String categoryId;
+  final String cityId;
+  final String? spaceTypeId;
+  final String? description;
+  final String? logoUrl;
+  final String? coverUrl;
+  final String? address;
+  final String? communeId;
+  final String? neighborhoodId;
+  final Coordinates? coordinates;
+  final String? phone;
+  final String? whatsapp;
+  final String? website;
+  final PriceLevel? priceLevel;
+  final int? priceIndicative;
+  final List<String> serviceIds;
+  final List<OpeningSlot> openingHours;
+
+  static String? _text(String? value) {
+    final trimmed = value?.trim();
+    return (trimmed == null || trimmed.isEmpty) ? null : trimmed;
+  }
+
+  /// Les clés à null sont conservées : en PATCH, elles effacent le champ.
+  Map<String, Object?> toJson() => {
+    'name': name.trim(),
+    'category_id': categoryId,
+    'space_type_id': spaceTypeId,
+    'description': _text(description),
+    'logo_url': _text(logoUrl),
+    'cover_url': _text(coverUrl),
+    'address': _text(address),
+    'city_id': cityId,
+    'commune_id': communeId,
+    'neighborhood_id': neighborhoodId,
+    'coordinates': coordinates == null
+        ? null
+        : {'latitude': coordinates!.latitude, 'longitude': coordinates!.longitude},
+    'phone': _text(phone),
+    'whatsapp': _text(whatsapp),
+    'website': _text(website),
+    'price_level': priceLevel?.wire,
+    'price_indicative': priceIndicative,
+    'service_ids': serviceIds,
+    'opening_hours': [
+      for (final slot in openingHours)
+        {'day_of_week': slot.dayOfWeek, 'opens_at': slot.opensAt, 'closes_at': slot.closesAt},
+    ],
+  };
+}

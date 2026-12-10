@@ -8,6 +8,7 @@ import 'package:planshap_ui/planshap_ui.dart';
 import '../../../router/router.dart';
 import '../../../shared/formatting.dart';
 import '../application/order_checkout.dart';
+import '../../notifications/application/push_service.dart';
 
 /// Commande : récapitulatif, paiement, résultat (/orders/:id).
 class OrderScreen extends ConsumerWidget {
@@ -20,7 +21,13 @@ class OrderScreen extends ConsumerWidget {
     final provider = orderCheckoutProvider(orderId);
     final state = ref.watch(provider);
     final notifier = ref.read(provider.notifier);
+
     final order = state.order;
+    ref.listen(provider.select((s) => s.phase), (previous, next) {
+      if (next == CheckoutPhase.paid && previous != CheckoutPhase.paid) {
+        askPushPermissionOnce(context, ref);
+      }
+    });
 
     final body = switch (state.phase) {
       CheckoutPhase.loading => const LoadingState(),

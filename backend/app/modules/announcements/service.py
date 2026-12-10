@@ -338,6 +338,11 @@ async def _ensure_publishable(db: AsyncSession, a: Announcement) -> None:
         )
 
 
+def _ensure_period(starts_at: datetime, ends_at: datetime | None) -> None:
+    if ends_at and ends_at <= starts_at:
+        raise BusinessRuleError("La fin doit être postérieure au début", code="invalid_period")
+
+
 def _publish(a: Announcement) -> None:
     a.status = AnnouncementStatus.PUBLISHED
     a.published_at = a.published_at or utcnow()
@@ -361,10 +366,18 @@ async def _apply_update(db: AsyncSession, a: Announcement, data: AnnouncementUpd
     price_from = changes.get("price_from", a.price_from)
     if is_free and "is_free" in changes:
         price_from = changes["price_from"] = None
-    if ends_at and ends_at <= starts_at:
-        raise BusinessRuleError("La fin doit être postérieure au début", code="invalid_period")
+    _ensure_period(starts_at, ends_at)
     if is_free and price_from is not None:
         raise BusinessRuleError("Une annonce gratuite ne peut pas avoir de prix", code="invalid_price")
+
+    # Une annonce publiée garde son image (exigée pour publier).
+    # Vérifié avant toute écriture : en cas de refus, l'objet en session reste intact.
+    if a.status == AnnouncementStatus.PUBLISHED and "image_url" in changes and not changes["image_url"]:
+        raise BusinessRuleError(
+            "Une annonce publiée doit garder une image",
+            code="announcement_incomplete",
+            details={"missing": ["image"]},
+        )
 
     for key, value in changes.items():
         setattr(a, key, value)
@@ -384,6 +397,7 @@ async def create_announcement(
     space = await db.get(Space, data.space_id)
     if space.status == SpaceStatus.ARCHIVED:
         raise BusinessRuleError("Ce lieu est archivé", code="space_archived")
+    _ensure_period(data.starts_at, data.ends_at)
 
     announcement = Announcement(
         id=uuid.uuid4(),

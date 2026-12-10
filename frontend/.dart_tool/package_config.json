@@ -8,10 +8,22 @@
       "languageVersion": "3.9"
     },
     {
+      "name": "_flutterfire_internals",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/_flutterfire_internals-1.4.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.12"
+    },
+    {
       "name": "analyzer",
       "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/analyzer-10.2.0",
       "packageUri": "lib/",
       "languageVersion": "3.9"
+    },
+    {
+      "name": "android_file_picker",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/android_file_picker-2.4.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.10"
     },
     {
       "name": "ansi_styles",
@@ -234,6 +246,72 @@
       "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/file-7.0.1",
       "packageUri": "lib/",
       "languageVersion": "3.0"
+    },
+    {
+      "name": "file_picker",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/file_picker-13.6.1",
+      "packageUri": "lib/",
+      "languageVersion": "3.11"
+    },
+    {
+      "name": "file_picker_darwin",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/file_picker_darwin-2.7.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.11"
+    },
+    {
+      "name": "file_picker_linux",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/file_picker_linux-2.1.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.10"
+    },
+    {
+      "name": "file_picker_platform_interface",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/file_picker_platform_interface-4.5.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.10"
+    },
+    {
+      "name": "file_picker_web",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/file_picker_web-4.3.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.10"
+    },
+    {
+      "name": "firebase_core",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/firebase_core-5.2.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.12"
+    },
+    {
+      "name": "firebase_core_platform_interface",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/firebase_core_platform_interface-8.2.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.12"
+    },
+    {
+      "name": "firebase_core_web",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/firebase_core_web-4.2.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.12"
+    },
+    {
+      "name": "firebase_messaging",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/firebase_messaging-17.1.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.12"
+    },
+    {
+      "name": "firebase_messaging_platform_interface",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/firebase_messaging_platform_interface-4.12.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.12"
+    },
+    {
+      "name": "firebase_messaging_web",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/firebase_messaging_web-4.4.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.12"
     },
     {
       "name": "fixnum",
@@ -1038,6 +1116,12 @@
       "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/window_to_front-0.0.4",
       "packageUri": "lib/",
       "languageVersion": "3.0"
+    },
+    {
+      "name": "windows_file_picker",
+      "rootUri": "file:///Users/macbookair1/.pub-cache/hosted/pub.dev/windows_file_picker-2.2.0",
+      "packageUri": "lib/",
+      "languageVersion": "3.10"
     },
     {
       "name": "xdg_directories",

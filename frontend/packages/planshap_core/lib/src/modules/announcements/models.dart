@@ -81,3 +81,129 @@ abstract class AnnouncementDetail with _$AnnouncementDetail {
 
   bool get hasContact => phone != null || whatsapp != null;
 }
+
+// ---------------------------------------------------------------------------
+// Espace Business (gestionnaire du lieu) — /business/announcements
+// ---------------------------------------------------------------------------
+
+/// core/enums.AnnouncementStatus.
+@JsonEnum(valueField: 'wire')
+enum AnnouncementStatus {
+  draft('draft', 'Brouillon', 'Visible seulement par vous. Publiez-la quand elle est prête.'),
+  published('published', 'Publiée', 'Visible dans l’application jusqu’à sa date de fin.'),
+  withdrawn('withdrawn', 'Retirée', 'Retirée des listes par vous. Vous pouvez la republier.'),
+  removed(
+    'removed',
+    'Retirée par la modération',
+    'L’équipe PLAN SHAP a retiré cette annonce. Elle ne peut plus être modifiée.',
+  ),
+  unknown('unknown', 'Inconnu', '');
+
+  const AnnouncementStatus(this.wire, this.label, this.description);
+  final String wire;
+  final String label;
+  final String description;
+
+  /// Indices d'affichage des boutons (le backend reste juge : invalid_status).
+  bool get canPublish => this == draft || this == withdrawn;
+  bool get canWithdraw => this == published;
+  bool get isEditable => this != removed && this != unknown;
+}
+
+/// AnnouncementBusinessOut (hérite d'AnnouncementDetailOut → detail) : annonce vue par le gestionnaire.
+@freezed
+abstract class AnnouncementBusiness with _$AnnouncementBusiness {
+  const AnnouncementBusiness._();
+
+  const factory AnnouncementBusiness({
+    @JsonKey(readValue: readSelf, includeToJson: false)
+    required AnnouncementDetail detail,
+    @JsonKey(unknownEnumValue: AnnouncementStatus.unknown)
+    required AnnouncementStatus status,
+
+    /// Motif d'un retrait par la modération.
+    String? removedReason,
+    @Default(0) int viewCount,
+    DateTime? publishedAt,
+    DateTime? featuredUntil,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) = _AnnouncementBusiness;
+
+  factory AnnouncementBusiness.fromJson(Map<String, dynamic> json) =>
+      _$AnnouncementBusinessFromJson(json);
+
+  AnnouncementSummary get summary => detail.summary;
+  String get id => summary.id;
+  String get title => summary.title;
+}
+
+/// Corps de POST /business/announcements (AnnouncementCreate) et PATCH /{id} (AnnouncementUpdate).
+///
+/// Le lieu ne change pas après création (absent du PATCH). Une annonce gratuite part sans prix.
+/// Dates envoyées en UTC (heure d'Abidjan).
+class AnnouncementInput {
+  const AnnouncementInput({
+    required this.spaceId,
+    required this.title,
+    required this.type,
+    required this.startsAt,
+    required this.endsAt,
+    this.description,
+    this.imageUrl,
+    this.isFree = false,
+    this.priceFrom,
+    this.eventCategoryIds = const [],
+  });
+
+  factory AnnouncementInput.fromBusiness(AnnouncementBusiness announcement) {
+    final summary = announcement.summary;
+    return AnnouncementInput(
+      spaceId: summary.space.id,
+      title: summary.title,
+      type: summary.type,
+      startsAt: summary.startsAt,
+      // Toujours renseignée pour une annonce (date de fin obligatoire)
+      endsAt: summary.endsAt ?? summary.startsAt,
+      description: announcement.detail.description,
+      imageUrl: summary.imageUrl,
+      isFree: summary.isFree,
+      priceFrom: summary.priceFrom,
+      eventCategoryIds: [for (final category in summary.categories) category.id],
+    );
+  }
+
+  final String spaceId;
+  final String title;
+  final AnnouncementType type;
+  final DateTime startsAt;
+  final DateTime endsAt;
+  final String? description;
+  final String? imageUrl;
+  final bool isFree;
+  final int? priceFrom;
+  final List<String> eventCategoryIds;
+
+  static String? _text(String? value) {
+    final trimmed = value?.trim();
+    return (trimmed == null || trimmed.isEmpty) ? null : trimmed;
+  }
+
+  Map<String, Object?> _common() => {
+    'title': title.trim(),
+    'type': type.wire,
+    'description': _text(description),
+    'image_url': _text(imageUrl),
+    'starts_at': startsAt.toUtc().toIso8601String(),
+    'ends_at': endsAt.toUtc().toIso8601String(),
+    'is_free': isFree,
+    'price_from': isFree ? null : priceFrom,
+    'event_category_ids': eventCategoryIds,
+  };
+
+  /// Création ; `publish: true` publie immédiatement (refus possible : announcement_incomplete).
+  Map<String, Object?> toCreateJson({bool publish = false}) => {'space_id': spaceId, ..._common(), 'publish': publish};
+
+  /// Modification (sans le lieu).
+  Map<String, Object?> toUpdateJson() => _common();
+}

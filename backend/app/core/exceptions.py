@@ -77,7 +77,7 @@ class ConflictError(AppError):
 
 class BusinessRuleError(AppError):
     """Règle métier violée (stock épuisé, événement clos, solde insuffisant…)."""
-    status_code = status.HTTP_422_UNPROCESSABLE_ENTITY
+    status_code = status.HTTP_422_UNPROCESSABLE_CONTENT
     code = "business_rule"
     default_message = "Opération impossible"
 
@@ -113,7 +113,7 @@ async def validation_error_handler(_: Request, exc: RequestValidationError) -> J
         for err in exc.errors()
     ]
     return JSONResponse(
-        status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+        status_code=status.HTTP_422_UNPROCESSABLE_CONTENT,
         content=_error_body("validation_error", "Données invalides", details),
     )
 

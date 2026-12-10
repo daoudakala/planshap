@@ -47,6 +47,7 @@ from app.modules.events.schemas import (
 from app.modules.favorites.models import FavoriteEvent
 from app.modules.geo import service as geo_service
 from app.modules.geo.models import City, Commune, Neighborhood
+from app.modules.geo.schemas import Coordinates
 from app.modules.notifications import service as notifications_service
 from app.modules.organizers import service as organizers_service
 from app.modules.organizers.models import Organizer, OrganizerMember
@@ -55,6 +56,8 @@ from app.modules.spaces.models import Space
 from app.modules.users.models import User
 
 PUBLIC_STATUSES = (EventStatus.PUBLISHED, EventStatus.CLOSED)
+# Statuts où l'événement doit garder les informations exigées à la soumission
+_MUST_STAY_COMPLETE = (EventStatus.PUBLISHED, EventStatus.PENDING_REVIEW)
 VENUE_FIELDS = ("space_id", "venue_name", "address", "city_id", "commune_id", "neighborhood_id", "coordinates")
 
 
@@ -343,6 +346,13 @@ async def _venue_from_space(db: AsyncSession, space_id: uuid.UUID) -> dict:
     }
 
 
+def _coordinates(value: Coordinates | dict | None) -> Coordinates | None:
+    """model_dump() transforme les coordonnées en dict : on les reconvertit avant PostGIS."""
+    if value is None or isinstance(value, Coordinates):
+        return value
+    return Coordinates(**value)
+
+
 async def _venue_free(db: AsyncSession, values: dict) -> dict:
     if not values.get("venue_name") or not values.get("city_id"):
         raise BadRequestError(
@@ -361,7 +371,7 @@ async def _venue_free(db: AsyncSession, values: dict) -> dict:
         "city_id": values["city_id"],
         "commune_id": values.get("commune_id"),
         "neighborhood_id": values.get("neighborhood_id"),
-        "location": geo_service.coordinates_to_geom(values.get("coordinates")),
+        "location": geo_service.coordinates_to_geom(_coordinates(values.get("coordinates"))),
     }
 
 
@@ -430,6 +440,7 @@ async def _apply_update(db: AsyncSession, e: Event, data: EventUpdate) -> None:
         raise BusinessRuleError("La fin doit être postérieure au début", code="invalid_period")
 
     # Lieu : rattachement à un lieu PLAN SHAP, ou modification du lieu libre
+    venue: dict | None = None
     if venue_changes:
         if venue_changes.get("space_id"):
             venue = await _venue_from_space(db, venue_changes["space_id"])
@@ -444,6 +455,27 @@ async def _apply_update(db: AsyncSession, e: Event, data: EventUpdate) -> None:
             }
             current.update({k: v for k, v in venue_changes.items() if k != "space_id"})
             venue = await _venue_free(db, current)
+
+    # Publié ou en attente : l'événement garde ce qui a été exigé pour le soumettre.
+    # Vérifié avant toute écriture : en cas de refus, l'objet en session reste intact.
+    if e.status in _MUST_STAY_COMPLETE:
+        missing = []
+        if not changes.get("cover_url", e.cover_url):
+            missing.append("affiche")
+        if not changes.get("description", e.description):
+            missing.append("description")
+        if (venue["location"] if venue is not None else e.location) is None:
+            missing.append("coordonnées GPS du lieu")
+        if category_ids is not None and not await catalog_service.filter_active_event_category_ids(db, category_ids):
+            missing.append("au moins une catégorie")
+        if missing:
+            raise BusinessRuleError(
+                "Un événement publié ou en attente doit rester complet : " + ", ".join(missing),
+                code="event_incomplete",
+                details={"missing": missing},
+            )
+
+    if venue is not None:
         for key, value in venue.items():
             setattr(e, key, value)
 

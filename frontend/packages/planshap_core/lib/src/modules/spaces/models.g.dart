@@ -154,3 +154,70 @@ Map<String, dynamic> _$SpaceDetailToJson(_SpaceDetail instance) =>
       'services': instance.services.map((e) => e.toJson()).toList(),
       'share_url': instance.shareUrl,
     };
+
+_SpaceBusiness _$SpaceBusinessFromJson(Map<String, dynamic> json) =>
+    _SpaceBusiness(
+      detail: SpaceDetail.fromJson(
+        readSelf(json, 'detail') as Map<String, dynamic>,
+      ),
+      spaceTypeId: json['space_type_id'] as String?,
+      cityId: json['city_id'] as String,
+      communeId: json['commune_id'] as String?,
+      neighborhoodId: json['neighborhood_id'] as String?,
+      status: $enumDecode(
+        _$SpaceStatusEnumMap,
+        json['status'],
+        unknownValue: SpaceStatus.unknown,
+      ),
+      rejectionReason: json['rejection_reason'] as String?,
+      viewCount: (json['view_count'] as num?)?.toInt() ?? 0,
+      myRole: $enumDecodeNullable(
+        _$SpaceManagerRoleEnumMap,
+        json['my_role'],
+        unknownValue: SpaceManagerRole.unknown,
+      ),
+      submittedAt: json['submitted_at'] == null
+          ? null
+          : DateTime.parse(json['submitted_at'] as String),
+      publishedAt: json['published_at'] == null
+          ? null
+          : DateTime.parse(json['published_at'] as String),
+      featuredUntil: json['featured_until'] == null
+          ? null
+          : DateTime.parse(json['featured_until'] as String),
+      createdAt: DateTime.parse(json['created_at'] as String),
+      updatedAt: DateTime.parse(json['updated_at'] as String),
+    );
+
+Map<String, dynamic> _$SpaceBusinessToJson(_SpaceBusiness instance) =>
+    <String, dynamic>{
+      'space_type_id': instance.spaceTypeId,
+      'city_id': instance.cityId,
+      'commune_id': instance.communeId,
+      'neighborhood_id': instance.neighborhoodId,
+      'status': _$SpaceStatusEnumMap[instance.status]!,
+      'rejection_reason': instance.rejectionReason,
+      'view_count': instance.viewCount,
+      'my_role': _$SpaceManagerRoleEnumMap[instance.myRole],
+      'submitted_at': instance.submittedAt?.toIso8601String(),
+      'published_at': instance.publishedAt?.toIso8601String(),
+      'featured_until': instance.featuredUntil?.toIso8601String(),
+      'created_at': instance.createdAt.toIso8601String(),
+      'updated_at': instance.updatedAt.toIso8601String(),
+    };
+
+const _$SpaceStatusEnumMap = {
+  SpaceStatus.draft: 'draft',
+  SpaceStatus.pendingReview: 'pending_review',
+  SpaceStatus.published: 'published',
+  SpaceStatus.rejected: 'rejected',
+  SpaceStatus.suspended: 'suspended',
+  SpaceStatus.archived: 'archived',
+  SpaceStatus.unknown: 'unknown',
+};
+
+const _$SpaceManagerRoleEnumMap = {
+  SpaceManagerRole.owner: 'owner',
+  SpaceManagerRole.editor: 'editor',
+  SpaceManagerRole.unknown: 'unknown',
+};
