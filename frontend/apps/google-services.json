@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "559283815869",
+    "project_id": "planshap-f1ed8",
+    "storage_bucket": "planshap-f1ed8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:559283815869:android:b2c7c243a2df4012b57ed4",
+        "android_client_info": {
+          "package_name": "ci.planshap.planshap_mobile"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBAuYtvvJ73kU7UHs6HK_O8GOD95lfuY-w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

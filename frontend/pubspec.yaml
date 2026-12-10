@@ -1,0 +1,20 @@
+name: planshap_workspace
+publish_to: none
+
+environment:
+  sdk: ^3.9.0
+
+workspace:
+  - apps/mobile
+  - apps/dashboard
+  - packages/planshap_core
+  - packages/planshap_ui
+
+dev_dependencies:
+  melos: ^8.0.0
+
+melos:
+  scripts:
+     test:
+      description: Lance les tests de tous les paquets qui en ont
+      run: melos exec --dir-exists=test -- flutter test

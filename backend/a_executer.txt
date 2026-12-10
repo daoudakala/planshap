@@ -1,0 +1,23 @@
+# 1. Environnement Python
+python -m venv .venv
+source .venv/bin/activate            # Windows : .venv\Scripts\activate
+pip install -r requirements.txt
+
+# 2. Fichier d'environnement
+cp .env.example .env
+
+# 3. Services Docker
+docker compose up -d
+
+# 4. Modèle de migration (script.py.mako) : générer puis remettre NOS fichiers
+alembic init -t async alembic_tmp
+cp alembic_tmp/script.py.mako alembic/
+rm -rf alembic_tmp
+mkdir -p alembic/versions
+
+# 5. Première migration
+alembic revision --autogenerate -m "socle users geo catalog"
+alembic upgrade head
+
+# 6. Lancer l'API
+uvicorn app.main:app --reload

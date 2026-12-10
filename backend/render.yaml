@@ -1,0 +1,72 @@
+# PLAN SHAP — Blueprint Render (option A : tout gratuit, tâches dans l'API)
+# Région Frankfurt : la plus proche d'Abidjan parmi les régions Render.
+
+databases:
+  - name: planshap-db
+    plan: free                  # 256 Mo, 30 jours : environnement de test uniquement
+    region: frankfurt
+    databaseName: planshap
+    user: planshap
+    postgresMajorVersion: "16"
+    # Pas d'ipAllowList : accès externe autorisé (avec mot de passe + SSL) pour lancer les seeds depuis le Mac
+
+services:
+  - type: keyvalue
+    name: planshap-redis
+    plan: free
+    region: frankfurt
+    ipAllowList: []             # accessible uniquement depuis les services Render
+    maxmemoryPolicy: noeviction # ne jamais évincer les verrous des tâches
+
+  - type: web
+    name: planshap-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: test             # /docs visible, paiement simulé autorisé
+      - key: DEBUG
+        value: "false"
+      - key: TASKS_INLINE
+        value: "true"           # option A : l'API exécute les tâches périodiques
+      - key: WEB_CONCURRENCY
+        value: "1"              # 512 Mo sur le plan gratuit
+      - key: DATABASE_URL
+        fromDatabase:
+          name: planshap-db
+          property: connectionString
+      - key: REDIS_URL
+        fromService:
+          type: keyvalue
+          name: planshap-redis
+          property: connectionString
+      - key: FIREBASE_CREDENTIALS_FILE
+        value: /etc/secrets/firebase.json
+      - key: FUNDS_HOLD_HOURS
+        value: "48"
+      - key: MIN_WITHDRAWAL_AMOUNT
+        value: "5000"
+      - key: REFUND_RETURNS_COMMISSION
+        value: "true"
+      # Les autres variables (JWT, QR, Google, STORAGE_*, PAYMENT_*, CORS, FIRST_ADMIN_*)
+      # sont ajoutées dans le dashboard : voir la procédure.
+
+  # ------------------------------------------------------------------
+  # Option B : worker ARQ séparé (payant). Décommenter, puis passer
+  # TASKS_INLINE à "false" sur planshap-api.
+  # ------------------------------------------------------------------
+  # - type: worker
+  #   name: planshap-worker
+  #   runtime: docker
+  #   plan: starter
+  #   region: frankfurt
+  #   dockerfilePath: ./backend/Dockerfile
+  #   dockerContext: ./backend
+  #   dockerCommand: arq app.workers.settings.WorkerSettings
+  #   envVars:
+  #     - fromGroup: planshap-shared   # mêmes variables que l'API

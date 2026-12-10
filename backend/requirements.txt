@@ -1,0 +1,32 @@
+# --- API ---
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.32,<1.0
+python-multipart>=0.0.12
+email-validator>=2.2,<3.0
+
+# --- Configuration ---
+pydantic>=2.9,<3.0
+pydantic-settings>=2.6,<3.0
+
+# --- Base de données ---
+sqlalchemy[asyncio]>=2.0.36,<2.1
+asyncpg>=0.30,<1.0
+alembic>=1.14,<2.0
+geoalchemy2>=0.16,<1.0
+shapely>=2.0,<3.0
+
+# --- Sécurité / Auth ---
+argon2-cffi>=23.1,<26.0
+pyjwt[crypto]>=2.10,<3.0
+google-auth>=2.36,<3.0
+requests>=2.32,<3.0
+phonenumbers>=8.13,<10.0
+
+# --- Cache / tâches de fond ---
+redis>=5.2,<7.0
+arq>=0.26,<1.0
+
+# --- Services externes ---
+httpx>=0.28,<1.0
+boto3>=1.35,<2.0
+firebase-admin>=6.5,<8.0

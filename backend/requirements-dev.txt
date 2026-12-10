@@ -1,0 +1,5 @@
+# Dépendances de développement et de tests (jamais installées en production)
+-r requirements.txt
+
+pytest>=8.3,<9
+pytest-asyncio>=1.0,<2
