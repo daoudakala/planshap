@@ -10,8 +10,10 @@ les données préparées. La transaction englobante est annulée en fin de test.
 import itertools
 import uuid
 from datetime import UTC, datetime, timedelta
+from decimal import Decimal
 
 from geoalchemy2.elements import WKTElement
+from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.enums import (
@@ -19,17 +21,23 @@ from app.core.enums import (
     AnnouncementType,
     EventStatus,
     OrganizerMemberRole,
+    PayoutMethodStatus,
+    PayoutMethodType,
     PriceLevel,
     SpaceManagerRole,
     SpaceStatus,
+    UserRole,
 )
 from app.modules.announcements.models import Announcement
 from app.modules.catalog.models import Category, EventCategory
 from app.modules.events.models import Event, EventCategoryLink
+from app.modules.finance.models import CommissionRule, PayoutMethod
 from app.modules.geo.models import City, Region
 from app.modules.organizers.models import Organizer, OrganizerMember, OrganizerStatus
 from app.modules.spaces.models import Space, SpaceManager, SpaceMedia
+from app.modules.reviews.models import Review
 from app.modules.ticketing.models import TicketType
+from app.modules.users.models import User
 
 _seq = itertools.count(1)
 
@@ -289,3 +297,91 @@ async def create_announcement(
     db.add(announcement)
     await db.commit()
     return announcement
+
+
+async def end_event(db: AsyncSession, event: Event, *, hours_ago: float, duration: timedelta = timedelta(hours=4)) -> Event:
+    """Déplace un événement dans le passé : terminé depuis `hours_ago` heures (fonds libérés au-delà du délai)."""
+    event.ends_at = now() - timedelta(hours=hours_ago)
+    event.starts_at = event.ends_at - duration
+    await db.commit()
+    return event
+
+
+async def create_commission_rule(
+    db: AsyncSession,
+    *,
+    percent: str | Decimal = "5",
+    fixed_per_ticket: int = 0,
+    organizer: Organizer | None = None,
+    event: Event | None = None,
+) -> CommissionRule:
+    """Règle de commission active : globale par défaut, ou d'un organisateur / d'un événement."""
+    rule = CommissionRule(
+        percent=Decimal(str(percent)),
+        fixed_per_ticket=fixed_per_ticket,
+        organizer_id=organizer.id if organizer else None,
+        event_id=event.id if event else None,
+        is_active=True,
+    )
+    db.add(rule)
+    await db.commit()
+    return rule
+
+
+async def create_payout_method(
+    db: AsyncSession,
+    organizer: Organizer,
+    *,
+    status: PayoutMethodStatus = PayoutMethodStatus.VERIFIED,
+    phone: str = "+2250701020304",
+    is_default: bool = True,
+) -> PayoutMethod:
+    """Moyen de retrait Mobile Money, vérifié par défaut (prêt pour un retrait)."""
+    method = PayoutMethod(
+        organizer_id=organizer.id,
+        type=PayoutMethodType.MOBILE_MONEY,
+        provider_name="Wave",
+        account_holder="Titulaire Test",
+        phone=phone,
+        status=status,
+        is_default=is_default,
+        verified_at=now() if status == PayoutMethodStatus.VERIFIED else None,
+    )
+    db.add(method)
+    await db.commit()
+    return method
+
+
+# ----------------------------------------------------------------------
+# Administration et avis (lot A0a)
+# ----------------------------------------------------------------------
+
+async def make_admin(db: AsyncSession, user_id: uuid.UUID | str, *, role: UserRole = UserRole.ADMIN) -> User:
+    """Donne le rôle admin (ou super_admin) à un compte inscrit par l'API ; rôles relus à chaque requête."""
+    from app.modules.users import service as users_service
+
+    user = await db.get(User, uuid.UUID(str(user_id)))
+    users_service.add_role(user, role)
+    await db.commit()
+    return user
+
+
+async def create_review(
+    db: AsyncSession, space: Space, author_id: uuid.UUID | str, *, rating: int = 4, comment: str = "Très bon accueil."
+) -> Review:
+    """Avis publié, par le service (note du lieu recalculée comme en vrai)."""
+    from app.modules.reviews import service as reviews_service
+    from app.modules.reviews.schemas import ReviewUpsert
+
+    author = await db.get(User, uuid.UUID(str(author_id)))
+    await reviews_service.upsert_my_review(db, author, space.id, ReviewUpsert(rating=rating, comment=comment))
+    return await db.scalar(select(Review).where(Review.space_id == space.id, Review.user_id == author.id))
+
+
+async def report_review(db: AsyncSession, review: Review, reporter_id: uuid.UUID | str, *, reason: str = "spam") -> None:
+    """Signalement par le service (masquage automatique au 3e signalement ouvert)."""
+    from app.modules.reviews import service as reviews_service
+    from app.modules.reviews.schemas import ReviewReportCreate
+
+    reporter = await db.get(User, uuid.UUID(str(reporter_id)))
+    await reviews_service.report_review(db, reporter, review.id, ReviewReportCreate(reason=reason))

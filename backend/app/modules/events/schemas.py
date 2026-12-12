@@ -82,6 +82,10 @@ class EventDetailOut(EventCardOut):
 
 
 class EventBusinessOut(EventDetailOut):
+    # Identifiants de la localisation (formulaire du dashboard : listes ville / commune / quartier)
+    city_id: uuid.UUID
+    commune_id: uuid.UUID | None
+    neighborhood_id: uuid.UUID | None
     status: EventStatus
     capacity: int | None
     rejection_reason: str | None

@@ -2,18 +2,18 @@
 Logique du module geo : listes en cascade, sélecteur unifié,
 contrôle de cohérence des localisations, conversions PostGIS ↔ coordonnées.
 
-Les fonctions d'administration (création/modification) seront ajoutées
-avec geo/router_admin.py.
+Administration : création / modification (jamais de suppression : is_active), slug figé à la création,
+nom unique au même niveau (accents et majuscules ignorés, `name_taken`).
 """
 
 import uuid
 
 from geoalchemy2.elements import WKBElement, WKTElement
 from geoalchemy2.shape import to_shape
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
-from app.core.exceptions import NotFoundError
+from app.core.exceptions import ConflictError, NotFoundError
 from app.core.utils import slugify
 from app.modules.geo.schemas import (
     CityAdminOut,
@@ -262,10 +262,34 @@ async def _get(db: AsyncSession, model, item_id: uuid.UUID, label: str):  # noqa
     return item
 
 
+async def _ensure_unique_name(
+    db: AsyncSession, model, name: str, *, exclude_id: uuid.UUID | None = None, **scope  # noqa: ANN001
+) -> None:
+    """Refuse un nom déjà pris au même niveau (« Cocody » et « cocody » sont le même nom)."""
+    query = select(model.id).where(
+        func.lower(func.unaccent(model.name)) == func.lower(func.unaccent(name.strip()))
+    ).filter_by(**scope)
+    if exclude_id:
+        query = query.where(model.id != exclude_id)
+    if await db.scalar(query.limit(1)):
+        raise ConflictError(f"« {name.strip()} » existe déjà", code="name_taken")
+
+
+async def _check_rename(db: AsyncSession, model, item, changes: dict, **scope) -> None:  # noqa: ANN001
+    """Contrôle du nouveau nom, avant toute écriture."""
+    if changes.get("name"):
+        await _ensure_unique_name(db, model, changes["name"], exclude_id=item.id, **scope)
+
+
 def _apply(item, changes: dict) -> None:  # noqa: ANN001
     """Applique les champs modifiés ; un nom vide est ignoré ; le slug ne change jamais."""
+    if "cover_url" in changes:
+        # Le formulaire dit cover_url, la colonne s'appelle cover_image_url
+        changes["cover_image_url"] = changes.pop("cover_url")
     if "coordinates" in changes:
-        item.location = coordinates_to_geom(changes.pop("coordinates"))
+        # model_dump() a transformé Coordinates en dict : on le reconvertit
+        coords = changes.pop("coordinates")
+        item.location = coordinates_to_geom(Coordinates(**coords) if isinstance(coords, dict) else coords)
     for key, value in changes.items():
         if key == "name":
             if not value:
@@ -288,6 +312,7 @@ async def admin_list_regions(db: AsyncSession) -> list[RegionAdminOut]:
 
 
 async def admin_create_region(db: AsyncSession, data: RegionCreate) -> RegionAdminOut:
+    await _ensure_unique_name(db, Region, data.name)
     region = Region(
         name=data.name.strip(),
         slug=await _unique_slug(db, Region, slugify(data.name)),
@@ -301,7 +326,9 @@ async def admin_create_region(db: AsyncSession, data: RegionCreate) -> RegionAdm
 
 async def admin_update_region(db: AsyncSession, region_id: uuid.UUID, data: RegionUpdate) -> RegionAdminOut:
     region = await _get(db, Region, region_id, "Région")
-    _apply(region, data.model_dump(exclude_unset=True))
+    changes = data.model_dump(exclude_unset=True)
+    await _check_rename(db, Region, region, changes)
+    _apply(region, changes)
     await db.commit()
     return _region_admin(region)
 
@@ -321,13 +348,14 @@ async def admin_list_cities(db: AsyncSession, region_id: uuid.UUID | None = None
 
 async def admin_create_city(db: AsyncSession, data: CityCreate) -> CityAdminOut:
     await _get(db, Region, data.region_id, "Région")
+    await _ensure_unique_name(db, City, data.name)
     city = City(
         region_id=data.region_id,
         name=data.name.strip(),
         slug=await _unique_slug(db, City, slugify(data.name)),
         location=coordinates_to_geom(data.coordinates),
         description=data.description,
-        cover_url=data.cover_url,
+        cover_image_url=data.cover_url,
         is_featured=data.is_featured,
         sort_order=data.sort_order,
     )
@@ -345,6 +373,7 @@ async def admin_update_city(db: AsyncSession, city_id: uuid.UUID, data: CityUpda
     changes = data.model_dump(exclude_unset=True)
     if changes.get("region_id"):
         await _get(db, Region, changes["region_id"], "Région")
+    await _check_rename(db, City, city, changes)
     _apply(city, changes)
     await db.commit()
     return _city_admin(city)
@@ -365,6 +394,7 @@ async def admin_list_communes(db: AsyncSession, city_id: uuid.UUID) -> list[Comm
 
 async def admin_create_commune(db: AsyncSession, data: CommuneCreate) -> CommuneAdminOut:
     await _get(db, City, data.city_id, "Ville")
+    await _ensure_unique_name(db, Commune, data.name, city_id=data.city_id)
     commune = Commune(
         city_id=data.city_id,
         name=data.name.strip(),
@@ -380,7 +410,9 @@ async def admin_create_commune(db: AsyncSession, data: CommuneCreate) -> Commune
 
 async def admin_update_commune(db: AsyncSession, commune_id: uuid.UUID, data: CommuneUpdate) -> CommuneAdminOut:
     commune = await _get(db, Commune, commune_id, "Commune")
-    _apply(commune, data.model_dump(exclude_unset=True))
+    changes = data.model_dump(exclude_unset=True)
+    await _check_rename(db, Commune, commune, changes, city_id=commune.city_id)
+    _apply(commune, changes)
     await db.commit()
     return _commune_admin(commune)
 
@@ -404,6 +436,7 @@ async def admin_list_neighborhoods(db: AsyncSession, commune_id: uuid.UUID) -> l
 
 async def admin_create_neighborhood(db: AsyncSession, data: NeighborhoodCreate) -> NeighborhoodAdminOut:
     await _get(db, Commune, data.commune_id, "Commune")
+    await _ensure_unique_name(db, Neighborhood, data.name, commune_id=data.commune_id)
     neighborhood = Neighborhood(
         commune_id=data.commune_id,
         name=data.name.strip(),
@@ -421,6 +454,8 @@ async def admin_update_neighborhood(
     db: AsyncSession, neighborhood_id: uuid.UUID, data: NeighborhoodUpdate
 ) -> NeighborhoodAdminOut:
     neighborhood = await _get(db, Neighborhood, neighborhood_id, "Quartier")
-    _apply(neighborhood, data.model_dump(exclude_unset=True))
+    changes = data.model_dump(exclude_unset=True)
+    await _check_rename(db, Neighborhood, neighborhood, changes, commune_id=neighborhood.commune_id)
+    _apply(neighborhood, changes)
     await db.commit()
     return _neighborhood_admin(neighborhood)

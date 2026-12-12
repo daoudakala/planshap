@@ -195,6 +195,9 @@ async def _business_out(db: AsyncSession, e: Event) -> EventBusinessOut:
     data = _detail_data(e, refs, utcnow())
     data.update(
         {
+            "city_id": e.city_id,
+            "commune_id": e.commune_id,
+            "neighborhood_id": e.neighborhood_id,
             "status": e.status,
             "capacity": e.capacity,
             "rejection_reason": e.rejection_reason,

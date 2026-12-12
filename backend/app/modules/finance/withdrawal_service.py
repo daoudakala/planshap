@@ -316,6 +316,10 @@ async def admin_verify_payout_method(db: AsyncSession, admin: User, method_id: u
     method = await db.get(PayoutMethod, method_id)
     if method is None:
         raise NotFoundError("Moyen de retrait introuvable")
+    if method.status == PayoutMethodStatus.DISABLED:
+        # Un moyen désactivé (ancien numéro, compte fermé) ne redevient jamais utilisable :
+        # le propriétaire en ajoute un nouveau, qui passe à son tour par la vérification.
+        raise BusinessRuleError("Ce moyen de retrait est désactivé", code="method_disabled")
     method.status = PayoutMethodStatus.VERIFIED
     method.verified_at = utcnow()
     method.verified_by = admin.id

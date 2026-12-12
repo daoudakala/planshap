@@ -149,5 +149,7 @@ class UserAdminOut(UserOut):
     """Vue admin d'un compte."""
     last_login_at: datetime | None
     updated_at: datetime
-    has_password: bool
-    google_linked: bool
+    # Valeurs par défaut obligatoires : model_validate(user) les valide AVANT que le service ne les
+    # renseigne par model_copy (sans défaut : ValidationError → 500 sur toutes les routes /admin/users)
+    has_password: bool = False
+    google_linked: bool = False

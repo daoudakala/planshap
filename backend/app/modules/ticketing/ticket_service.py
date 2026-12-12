@@ -23,6 +23,7 @@ from app.core.permissions import ORGANIZER_MANAGERS, ensure_organizer_access
 from app.core.utils import generate_ticket_code, utcnow
 from app.modules.events import service as events_service
 from app.modules.events.models import Event
+from app.modules.organizers import service as organizers_service
 from app.modules.geo.models import City, Commune
 from app.modules.ticketing import qr
 from app.modules.ticketing.models import Order, OrderItem, Ticket, TicketType
@@ -158,6 +159,18 @@ async def _check_capacity(
         )
 
 
+async def _ensure_can_price(db: AsyncSession, event: Event, price: int) -> None:
+    """Une catégorie payante n'est créée (ou rendue payante) que si l'organisateur peut vendre
+    (niveau 4, actif) : sinon l'événement afficherait un prix que personne ne peut payer."""
+    if price > 0:
+        organizers_service.ensure_can_sell(await organizers_service.get_organizer(db, event.organizer_id))
+
+
+def _ensure_sales_window(start: datetime | None, end: datetime | None) -> None:
+    if start and end and end <= start:
+        raise BusinessRuleError("La fin de vente doit être postérieure au début", code="invalid_period")
+
+
 async def list_business_ticket_types(
     db: AsyncSession, user: User, event_id: uuid.UUID
 ) -> list[TicketTypeBusinessOut]:
@@ -172,6 +185,8 @@ async def create_ticket_type(
     event = await _get_managed_event(db, user, event_id)
     if event.status in CLOSED_EVENT_STATUSES:
         raise BusinessRuleError("Événement annulé ou clôturé", code="invalid_status")
+    _ensure_sales_window(data.sales_start_at, data.sales_end_at)
+    await _ensure_can_price(db, event, data.price)
     await _check_capacity(db, event, exclude_id=None, new_quantity=data.quantity)
 
     tt = TicketType(event_id=event.id, **data.model_dump())
@@ -203,18 +218,24 @@ async def update_ticket_type(
             "Créez une nouvelle catégorie.",
             code="price_locked",
         )
-    if "quantity" in changes and changes["quantity"] is not None:
-        if changes["quantity"] < engaged:
-            raise BusinessRuleError(
-                f"La quantité ne peut pas descendre sous {engaged} (billets vendus ou réservés)",
-                code="quantity_too_low",
-            )
-        await _check_capacity(db, event, exclude_id=tt.id, new_quantity=changes["quantity"])
+    if "price" in changes and changes["price"] is not None:
+        await _ensure_can_price(db, event, changes["price"])
 
-    start = changes.get("sales_start_at", tt.sales_start_at)
-    end = changes.get("sales_end_at", tt.sales_end_at)
-    if start and end and end <= start:
-        raise BusinessRuleError("La fin de vente doit être postérieure au début", code="invalid_period")
+    new_quantity = changes.get("quantity") if changes.get("quantity") is not None else tt.quantity
+    if new_quantity < engaged:
+        raise BusinessRuleError(
+            f"La quantité ne peut pas descendre sous {engaged} (billets vendus ou réservés)",
+            code="quantity_too_low",
+        )
+    # Jauge : vérifiée si la quantité change, ou si une catégorie inactive est remise en vente
+    # (une catégorie inactive ne compte pas dans la jauge : la réactiver peut la dépasser)
+    reactivated = changes.get("is_active") is True and not tt.is_active
+    if changes.get("quantity") is not None or reactivated:
+        will_be_active = changes.get("is_active", tt.is_active) is not False
+        if will_be_active:
+            await _check_capacity(db, event, exclude_id=tt.id, new_quantity=new_quantity)
+
+    _ensure_sales_window(changes.get("sales_start_at", tt.sales_start_at), changes.get("sales_end_at", tt.sales_end_at))
 
     for key, value in changes.items():
         if value is None and key in ("name", "price", "quantity", "max_per_order",

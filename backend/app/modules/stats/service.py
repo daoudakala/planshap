@@ -16,7 +16,7 @@ import uuid
 from datetime import date, datetime, time, timedelta
 
 from redis.exceptions import RedisError
-from sqlalchemy import Date, case, cast, distinct, func, select
+from sqlalchemy import Date, case, cast, distinct, func, literal_column, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -101,8 +101,16 @@ def _period(days: int) -> tuple[date, date, datetime]:
 
 
 def _local_day(column):  # noqa: ANN001,ANN202
-    """Date locale d'une colonne timestamptz (pour les regroupements par jour)."""
-    return cast(func.timezone(settings.DEFAULT_TIMEZONE, column), Date)
+    """
+    Date locale d'une colonne timestamptz (pour les regroupements par jour).
+
+    Fuseau écrit en littéral SQL, pas en paramètre : la même expression apparaît dans SELECT
+    et GROUP BY, et deux paramètres distincts ($1, $2) empêcheraient PostgreSQL de les reconnaître
+    comme identiques (« must appear in the GROUP BY clause »). Le nom vient de la configuration
+    et est vérifié par zoneinfo (local_tz) : aucune saisie utilisateur.
+    """
+    zone = settings.DEFAULT_TIMEZONE.replace("'", "")
+    return cast(func.timezone(literal_column(f"'{zone}'"), column), Date)
 
 
 def _all_days(start: date, end: date) -> list[date]:

@@ -1,13 +1,13 @@
 """
 Logique du module catalog : lecture des référentiels publics.
 
-Les fonctions d'administration (création/modification) seront ajoutées
-avec catalog/router_admin.py.
+Administration : création / modification (jamais de suppression : is_active), slug figé à la création,
+nom unique au même niveau (accents et majuscules ignorés, `name_taken`).
 """
 
 import uuid
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.modules.catalog.models import Category, EventCategory, Interest, Service, SpaceType
@@ -19,7 +19,7 @@ from app.modules.catalog.schemas import (
     ServiceOut,
     SpaceTypeOut,
 )
-from app.core.exceptions import BadRequestError, NotFoundError
+from app.core.exceptions import BadRequestError, ConflictError, NotFoundError
 from app.core.utils import slugify
 from app.modules.catalog.schemas import (
     CategoryAdminOut,
@@ -196,10 +196,33 @@ async def _get(db: AsyncSession, model, item_id: uuid.UUID, label: str):  # noqa
     return item
 
 
-def _apply(item, changes: dict) -> None:  # noqa: ANN001
-    """Champs modifiés ; valeurs obligatoires vides ignorées ; le slug ne change jamais."""
+async def _ensure_unique_name(
+    db: AsyncSession, model, name: str, *, exclude_id: uuid.UUID | None = None, **scope  # noqa: ANN001
+) -> None:
+    """Refuse un nom déjà pris au même niveau (« Maquis » et « maquis » sont le même nom)."""
+    query = select(model.id).where(
+        func.lower(func.unaccent(model.name)) == func.lower(func.unaccent(name.strip()))
+    ).filter_by(**scope)
+    if exclude_id:
+        query = query.where(model.id != exclude_id)
+    if await db.scalar(query.limit(1)):
+        raise ConflictError(f"« {name.strip()} » existe déjà", code="name_taken")
+
+
+async def _check_rename(db: AsyncSession, model, item, changes: dict, **scope) -> None:  # noqa: ANN001
+    """Contrôle du nouveau nom, avant toute écriture."""
+    if changes.get("name"):
+        await _ensure_unique_name(db, model, changes["name"], exclude_id=item.id, **scope)
+
+
+def _apply(item, changes: dict, nullable: tuple[str, ...] = ()) -> None:  # noqa: ANN001
+    """
+    Champs modifiés ; le slug ne change jamais.
+    Un null n'efface que les champs facultatifs de CE modèle (`nullable`) ; ailleurs il est ignoré
+    (sinon : NULL dans une colonne obligatoire, refusé par la base → 500).
+    """
     for key, value in changes.items():
-        if value is None and key not in ("description", "icon", "category_id", "event_category_id"):
+        if value is None and key not in nullable:
             continue
         setattr(item, key, value.strip() if key == "name" else value)
 
@@ -212,6 +235,7 @@ async def admin_list_categories(db: AsyncSession) -> list[CategoryAdminOut]:
 
 
 async def admin_create_category(db: AsyncSession, data: CategoryCreate) -> CategoryAdminOut:
+    await _ensure_unique_name(db, Category, data.name)
     category = Category(**data.model_dump(), slug=await _unique_slug(db, Category, slugify(data.name)))
     category.name = category.name.strip()
     db.add(category)
@@ -224,7 +248,9 @@ async def admin_update_category(
     db: AsyncSession, category_id: uuid.UUID, data: CategoryUpdate
 ) -> CategoryAdminOut:
     category = await _get(db, Category, category_id, "Catégorie")
-    _apply(category, data.model_dump(exclude_unset=True))
+    changes = data.model_dump(exclude_unset=True)
+    await _check_rename(db, Category, category, changes)
+    _apply(category, changes, nullable=("description",))
     await db.commit()
     return CategoryAdminOut.model_validate(category)
 
@@ -240,6 +266,7 @@ async def admin_list_space_types(db: AsyncSession, category_id: uuid.UUID) -> li
 
 async def admin_create_space_type(db: AsyncSession, data: SpaceTypeCreate) -> SpaceTypeAdminOut:
     await _get(db, Category, data.category_id, "Catégorie")
+    await _ensure_unique_name(db, SpaceType, data.name, category_id=data.category_id)
     space_type = SpaceType(
         category_id=data.category_id,
         name=data.name.strip(),
@@ -257,7 +284,9 @@ async def admin_update_space_type(
 ) -> SpaceTypeAdminOut:
     """La catégorie d'un type ne change pas (cohérence des fiches existantes)."""
     space_type = await _get(db, SpaceType, type_id, "Type")
-    _apply(space_type, data.model_dump(exclude_unset=True))
+    changes = data.model_dump(exclude_unset=True)
+    await _check_rename(db, SpaceType, space_type, changes, category_id=space_type.category_id)
+    _apply(space_type, changes)
     await db.commit()
     return SpaceTypeAdminOut.model_validate(space_type)
 
@@ -270,6 +299,7 @@ async def admin_list_services(db: AsyncSession) -> list[ServiceAdminOut]:
 
 
 async def admin_create_service(db: AsyncSession, data: ServiceCreate) -> ServiceAdminOut:
+    await _ensure_unique_name(db, Service, data.name)
     service_ = Service(**data.model_dump(), slug=await _unique_slug(db, Service, slugify(data.name)))
     service_.name = service_.name.strip()
     db.add(service_)
@@ -280,7 +310,9 @@ async def admin_create_service(db: AsyncSession, data: ServiceCreate) -> Service
 
 async def admin_update_service(db: AsyncSession, service_id: uuid.UUID, data: ServiceUpdate) -> ServiceAdminOut:
     service_ = await _get(db, Service, service_id, "Service")
-    _apply(service_, data.model_dump(exclude_unset=True))
+    changes = data.model_dump(exclude_unset=True)
+    await _check_rename(db, Service, service_, changes)
+    _apply(service_, changes)
     await db.commit()
     return ServiceAdminOut.model_validate(service_)
 
@@ -293,6 +325,7 @@ async def admin_list_event_categories(db: AsyncSession) -> list[EventCategoryAdm
 
 
 async def admin_create_event_category(db: AsyncSession, data: EventCategoryCreate) -> EventCategoryAdminOut:
+    await _ensure_unique_name(db, EventCategory, data.name)
     category = EventCategory(**data.model_dump(), slug=await _unique_slug(db, EventCategory, slugify(data.name)))
     category.name = category.name.strip()
     db.add(category)
@@ -305,7 +338,9 @@ async def admin_update_event_category(
     db: AsyncSession, category_id: uuid.UUID, data: EventCategoryUpdate
 ) -> EventCategoryAdminOut:
     category = await _get(db, EventCategory, category_id, "Catégorie d'événements")
-    _apply(category, data.model_dump(exclude_unset=True))
+    changes = data.model_dump(exclude_unset=True)
+    await _check_rename(db, EventCategory, category, changes)
+    _apply(category, changes)
     await db.commit()
     return EventCategoryAdminOut.model_validate(category)
 
@@ -328,6 +363,7 @@ async def admin_list_interests(db: AsyncSession) -> list[InterestAdminOut]:
 
 async def admin_create_interest(db: AsyncSession, data: InterestCreate) -> InterestAdminOut:
     await _check_interest_links(db, data.category_id, data.event_category_id)
+    await _ensure_unique_name(db, Interest, data.name)
     interest = Interest(**data.model_dump(), slug=await _unique_slug(db, Interest, slugify(data.name)))
     interest.name = interest.name.strip()
     db.add(interest)
@@ -342,6 +378,7 @@ async def admin_update_interest(
     interest = await _get(db, Interest, interest_id, "Centre d'intérêt")
     changes = data.model_dump(exclude_unset=True)
     await _check_interest_links(db, changes.get("category_id"), changes.get("event_category_id"))
-    _apply(interest, changes)
+    await _check_rename(db, Interest, interest, changes)
+    _apply(interest, changes, nullable=("icon", "category_id", "event_category_id"))
     await db.commit()
     return InterestAdminOut.model_validate(interest)

@@ -16,6 +16,7 @@ from app.modules.spaces.schemas import (
     SpaceCreate,
     SpaceFeature,
     SpaceManagerAdd,
+    SpaceManagerOut,
     SpaceReject,
     SpaceUpdate,
 )
@@ -90,6 +91,12 @@ async def set_featured(
 
 
 # --- Gestionnaires ---
+
+@router.get("/{space_id}/managers", response_model=list[SpaceManagerOut])
+async def list_managers(space_id: uuid.UUID, _: AdminUser, db: DbSession) -> list[SpaceManagerOut]:
+    """Équipe du lieu : propriétaires d'abord, puis par ancienneté."""
+    return await service.admin_list_managers(db, space_id)
+
 
 @router.post("/{space_id}/managers", status_code=status.HTTP_204_NO_CONTENT)
 async def add_manager(

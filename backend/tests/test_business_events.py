@@ -79,6 +79,10 @@ async def test_create_with_free_venue_is_a_draft(client: AsyncClient, db: AsyncS
     assert body["venue"]["name"] == "Espace Ficgayo"
     assert body["venue"]["space_id"] is None
     assert body["coordinates"] == {"latitude": 5.33, "longitude": -4.07}
+    # Identifiants de la localisation, pour le formulaire du dashboard
+    assert body["city_id"] == str(city.id)
+    assert body["commune_id"] is None
+    assert body["neighborhood_id"] is None
     day = datetime.fromisoformat(payload["starts_at"]).astimezone(UTC).strftime("%d-%m-%Y")
     assert body["slug"].startswith(slugify(f"Nuit du Zouglou {day}"))
 
@@ -95,6 +99,7 @@ async def test_create_at_published_space_copies_its_venue(client: AsyncClient, d
     assert venue["space_id"] == str(space.id)
     assert venue["space_slug"] == space.slug
     assert response.json()["coordinates"] is not None
+    assert response.json()["city_id"] == str(space.city_id)
 
 
 async def test_create_at_unpublished_space_is_refused(client: AsyncClient, db: AsyncSession) -> None:

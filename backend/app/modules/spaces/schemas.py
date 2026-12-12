@@ -7,7 +7,7 @@ from typing import Annotated
 
 from pydantic import BaseModel, Field, HttpUrl, field_validator, model_validator
 
-from app.core.enums import PriceLevel, SpaceManagerRole, SpaceStatus
+from app.core.enums import PriceLevel, SpaceManagerRole, SpaceStatus, UserStatus
 from app.modules.catalog.schemas import ServiceOut
 from app.modules.geo.schemas import Coordinates
 from app.modules.users.schemas import PhoneNumber
@@ -195,6 +195,17 @@ class SpaceFeature(BaseModel):
 class SpaceManagerAdd(BaseModel):
     user_id: uuid.UUID
     role: SpaceManagerRole = SpaceManagerRole.EDITOR
+
+
+class SpaceManagerOut(BaseModel):
+    """Admin : membre de l'équipe d'un lieu (propriétaires d'abord, puis par ancienneté)."""
+    user_id: uuid.UUID
+    full_name: str
+    phone: str
+    email: str | None
+    user_status: UserStatus
+    role: SpaceManagerRole
+    created_at: datetime
 
 
 # ----------------------------------------------------------------------

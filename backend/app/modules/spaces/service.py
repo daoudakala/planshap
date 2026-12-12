@@ -14,7 +14,7 @@ import uuid
 from dataclasses import dataclass, field
 from datetime import datetime
 
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import case, delete, func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
@@ -47,6 +47,7 @@ from app.modules.spaces.schemas import (
     SpaceCreate,
     SpaceDetailOut,
     SpaceManagerAdd,
+    SpaceManagerOut,
     SpaceMediaIn,
     SpaceMediaOut,
     SpaceSearchParams,
@@ -720,6 +721,47 @@ async def admin_set_featured(
     return await _business_out(db, space)
 
 
+async def admin_list_managers(db: AsyncSession, space_id: uuid.UUID) -> list[SpaceManagerOut]:
+    await _get_space(db, space_id)
+    rows = await db.execute(
+        select(SpaceManager, User)
+        .join(User, User.id == SpaceManager.user_id)
+        .where(SpaceManager.space_id == space_id)
+        .order_by(
+            case((SpaceManager.role == SpaceManagerRole.OWNER, 0), else_=1),
+            SpaceManager.created_at,
+            User.full_name,
+        )
+    )
+    return [
+        SpaceManagerOut(
+            user_id=user.id,
+            full_name=user.full_name,
+            phone=user.phone,
+            email=user.email,
+            user_status=user.status,
+            role=manager.role,
+            created_at=manager.created_at,
+        )
+        for manager, user in rows
+    ]
+
+
+async def _owner_count(db: AsyncSession, space_id: uuid.UUID) -> int:
+    return await db.scalar(
+        select(func.count()).select_from(SpaceManager).where(
+            SpaceManager.space_id == space_id, SpaceManager.role == SpaceManagerRole.OWNER
+        )
+    ) or 0
+
+
+def _last_owner_error() -> BusinessRuleError:
+    return BusinessRuleError(
+        "Ce lieu doit garder au moins un propriétaire : ajoutez d'abord le nouveau propriétaire",
+        code="last_owner",
+    )
+
+
 async def admin_add_manager(db: AsyncSession, space_id: uuid.UUID, data: SpaceManagerAdd) -> None:
     await _get_space(db, space_id)
     user = await db.get(User, data.user_id)
@@ -736,6 +778,13 @@ async def admin_add_manager(db: AsyncSession, space_id: uuid.UUID, data: SpaceMa
         )
     )
     if existing:
+        # Le dernier propriétaire ne repasse pas éditeur (vérifié avant d'écrire)
+        if (
+            existing.role == SpaceManagerRole.OWNER
+            and data.role != SpaceManagerRole.OWNER
+            and await _owner_count(db, space_id) <= 1
+        ):
+            raise _last_owner_error()
         existing.role = data.role
     else:
         db.add(SpaceManager(space_id=space_id, user_id=data.user_id, role=data.role))
@@ -743,13 +792,15 @@ async def admin_add_manager(db: AsyncSession, space_id: uuid.UUID, data: SpaceMa
 
 
 async def admin_remove_manager(db: AsyncSession, space_id: uuid.UUID, user_id: uuid.UUID) -> None:
-    result = await db.execute(
-        delete(SpaceManager).where(
-            SpaceManager.space_id == space_id, SpaceManager.user_id == user_id
-        )
+    manager = await db.scalar(
+        select(SpaceManager).where(SpaceManager.space_id == space_id, SpaceManager.user_id == user_id)
     )
-    if result.rowcount == 0:
+    if manager is None:
         raise NotFoundError("Gestionnaire introuvable")
+    # Toujours au moins un propriétaire (même règle que les organisateurs)
+    if manager.role == SpaceManagerRole.OWNER and await _owner_count(db, space_id) <= 1:
+        raise _last_owner_error()
+    await db.execute(delete(SpaceManager).where(SpaceManager.id == manager.id))
     await db.commit()
 
 
