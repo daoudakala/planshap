@@ -4,6 +4,7 @@ import '../../filters/search_filters.dart';
 import '../catalog/models.dart';
 import '../../json_helpers.dart';
 import '../geo/models.dart';
+import '../media/video.dart';
 
 part 'models.freezed.dart';
 part 'models.g.dart';
@@ -74,10 +75,15 @@ abstract class AnnouncementDetail with _$AnnouncementDetail {
     String? phone,
     String? whatsapp,
     required String shareUrl,
+    String? videoUrl,
+    int? videoDurationSeconds,
   }) = _AnnouncementDetail;
 
   factory AnnouncementDetail.fromJson(Map<String, dynamic> json) =>
       _$AnnouncementDetailFromJson(json);
+
+  /// Vidéo de présentation (null si absente).
+  PresentationVideo? get video => PresentationVideo.fromFields(videoUrl, videoDurationSeconds);
 
   bool get hasContact => phone != null || whatsapp != null;
 }
@@ -151,6 +157,7 @@ class AnnouncementInput {
     required this.endsAt,
     this.description,
     this.imageUrl,
+    this.video,
     this.isFree = false,
     this.priceFrom,
     this.eventCategoryIds = const [],
@@ -167,6 +174,7 @@ class AnnouncementInput {
       endsAt: summary.endsAt ?? summary.startsAt,
       description: announcement.detail.description,
       imageUrl: summary.imageUrl,
+      video: announcement.detail.video,
       isFree: summary.isFree,
       priceFrom: summary.priceFrom,
       eventCategoryIds: [for (final category in summary.categories) category.id],
@@ -180,6 +188,9 @@ class AnnouncementInput {
   final DateTime endsAt;
   final String? description;
   final String? imageUrl;
+
+  /// Vidéo de présentation ; null = aucune (retirée si l'annonce en avait une).
+  final PresentationVideo? video;
   final bool isFree;
   final int? priceFrom;
   final List<String> eventCategoryIds;
@@ -194,6 +205,7 @@ class AnnouncementInput {
     'type': type.wire,
     'description': _text(description),
     'image_url': _text(imageUrl),
+    ...PresentationVideo.toFields(video),
     'starts_at': startsAt.toUtc().toIso8601String(),
     'ends_at': endsAt.toUtc().toIso8601String(),
     'is_free': isFree,

@@ -3,6 +3,7 @@ import 'package:intl/date_symbol_data_local.dart';
 import 'package:planshap_core/planshap_core.dart';
 import 'package:planshap_dashboard/features/announcements/application/announcement_editor.dart';
 import 'package:planshap_dashboard/router/access.dart';
+import 'package:planshap_dashboard/shared/date_time_field.dart';
 import 'package:planshap_dashboard/shared/formatting.dart';
 
 void main() {
@@ -59,10 +60,7 @@ void main() {
 
     test('affichage d’une période sur un ou plusieurs jours', () {
       expect(formatDateTime(start), '14 déc. 2026 · 20 h 30');
-      expect(
-        formatPeriod(DateTime.utc(2026, 12, 14, 18), DateTime.utc(2026, 12, 14, 23)),
-        '14 déc. 2026 · 18 h – 23 h',
-      );
+      expect(formatPeriod(DateTime.utc(2026, 12, 14, 18), DateTime.utc(2026, 12, 14, 23)), '14 déc. 2026 · 18 h – 23 h');
       expect(
         formatPeriod(DateTime.utc(2026, 12, 14, 20), DateTime.utc(2026, 12, 15, 2)),
         '14 déc. 2026 · 20 h → 15 déc. 2026 · 2 h',

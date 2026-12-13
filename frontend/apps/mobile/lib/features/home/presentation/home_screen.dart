@@ -5,7 +5,6 @@ import 'package:planshap_core/planshap_core.dart';
 import 'package:planshap_ui/planshap_ui.dart';
 
 import '../../../router/router.dart';
-import '../../../shared/category_icons.dart';
 import '../../../shared/model_cards.dart';
 import '../../location/application/zone_controller.dart';
 import '../application/home_controller.dart';

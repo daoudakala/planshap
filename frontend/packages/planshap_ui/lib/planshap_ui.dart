@@ -24,3 +24,4 @@ export 'src/components/section_header.dart';
 export 'src/components/state_views.dart';
 export 'src/components/status_badge.dart';
 export 'src/components/detail_parts.dart';
+export 'src/components/catalog_icons.dart';

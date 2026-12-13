@@ -22,6 +22,7 @@ from sqlalchemy import (
     ForeignKey,
     Index,
     Integer,
+    SmallInteger,
     String,
     Text,
     Uuid,
@@ -58,6 +59,9 @@ class Announcement(UUIDMixin, TimestampMixin, Base):
     )
     description: Mapped[str | None] = mapped_column(Text)
     image_url: Mapped[str | None] = mapped_column(String(500))
+    # Vidéo de présentation (MP4, 90 s max ; facultative, hors complétude)
+    video_url: Mapped[str | None] = mapped_column(String(500))
+    video_duration_seconds: Mapped[int | None] = mapped_column(SmallInteger)
 
     # Période (UTC). La date de fin est obligatoire à la création (schemas).
     starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

@@ -1,5 +1,7 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
 
+import '../../json_helpers.dart';
+
 part 'models.freezed.dart';
 part 'models.g.dart';
 
@@ -339,4 +341,146 @@ abstract class Ticket with _$Ticket {
   factory Ticket.fromJson(Map<String, dynamic> json) => _$TicketFromJson(json);
 
   bool get canShowQr => status == TicketStatus.valid && qrToken != null;
+}
+// ---------------------------------------------------------------------------
+// Espace organisateur (/business/events/{id}/ticket-types, /orders, /tickets)
+// ---------------------------------------------------------------------------
+
+// TicketTypeBusinessOut — catégorie de billets vue par l'équipe organisatrice.
+@freezed
+abstract class TicketTypeBusiness with _$TicketTypeBusiness {
+  const TicketTypeBusiness._();
+
+  const factory TicketTypeBusiness({
+    required String id,
+    required String eventId,
+    required String name,
+    String? description,
+    required int price,
+    required int quantity,
+    @Default(0) int soldCount,
+    @Default(0) int reservedCount,
+
+    /// Places encore disponibles (quantité − vendus − réservés).
+    @Default(0) int available,
+    @JsonKey(unknownEnumValue: TicketAvailability.unknown)
+    @Default(TicketAvailability.unknown)
+    TicketAvailability availability,
+    DateTime? salesStartAt,
+    DateTime? salesEndAt,
+    @Default(10) int maxPerOrder,
+    @Default(false) bool requiresAttendeeName,
+    @Default(0) int sortOrder,
+    @Default(true) bool isActive,
+    required DateTime createdAt,
+  }) = _TicketTypeBusiness;
+
+  factory TicketTypeBusiness.fromJson(Map<String, dynamic> json) => _$TicketTypeBusinessFromJson(json);
+
+  bool get isFree => price == 0;
+
+  /// Billets vendus ou réservés : le prix ne change plus (refus price_locked).
+  bool get isPriceLocked => soldCount + reservedCount > 0;
+
+  /// Quantité minimale acceptée (refus quantity_too_low en dessous).
+  int get minQuantity => soldCount + reservedCount;
+}
+
+/// Places attribuées par les catégories actives (comparées à la jauge de l'événement).
+int allocatedQuantity(List<TicketTypeBusiness> types) =>
+    types.where((t) => t.isActive).fold(0, (sum, t) => sum + t.quantity);
+
+/// Corps de POST /business/events/{id}/ticket-types (TicketTypeCreate) et
+/// PATCH /business/ticket-types/{id} (TicketTypeUpdate). Fenêtre de vente vide → null (effacée).
+class TicketTypeInput {
+  const TicketTypeInput({
+    required this.name,
+    required this.price,
+    required this.quantity,
+    this.description,
+    this.salesStartAt,
+    this.salesEndAt,
+    this.maxPerOrder = 10,
+    this.requiresAttendeeName = false,
+    this.sortOrder = 0,
+  });
+
+  factory TicketTypeInput.fromBusiness(TicketTypeBusiness type) => TicketTypeInput(
+    name: type.name,
+    price: type.price,
+    quantity: type.quantity,
+    description: type.description,
+    salesStartAt: type.salesStartAt,
+    salesEndAt: type.salesEndAt,
+    maxPerOrder: type.maxPerOrder,
+    requiresAttendeeName: type.requiresAttendeeName,
+    sortOrder: type.sortOrder,
+  );
+
+  final String name;
+  final int price;
+  final int quantity;
+  final String? description;
+  final DateTime? salesStartAt;
+  final DateTime? salesEndAt;
+  final int maxPerOrder;
+  final bool requiresAttendeeName;
+  final int sortOrder;
+
+  Map<String, Object?> toJson() {
+    final text = description?.trim();
+    return {
+      'name': name.trim(),
+      'description': (text == null || text.isEmpty) ? null : text,
+      'price': price,
+      'quantity': quantity,
+      'sales_start_at': salesStartAt?.toUtc().toIso8601String(),
+      'sales_end_at': salesEndAt?.toUtc().toIso8601String(),
+      'max_per_order': maxPerOrder,
+      'requires_attendee_name': requiresAttendeeName,
+      'sort_order': sortOrder,
+    };
+  }
+}
+
+// OrderBusinessOut (hérite d'OrderOut → order) : commande vue par l'équipe organisatrice.
+@freezed
+abstract class TicketOrderBusiness with _$TicketOrderBusiness {
+  const TicketOrderBusiness._();
+
+  const factory TicketOrderBusiness({
+    @JsonKey(readValue: readSelf, includeToJson: false)
+    required TicketOrder order,
+    required String buyerName,
+    required String buyerPhone,
+    String? buyerEmail,
+
+    /// subtotal = commission + frais du prestataire + net organisateur.
+    @Default(0) int commissionAmount,
+    @Default(0) int paymentFeeAmount,
+    @Default(0) int netAmount,
+  }) = _TicketOrderBusiness;
+
+  factory TicketOrderBusiness.fromJson(Map<String, dynamic> json) => _$TicketOrderBusinessFromJson(json);
+
+  String get id => order.id;
+}
+
+// TicketBusinessOut — billet émis, liste des participants.
+@freezed
+abstract class TicketBusiness with _$TicketBusiness {
+  const factory TicketBusiness({
+    required String id,
+    required String code,
+    @JsonKey(unknownEnumValue: TicketStatus.unknown) required TicketStatus status,
+    required String ticketTypeName,
+    required int price,
+    String? attendeeName,
+    required String buyerName,
+    required String orderReference,
+    DateTime? usedAt,
+    required DateTime createdAt,
+  }) = _TicketBusiness;
+
+  factory TicketBusiness.fromJson(Map<String, dynamic> json) => _$TicketBusinessFromJson(json);
 }

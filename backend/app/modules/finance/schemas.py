@@ -194,6 +194,9 @@ class CommissionRuleOut(BaseModel):
     is_active: bool
     label: str | None
     created_at: datetime
+    # Affichage (dashboard) : organisateur visé (ou organisateur de l'événement visé), titre de l'événement
+    organizer_name: str | None = None
+    event_title: str | None = None
 
 
 class AdjustmentCreate(BaseModel):

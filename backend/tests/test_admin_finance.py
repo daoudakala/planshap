@@ -283,11 +283,26 @@ async def test_commission_rules_lifecycle(client: AsyncClient, db: AsyncSession)
 
     global_rule = await client.post(url, json={"percent": "10", "label": "Tarif standard"}, headers=ctx["admin"])
     assert global_rule.status_code == 201, global_rule.text
-    assert global_rule.json()["scope"] == "global"
+    assert (global_rule.json()["scope"], global_rule.json()["organizer_name"], global_rule.json()["event_title"]) == (
+        "global",
+        None,
+        None,
+    )
     event_rule = (
         await client.post(url, json={"percent": "8", "event_id": str(ctx["event"].id)}, headers=ctx["admin"])
     ).json()
     assert event_rule["scope"] == "event"
+    # Noms des cibles pour l'affichage : titre de l'événement et son organisateur
+    assert (event_rule["event_title"], event_rule["organizer_name"]) == (ctx["event"].title, ctx["organizer"].name)
+    organizer_rule = (
+        await client.post(url, json={"percent": "6", "organizer_id": str(ctx["organizer"].id)}, headers=ctx["admin"])
+    ).json()
+    assert (organizer_rule["scope"], organizer_rule["organizer_name"], organizer_rule["event_title"]) == (
+        "organizer",
+        ctx["organizer"].name,
+        None,
+    )
+    await client.post(f"{url}/{organizer_rule['id']}/deactivate", headers=ctx["admin"])
 
     await _sell(client, ctx, quantity=1)
     assert (await _balance(client, ctx))["commission"] == PRICE * 8 // 100  # événement > globale
@@ -304,6 +319,13 @@ async def test_commission_rules_lifecycle(client: AsyncClient, db: AsyncSession)
         await client.get(url, params={"event_id": str(ctx["event"].id), "active_only": "false"}, headers=ctx["admin"])
     ).json()
     assert [rule["id"] for rule in history["items"]] == [event_rule["id"]]
+    assert history["items"][0]["event_title"] == ctx["event"].title
+    by_organizer = (
+        await client.get(
+            url, params={"organizer_id": str(ctx["organizer"].id), "active_only": "false"}, headers=ctx["admin"]
+        )
+    ).json()
+    assert [rule["organizer_name"] for rule in by_organizer["items"]] == [ctx["organizer"].name]
 
 
 async def test_adjustments_credit_and_debit(client: AsyncClient, db: AsyncSession) -> None:

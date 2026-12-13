@@ -99,6 +99,8 @@ _EventDetail _$EventDetailFromJson(Map<String, dynamic> json) => _EventDetail(
   contactPhone: json['contact_phone'] as String?,
   contactWhatsapp: json['contact_whatsapp'] as String?,
   shareUrl: json['share_url'] as String,
+  videoUrl: json['video_url'] as String?,
+  videoDurationSeconds: (json['video_duration_seconds'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$EventDetailToJson(_EventDetail instance) =>
@@ -111,4 +113,68 @@ Map<String, dynamic> _$EventDetailToJson(_EventDetail instance) =>
       'contact_phone': instance.contactPhone,
       'contact_whatsapp': instance.contactWhatsapp,
       'share_url': instance.shareUrl,
+      'video_url': instance.videoUrl,
+      'video_duration_seconds': instance.videoDurationSeconds,
     };
+
+_EventBusiness _$EventBusinessFromJson(Map<String, dynamic> json) =>
+    _EventBusiness(
+      detail: EventDetail.fromJson(
+        readSelf(json, 'detail') as Map<String, dynamic>,
+      ),
+      cityId: json['city_id'] as String,
+      communeId: json['commune_id'] as String?,
+      neighborhoodId: json['neighborhood_id'] as String?,
+      status: $enumDecode(
+        _$EventStatusEnumMap,
+        json['status'],
+        unknownValue: EventStatus.unknown,
+      ),
+      capacity: (json['capacity'] as num?)?.toInt(),
+      rejectionReason: json['rejection_reason'] as String?,
+      cancellationReason: json['cancellation_reason'] as String?,
+      cancelledAt: json['cancelled_at'] == null
+          ? null
+          : DateTime.parse(json['cancelled_at'] as String),
+      viewCount: (json['view_count'] as num?)?.toInt() ?? 0,
+      submittedAt: json['submitted_at'] == null
+          ? null
+          : DateTime.parse(json['submitted_at'] as String),
+      publishedAt: json['published_at'] == null
+          ? null
+          : DateTime.parse(json['published_at'] as String),
+      featuredUntil: json['featured_until'] == null
+          ? null
+          : DateTime.parse(json['featured_until'] as String),
+      createdAt: DateTime.parse(json['created_at'] as String),
+      updatedAt: DateTime.parse(json['updated_at'] as String),
+    );
+
+Map<String, dynamic> _$EventBusinessToJson(_EventBusiness instance) =>
+    <String, dynamic>{
+      'city_id': instance.cityId,
+      'commune_id': instance.communeId,
+      'neighborhood_id': instance.neighborhoodId,
+      'status': _$EventStatusEnumMap[instance.status]!,
+      'capacity': instance.capacity,
+      'rejection_reason': instance.rejectionReason,
+      'cancellation_reason': instance.cancellationReason,
+      'cancelled_at': instance.cancelledAt?.toIso8601String(),
+      'view_count': instance.viewCount,
+      'submitted_at': instance.submittedAt?.toIso8601String(),
+      'published_at': instance.publishedAt?.toIso8601String(),
+      'featured_until': instance.featuredUntil?.toIso8601String(),
+      'created_at': instance.createdAt.toIso8601String(),
+      'updated_at': instance.updatedAt.toIso8601String(),
+    };
+
+const _$EventStatusEnumMap = {
+  EventStatus.draft: 'draft',
+  EventStatus.pendingReview: 'pending_review',
+  EventStatus.published: 'published',
+  EventStatus.rejected: 'rejected',
+  EventStatus.suspended: 'suspended',
+  EventStatus.closed: 'closed',
+  EventStatus.cancelled: 'cancelled',
+  EventStatus.unknown: 'unknown',
+};

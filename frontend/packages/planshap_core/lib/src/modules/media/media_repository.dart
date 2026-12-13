@@ -6,8 +6,9 @@ import '../../errors/api_exception.dart';
 import '../../network/api_client.dart';
 import '../../providers.dart';
 import 'models.dart';
+import 'video.dart';
 
-/// Envoi d'images : ticket (POST /media/uploads) → PUT direct vers le stockage → confirmation.
+/// Envoi d'images et de vidéos : ticket (POST /media/uploads) → PUT direct vers le stockage → confirmation.
 ///
 /// Le PUT part d'un client HTTP séparé : l'URL présignée est absolue (MinIO, R2) et ne doit
 /// recevoir ni le jeton d'authentification ni les en-têtes de l'API.
@@ -38,10 +39,43 @@ class MediaRepository {
     required MediaPurpose purpose,
     ProgressCallback? onProgress,
     CancelToken? cancelToken,
+  }) => _send(
+    bytes: bytes,
+    contentType: type.wire,
+    purpose: purpose,
+    label: 'Image',
+    onProgress: onProgress,
+    cancelToken: cancelToken,
+  );
+
+  /// Envoie une vidéo MP4 (usages `…Video`) ; même parcours, délai d'envoi plus long.
+  Future<UploadedMedia> uploadVideo({
+    required Uint8List bytes,
+    required MediaPurpose purpose,
+    ProgressCallback? onProgress,
+    CancelToken? cancelToken,
+  }) => _send(
+    bytes: bytes,
+    contentType: PresentationVideo.contentType,
+    purpose: purpose,
+    label: 'Vidéo',
+    sendTimeout: const Duration(minutes: 20),
+    onProgress: onProgress,
+    cancelToken: cancelToken,
+  );
+
+  Future<UploadedMedia> _send({
+    required Uint8List bytes,
+    required String contentType,
+    required MediaPurpose purpose,
+    required String label,
+    Duration? sendTimeout,
+    ProgressCallback? onProgress,
+    CancelToken? cancelToken,
   }) async {
     final ticket = await _api.post<UploadTicket>(
       '/media/uploads',
-      body: {'purpose': purpose.wire, 'content_type': type.wire, 'size_bytes': bytes.length},
+      body: {'purpose': purpose.wire, 'content_type': contentType, 'size_bytes': bytes.length},
       parse: (json) => UploadTicket.fromJson(json! as Map<String, dynamic>),
       cancelToken: cancelToken,
     );
@@ -49,7 +83,8 @@ class MediaRepository {
     if (bytes.length > ticket.maxSizeBytes) {
       throw ApiException(
         code: fileTooLarge,
-        message: 'Image trop lourde (${formatFileSize(bytes.length)}) : ${formatFileSize(ticket.maxSizeBytes)} au maximum.',
+        message:
+            '$label trop lourde (${formatFileSize(bytes.length)}) : ${formatFileSize(ticket.maxSizeBytes)} au maximum.',
         statusCode: 413,
       );
     }
@@ -60,7 +95,8 @@ class MediaRepository {
         data: Stream<List<int>>.value(bytes),
         options: Options(
           method: ticket.method,
-          contentType: type.wire,
+          contentType: contentType,
+          sendTimeout: sendTimeout,
           headers: {
             ...ticket.headers,
             // Le navigateur calcule lui-même la longueur (en-tête interdit côté Web)
@@ -75,7 +111,7 @@ class MediaRepository {
       if (error.type == DioExceptionType.badResponse) {
         throw ApiException(
           code: uploadFailed,
-          message: 'L’envoi de l’image a échoué. Réessayez.',
+          message: 'L’envoi ${label == 'Image' ? 'de l’image' : 'de la vidéo'} a échoué. Réessayez.',
           statusCode: error.response?.statusCode,
           details: error.response?.data,
         );

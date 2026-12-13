@@ -1,7 +1,7 @@
 """
 Logique du module media.
 
-Règles par usage (dossier, taille maximale, réservé à certains rôles).
+Règles par usage (dossier, format — image ou vidéo MP4 —, taille maximale, rôles).
 Clé de fichier : <usage>/<année>/<mois>/<utilisateur>/<uuid>.<ext>
 Le segment utilisateur permet de vérifier, à la confirmation, que seul
 l'auteur de l'envoi confirme son fichier.
@@ -18,6 +18,7 @@ from app.core.permissions import is_admin
 from app.core.utils import utcnow
 from app.modules.media.schemas import (
     ImageType,
+    VideoType,
     MediaPurpose,
     UploadConfirm,
     UploadConfirmedOut,
@@ -28,7 +29,10 @@ from app.modules.users.models import User
 
 MB = 1024 * 1024
 
-_EXTENSIONS = {ImageType.JPEG: "jpg", ImageType.PNG: "png", ImageType.WEBP: "webp"}
+_EXTENSIONS = {ImageType.JPEG: "jpg", ImageType.PNG: "png", ImageType.WEBP: "webp", VideoType.MP4: "mp4"}
+
+_IMAGE_TYPES = frozenset(t.value for t in ImageType)
+_VIDEO_TYPES = frozenset(t.value for t in VideoType)
 
 
 @dataclass(frozen=True)
@@ -36,6 +40,11 @@ class _Rule:
     max_bytes: int
     roles: tuple[UserRole, ...] = ()   # vide = tout utilisateur connecté
     admin_only: bool = False
+    video: bool = False                # True : MP4 seulement ; False : images seulement
+
+    @property
+    def allowed_types(self) -> frozenset[str]:
+        return _VIDEO_TYPES if self.video else _IMAGE_TYPES
 
 
 _RULES: dict[MediaPurpose, _Rule] = {
@@ -47,6 +56,10 @@ _RULES: dict[MediaPurpose, _Rule] = {
     MediaPurpose.EVENT_COVER: _Rule(5 * MB, roles=(UserRole.ORGANIZER,)),
     MediaPurpose.ORGANIZER_LOGO: _Rule(2 * MB, roles=(UserRole.ORGANIZER,)),
     MediaPurpose.DESTINATION_COVER: _Rule(5 * MB, admin_only=True),
+    # Vidéos de présentation : 1 min 30 en 1080p bien compressé tient sous 60 Mo
+    MediaPurpose.SPACE_VIDEO: _Rule(60 * MB, roles=(UserRole.SPACE_MANAGER,), video=True),
+    MediaPurpose.ANNOUNCEMENT_VIDEO: _Rule(60 * MB, roles=(UserRole.SPACE_MANAGER,), video=True),
+    MediaPurpose.EVENT_VIDEO: _Rule(60 * MB, roles=(UserRole.ORGANIZER,), video=True),
 }
 
 
@@ -62,9 +75,14 @@ def _check_allowed(user: User, rule: _Rule) -> None:
 async def create_upload(user: User, data: UploadRequest) -> UploadTicketOut:
     rule = _RULES[data.purpose]
     _check_allowed(user, rule)
+    if data.content_type.value not in rule.allowed_types:
+        raise BadRequestError(
+            "Vidéo au format MP4 uniquement" if rule.video else "Image JPEG, PNG ou WebP uniquement",
+            code="unsupported_type",
+        )
     if data.size_bytes > rule.max_bytes:
         raise BadRequestError(
-            f"Image trop lourde : {rule.max_bytes // MB} Mo maximum",
+            f"{'Vidéo' if rule.video else 'Image'} trop lourde : {rule.max_bytes // MB} Mo maximum",
             code="file_too_large",
             details={"max_size_bytes": rule.max_bytes},
         )
@@ -104,8 +122,7 @@ async def confirm_upload(user: User, data: UploadConfirm) -> UploadConfirmedOut:
     if stored is None:
         raise NotFoundError("Fichier introuvable : l'envoi n'a pas abouti", code="upload_missing")
 
-    allowed_types = {t.value for t in ImageType}
-    if stored.size > rule.max_bytes or stored.content_type not in allowed_types:
+    if stored.size > rule.max_bytes or stored.content_type not in rule.allowed_types:
         await storage.delete(data.key)
         raise BadRequestError(
             "Fichier refusé (taille ou format non conforme) et supprimé",

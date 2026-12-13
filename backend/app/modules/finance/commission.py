@@ -22,7 +22,9 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.exceptions import NotFoundError
 from app.core.pagination import Page, PaginationParams, paginate
 from app.core.utils import utcnow
+from app.modules.events.models import Event
 from app.modules.finance.models import CommissionRule
+from app.modules.organizers.models import Organizer
 from app.modules.finance.schemas import CommissionRuleCreate, CommissionRuleOut
 from app.modules.users.models import User
 
@@ -99,6 +101,34 @@ async def quote(
 # Administration
 # ======================================================================
 
+async def _rule_outs(db: AsyncSession, rules: list[CommissionRule]) -> list[CommissionRuleOut]:
+    """Règles mises en forme avec les noms des cibles (lecture seule en lot, pour l'affichage)."""
+    event_ids = {r.event_id for r in rules if r.event_id}
+    events = {}
+    if event_ids:
+        rows = await db.execute(select(Event.id, Event.title, Event.organizer_id).where(Event.id.in_(event_ids)))
+        events = {row.id: (row.title, row.organizer_id) for row in rows}
+
+    organizer_ids = {r.organizer_id for r in rules if r.organizer_id} | {org for _, org in events.values()}
+    names = {}
+    if organizer_ids:
+        rows = await db.execute(select(Organizer.id, Organizer.name).where(Organizer.id.in_(organizer_ids)))
+        names = {row.id: row.name for row in rows}
+
+    outs = []
+    for rule in rules:
+        title, event_organizer = events.get(rule.event_id, (None, None)) if rule.event_id else (None, None)
+        outs.append(
+            _rule_out(rule).model_copy(
+                update={
+                    "organizer_name": names.get(rule.organizer_id or event_organizer),
+                    "event_title": title,
+                }
+            )
+        )
+    return outs
+
+
 def _rule_out(rule: CommissionRule) -> CommissionRuleOut:
     scope = "event" if rule.event_id else "organizer" if rule.organizer_id else "global"
     return CommissionRuleOut(
@@ -134,7 +164,7 @@ async def admin_list_rules(
     rules, total = await paginate(
         db, query.order_by(CommissionRule.created_at.desc(), CommissionRule.id), pagination
     )
-    return Page.build([_rule_out(r) for r in rules], total, pagination)
+    return Page.build(await _rule_outs(db, list(rules)), total, pagination)
 
 
 async def admin_create_rule(db: AsyncSession, admin: User, data: CommissionRuleCreate) -> CommissionRuleOut:
@@ -152,7 +182,7 @@ async def admin_create_rule(db: AsyncSession, admin: User, data: CommissionRuleC
     db.add(rule)
     await db.commit()
     await db.refresh(rule)
-    return _rule_out(rule)
+    return (await _rule_outs(db, [rule]))[0]
 
 
 async def admin_deactivate_rule(db: AsyncSession, rule_id: uuid.UUID) -> CommissionRuleOut:
@@ -161,4 +191,4 @@ async def admin_deactivate_rule(db: AsyncSession, rule_id: uuid.UUID) -> Commiss
         raise NotFoundError("Règle de commission introuvable")
     rule.is_active = False
     await db.commit()
-    return _rule_out(rule)
+    return (await _rule_outs(db, [rule]))[0]

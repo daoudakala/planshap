@@ -97,6 +97,8 @@ _AnnouncementDetail _$AnnouncementDetailFromJson(Map<String, dynamic> json) =>
       phone: json['phone'] as String?,
       whatsapp: json['whatsapp'] as String?,
       shareUrl: json['share_url'] as String,
+      videoUrl: json['video_url'] as String?,
+      videoDurationSeconds: (json['video_duration_seconds'] as num?)?.toInt(),
     );
 
 Map<String, dynamic> _$AnnouncementDetailToJson(_AnnouncementDetail instance) =>
@@ -107,6 +109,8 @@ Map<String, dynamic> _$AnnouncementDetailToJson(_AnnouncementDetail instance) =>
       'phone': instance.phone,
       'whatsapp': instance.whatsapp,
       'share_url': instance.shareUrl,
+      'video_url': instance.videoUrl,
+      'video_duration_seconds': instance.videoDurationSeconds,
     };
 
 _AnnouncementBusiness _$AnnouncementBusinessFromJson(

@@ -28,7 +28,8 @@ String formatPeriod(DateTime start, DateTime? end) {
   final from = _abidjan(start);
   final to = _abidjan(end);
   final sameDay = from.year == to.year && from.month == to.month && from.day == to.day;
-  return sameDay
-      ? '${formatDateTime(start)} – ${formatHour(end)}'
-      : '${formatDateTime(start)} → ${formatDateTime(end)}';
+  return sameDay ? '${formatDateTime(start)} – ${formatHour(end)}' : '${formatDateTime(start)} → ${formatDateTime(end)}';
 }
+
+/// « 12 500 FCFA » (montants entiers ; 0 → « 0 FCFA », « Gratuit » se décide à l'affichage).
+String fcfa(int amount) => '${NumberFormat.decimalPattern('fr').format(amount)} FCFA';

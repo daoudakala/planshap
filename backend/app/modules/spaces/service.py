@@ -181,6 +181,8 @@ async def _detail_data(db: AsyncSession, space: Space, refs: _Refs) -> dict:
             "opening_summary": opening.summarize(slots),
             "services": [ServiceOut.model_validate(s) for s in services],
             "share_url": share_url(space.slug),
+            "video_url": space.video_url,
+            "video_duration_seconds": space.video_duration_seconds,
         }
     )
     return data
@@ -420,6 +422,8 @@ async def _create(db: AsyncSession, data: SpaceCreate, created_by: uuid.UUID | N
         description=data.description,
         logo_url=data.logo_url,
         cover_url=data.cover_url,
+        video_url=data.video_url,
+        video_duration_seconds=data.video_duration_seconds,
         address=data.address,
         city_id=data.city_id,
         commune_id=data.commune_id,

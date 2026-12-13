@@ -10,6 +10,7 @@ from pydantic import BaseModel, Field, HttpUrl, field_validator, model_validator
 from app.core.enums import PriceLevel, SpaceManagerRole, SpaceStatus, UserStatus
 from app.modules.catalog.schemas import ServiceOut
 from app.modules.geo.schemas import Coordinates
+from app.modules.media.schemas import VideoFields
 from app.modules.users.schemas import PhoneNumber
 
 SpaceName = Annotated[str, Field(min_length=2, max_length=150)]
@@ -92,6 +93,8 @@ class SpaceDetailOut(SpaceCardOut):
     opening_summary: str | None     # ex. « Du lundi au dimanche, 9h – 00h »
     services: list[ServiceOut]
     share_url: str                  # lien Web partageable (WhatsApp, Facebook…)
+    video_url: str | None = None                 # vidéo de présentation (MP4, 90 s max)
+    video_duration_seconds: int | None = None
 
 
 # ----------------------------------------------------------------------
@@ -128,7 +131,7 @@ class _SpaceFields(BaseModel):
         return str(HttpUrl(value if "://" in value else f"https://{value}"))
 
 
-class SpaceCreate(_SpaceFields):
+class SpaceCreate(_SpaceFields, VideoFields):
     name: SpaceName
     category_id: uuid.UUID
     space_type_id: uuid.UUID | None = None
@@ -153,7 +156,7 @@ class SpaceCreate(_SpaceFields):
     opening_hours: list[OpeningSlot] = Field(default_factory=list, max_length=50)
 
 
-class SpaceUpdate(_SpaceFields):
+class SpaceUpdate(_SpaceFields, VideoFields):
     name: SpaceName | None = None
     category_id: uuid.UUID | None = None
     space_type_id: uuid.UUID | None = None

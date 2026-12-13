@@ -6,10 +6,13 @@ import 'package:planshap_core/planshap_core.dart';
 import 'package:planshap_ui/planshap_ui.dart';
 
 import '../../../router/access.dart';
+import '../../../shared/date_time_field.dart';
 import '../../../shared/form_layout.dart';
 import '../../../shared/formatting.dart';
 import '../../../shared/image_upload_field.dart';
 import '../../../shared/system_screens.dart';
+import '../../../shared/unsaved_changes.dart';
+import '../../../shared/video_upload_field.dart';
 import '../application/announcement_editor.dart';
 import 'announcements_screen.dart';
 
@@ -75,6 +78,9 @@ class AnnouncementEditor extends ConsumerStatefulWidget {
 
 class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
   final _formKey = GlobalKey<FormState>();
+
+  /// Modifications non enregistrées (avertissement avant de quitter).
+  late final _changes = ChangeTracker(() => '${_input().toCreateJson()}');
   final _title = TextEditingController();
   final _description = TextEditingController();
   final _price = TextEditingController();
@@ -86,6 +92,7 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
   bool _isFree = false;
   Set<String> _categoryIds = {};
   String? _imageUrl;
+  PresentationVideo? _video;
 
   AnnouncementBusiness? get _announcement => widget.announcement;
 
@@ -94,6 +101,11 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
   @override
   void initState() {
     super.initState();
+    UnsavedChanges.register(this, () => _changes.isDirty);
+    // Référence prise une fois la fiche chargée dans les champs
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _changes.reset();
+    });
     final announcement = _announcement;
     if (announcement == null) {
       final period = defaultAnnouncementPeriod(DateTime.now());
@@ -113,6 +125,7 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
     _price.text = input.priceFrom?.toString() ?? '';
     _categoryIds = {...input.eventCategoryIds};
     _imageUrl = input.imageUrl;
+    _video = input.video;
   }
 
   @override
@@ -120,6 +133,7 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
     _title.dispose();
     _description.dispose();
     _price.dispose();
+    UnsavedChanges.unregister(this);
     super.dispose();
   }
 
@@ -131,6 +145,7 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
     endsAt: _end,
     description: _description.text,
     imageUrl: _imageUrl,
+    video: _video,
     isFree: _isFree,
     priceFrom: _isFree ? null : int.tryParse(_price.text.trim()),
     eventCategoryIds: _categoryIds.toList(),
@@ -142,6 +157,7 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
     if (!_formKey.currentState!.validate()) return;
     final created = await ref.read(announcementEditorProvider.notifier).create(_input(), publish: publish);
     if (created == null || !mounted) return;
+    _changes.reset();
     _snack(publish ? 'Annonce publiée.' : 'Brouillon enregistré.');
     context.go(Routes.announcement(created.id));
   }
@@ -151,28 +167,9 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
     final controller = ref.read(announcementEditorProvider.notifier);
     final id = _announcement!.id;
     final saved = publish ? await controller.updateAndPublish(id, _input()) : await controller.update(id, _input());
-    if (saved != null && mounted) _snack(publish ? 'Annonce publiée.' : 'Modifications enregistrées.');
-  }
-
-  Future<DateTime?> _pickDate(DateTime current) async {
-    final now = DateTime.now();
-    final first = DateTime(now.year - 1);
-    final last = DateTime(now.year + 2, 12, 31);
-    var initial = DateTime(current.year, current.month, current.day);
-    if (initial.isBefore(first)) initial = first;
-    if (initial.isAfter(last)) initial = last;
-    final picked = await showDatePicker(context: context, initialDate: initial, firstDate: first, lastDate: last);
-    return picked == null ? null : withDate(current, picked);
-  }
-
-  Future<DateTime?> _pickTime(DateTime current) async {
-    final picked = await showTimePicker(
-      context: context,
-      initialTime: TimeOfDay(hour: current.hour, minute: current.minute),
-      builder: (context, child) =>
-          MediaQuery(data: MediaQuery.of(context).copyWith(alwaysUse24HourFormat: true), child: child!),
-    );
-    return picked == null ? null : withTime(current, picked.hour, picked.minute);
+    if (saved == null || !mounted) return;
+    _changes.reset();
+    _snack(publish ? 'Annonce publiée.' : 'Modifications enregistrées.');
   }
 
   @override
@@ -224,6 +221,7 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
                 constraints: const BoxConstraints(maxWidth: formMaxWidth),
                 child: Form(
                   key: _formKey,
+                  onChanged: _changes.touch,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -311,31 +309,17 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
                                 children: [
                                   FieldRow(
                                     children: [
-                                      _DateTimeField(
+                                      DateTimeField(
                                         label: 'Début',
                                         value: _start,
                                         errorText: editor.fieldError('starts_at'),
-                                        onPickDate: () async {
-                                          final value = await _pickDate(_start);
-                                          if (value != null) setState(() => _start = value);
-                                        },
-                                        onPickTime: () async {
-                                          final value = await _pickTime(_start);
-                                          if (value != null) setState(() => _start = value);
-                                        },
+                                        onChanged: (value) => setState(() => _start = value),
                                       ),
-                                      _DateTimeField(
+                                      DateTimeField(
                                         label: 'Fin',
                                         value: _end,
                                         errorText: editor.fieldError('ends_at'),
-                                        onPickDate: () async {
-                                          final value = await _pickDate(_end);
-                                          if (value != null) setState(() => _end = value);
-                                        },
-                                        onPickTime: () async {
-                                          final value = await _pickTime(_end);
-                                          if (value != null) setState(() => _end = value);
-                                        },
+                                        onChanged: (value) => setState(() => _end = value),
                                       ),
                                     ],
                                   ),
@@ -410,6 +394,18 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
                                   ),
                                 ],
                               ),
+                              FormSection(
+                                title: 'Vidéo',
+                                children: [
+                                  VideoUploadField(
+                                    purpose: MediaPurpose.announcementVideo,
+                                    video: _video,
+                                    errorText:
+                                        editor.fieldError('video_duration_seconds') ?? editor.fieldError('video_url'),
+                                    onChanged: (video) => setState(() => _video = video),
+                                  ),
+                                ],
+                              ),
                             ],
                           ),
                         ),
@@ -441,9 +437,7 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
               ),
             ] else if (status != null && status.canWithdraw) ...[
               OutlinedButton(
-                onPressed: editor.busy
-                    ? null
-                    : () => runAnnouncementAction(context, ref, announcement, publish: false),
+                onPressed: editor.busy ? null : () => runAnnouncementAction(context, ref, announcement, publish: false),
                 child: const Text('Retirer'),
               ),
               FilledButton(
@@ -456,42 +450,4 @@ class _AnnouncementEditorState extends ConsumerState<AnnouncementEditor> {
       ],
     );
   }
-}
-
-/// Date et heure d'Abidjan, choisies séparément.
-class _DateTimeField extends StatelessWidget {
-  const _DateTimeField({
-    required this.label,
-    required this.value,
-    required this.onPickDate,
-    required this.onPickTime,
-    this.errorText,
-  });
-
-  final String label;
-  final DateTime value;
-  final VoidCallback onPickDate;
-  final VoidCallback onPickTime;
-  final String? errorText;
-
-  @override
-  Widget build(BuildContext context) => InputDecorator(
-    decoration: InputDecoration(labelText: label, errorText: errorText),
-    child: Wrap(
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.xs,
-      children: [
-        OutlinedButton.icon(
-          onPressed: onPickDate,
-          icon: const Icon(Icons.calendar_today_outlined, size: 18),
-          label: Text(formatDate(value)),
-        ),
-        OutlinedButton.icon(
-          onPressed: onPickTime,
-          icon: const Icon(Icons.schedule, size: 18),
-          label: Text(formatHour(value)),
-        ),
-      ],
-    ),
-  );
 }

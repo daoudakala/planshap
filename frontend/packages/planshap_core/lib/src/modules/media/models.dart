@@ -3,7 +3,7 @@ import 'package:freezed_annotation/freezed_annotation.dart';
 part 'models.freezed.dart';
 part 'models.g.dart';
 
-/// media/schemas.MediaPurpose : usage de l'image (dossier et taille maximale côté backend).
+/// media/schemas.MediaPurpose : usage du fichier (dossier, format et taille maximale côté backend).
 @JsonEnum(valueField: 'wire')
 enum MediaPurpose {
   avatar('avatar'),
@@ -13,7 +13,12 @@ enum MediaPurpose {
   eventCover('event_cover'),
   announcementImage('announcement_image'),
   organizerLogo('organizer_logo'),
-  destinationCover('destination_cover');
+  destinationCover('destination_cover'),
+
+  // Vidéos de présentation (MP4, 1 min 30, 60 Mo)
+  spaceVideo('space_video'),
+  eventVideo('event_video'),
+  announcementVideo('announcement_video');
 
   const MediaPurpose(this.wire);
   final String wire;

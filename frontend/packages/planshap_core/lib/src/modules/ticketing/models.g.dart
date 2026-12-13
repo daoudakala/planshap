@@ -278,3 +278,113 @@ const _$TicketStatusEnumMap = {
   TicketStatus.expired: 'expired',
   TicketStatus.unknown: 'unknown',
 };
+
+_TicketTypeBusiness _$TicketTypeBusinessFromJson(Map<String, dynamic> json) =>
+    _TicketTypeBusiness(
+      id: json['id'] as String,
+      eventId: json['event_id'] as String,
+      name: json['name'] as String,
+      description: json['description'] as String?,
+      price: (json['price'] as num).toInt(),
+      quantity: (json['quantity'] as num).toInt(),
+      soldCount: (json['sold_count'] as num?)?.toInt() ?? 0,
+      reservedCount: (json['reserved_count'] as num?)?.toInt() ?? 0,
+      available: (json['available'] as num?)?.toInt() ?? 0,
+      availability:
+          $enumDecodeNullable(
+            _$TicketAvailabilityEnumMap,
+            json['availability'],
+            unknownValue: TicketAvailability.unknown,
+          ) ??
+          TicketAvailability.unknown,
+      salesStartAt: json['sales_start_at'] == null
+          ? null
+          : DateTime.parse(json['sales_start_at'] as String),
+      salesEndAt: json['sales_end_at'] == null
+          ? null
+          : DateTime.parse(json['sales_end_at'] as String),
+      maxPerOrder: (json['max_per_order'] as num?)?.toInt() ?? 10,
+      requiresAttendeeName: json['requires_attendee_name'] as bool? ?? false,
+      sortOrder: (json['sort_order'] as num?)?.toInt() ?? 0,
+      isActive: json['is_active'] as bool? ?? true,
+      createdAt: DateTime.parse(json['created_at'] as String),
+    );
+
+Map<String, dynamic> _$TicketTypeBusinessToJson(_TicketTypeBusiness instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'event_id': instance.eventId,
+      'name': instance.name,
+      'description': instance.description,
+      'price': instance.price,
+      'quantity': instance.quantity,
+      'sold_count': instance.soldCount,
+      'reserved_count': instance.reservedCount,
+      'available': instance.available,
+      'availability': _$TicketAvailabilityEnumMap[instance.availability]!,
+      'sales_start_at': instance.salesStartAt?.toIso8601String(),
+      'sales_end_at': instance.salesEndAt?.toIso8601String(),
+      'max_per_order': instance.maxPerOrder,
+      'requires_attendee_name': instance.requiresAttendeeName,
+      'sort_order': instance.sortOrder,
+      'is_active': instance.isActive,
+      'created_at': instance.createdAt.toIso8601String(),
+    };
+
+_TicketOrderBusiness _$TicketOrderBusinessFromJson(Map<String, dynamic> json) =>
+    _TicketOrderBusiness(
+      order: TicketOrder.fromJson(
+        readSelf(json, 'order') as Map<String, dynamic>,
+      ),
+      buyerName: json['buyer_name'] as String,
+      buyerPhone: json['buyer_phone'] as String,
+      buyerEmail: json['buyer_email'] as String?,
+      commissionAmount: (json['commission_amount'] as num?)?.toInt() ?? 0,
+      paymentFeeAmount: (json['payment_fee_amount'] as num?)?.toInt() ?? 0,
+      netAmount: (json['net_amount'] as num?)?.toInt() ?? 0,
+    );
+
+Map<String, dynamic> _$TicketOrderBusinessToJson(
+  _TicketOrderBusiness instance,
+) => <String, dynamic>{
+  'buyer_name': instance.buyerName,
+  'buyer_phone': instance.buyerPhone,
+  'buyer_email': instance.buyerEmail,
+  'commission_amount': instance.commissionAmount,
+  'payment_fee_amount': instance.paymentFeeAmount,
+  'net_amount': instance.netAmount,
+};
+
+_TicketBusiness _$TicketBusinessFromJson(Map<String, dynamic> json) =>
+    _TicketBusiness(
+      id: json['id'] as String,
+      code: json['code'] as String,
+      status: $enumDecode(
+        _$TicketStatusEnumMap,
+        json['status'],
+        unknownValue: TicketStatus.unknown,
+      ),
+      ticketTypeName: json['ticket_type_name'] as String,
+      price: (json['price'] as num).toInt(),
+      attendeeName: json['attendee_name'] as String?,
+      buyerName: json['buyer_name'] as String,
+      orderReference: json['order_reference'] as String,
+      usedAt: json['used_at'] == null
+          ? null
+          : DateTime.parse(json['used_at'] as String),
+      createdAt: DateTime.parse(json['created_at'] as String),
+    );
+
+Map<String, dynamic> _$TicketBusinessToJson(_TicketBusiness instance) =>
+    <String, dynamic>{
+      'id': instance.id,
+      'code': instance.code,
+      'status': _$TicketStatusEnumMap[instance.status]!,
+      'ticket_type_name': instance.ticketTypeName,
+      'price': instance.price,
+      'attendee_name': instance.attendeeName,
+      'buyer_name': instance.buyerName,
+      'order_reference': instance.orderReference,
+      'used_at': instance.usedAt?.toIso8601String(),
+      'created_at': instance.createdAt.toIso8601String(),
+    };

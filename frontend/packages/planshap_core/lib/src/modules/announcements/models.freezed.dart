@@ -621,7 +621,7 @@ $AnnouncementSpaceCopyWith<$Res> get space {
 /// @nodoc
 mixin _$AnnouncementDetail {
 
-@JsonKey(readValue: readSelf, includeToJson: false) AnnouncementSummary get summary; String? get description; String? get address; Coordinates? get coordinates; String? get phone; String? get whatsapp; String get shareUrl;
+@JsonKey(readValue: readSelf, includeToJson: false) AnnouncementSummary get summary; String? get description; String? get address; Coordinates? get coordinates; String? get phone; String? get whatsapp; String get shareUrl; String? get videoUrl; int? get videoDurationSeconds;
 /// Create a copy of AnnouncementDetail
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -634,16 +634,16 @@ $AnnouncementDetailCopyWith<AnnouncementDetail> get copyWith => _$AnnouncementDe
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AnnouncementDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.whatsapp, whatsapp) || other.whatsapp == whatsapp)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AnnouncementDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.whatsapp, whatsapp) || other.whatsapp == whatsapp)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&(identical(other.videoDurationSeconds, videoDurationSeconds) || other.videoDurationSeconds == videoDurationSeconds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,summary,description,address,coordinates,phone,whatsapp,shareUrl);
+int get hashCode => Object.hash(runtimeType,summary,description,address,coordinates,phone,whatsapp,shareUrl,videoUrl,videoDurationSeconds);
 
 @override
 String toString() {
-  return 'AnnouncementDetail(summary: $summary, description: $description, address: $address, coordinates: $coordinates, phone: $phone, whatsapp: $whatsapp, shareUrl: $shareUrl)';
+  return 'AnnouncementDetail(summary: $summary, description: $description, address: $address, coordinates: $coordinates, phone: $phone, whatsapp: $whatsapp, shareUrl: $shareUrl, videoUrl: $videoUrl, videoDurationSeconds: $videoDurationSeconds)';
 }
 
 
@@ -654,7 +654,7 @@ abstract mixin class $AnnouncementDetailCopyWith<$Res>  {
   factory $AnnouncementDetailCopyWith(AnnouncementDetail value, $Res Function(AnnouncementDetail) _then) = _$AnnouncementDetailCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(readValue: readSelf, includeToJson: false) AnnouncementSummary summary, String? description, String? address, Coordinates? coordinates, String? phone, String? whatsapp, String shareUrl
+@JsonKey(readValue: readSelf, includeToJson: false) AnnouncementSummary summary, String? description, String? address, Coordinates? coordinates, String? phone, String? whatsapp, String shareUrl, String? videoUrl, int? videoDurationSeconds
 });
 
 
@@ -671,7 +671,7 @@ class _$AnnouncementDetailCopyWithImpl<$Res>
 
 /// Create a copy of AnnouncementDetail
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? summary = null,Object? description = freezed,Object? address = freezed,Object? coordinates = freezed,Object? phone = freezed,Object? whatsapp = freezed,Object? shareUrl = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? summary = null,Object? description = freezed,Object? address = freezed,Object? coordinates = freezed,Object? phone = freezed,Object? whatsapp = freezed,Object? shareUrl = null,Object? videoUrl = freezed,Object? videoDurationSeconds = freezed,}) {
   return _then(_self.copyWith(
 summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as AnnouncementSummary,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -680,7 +680,9 @@ as String?,coordinates: freezed == coordinates ? _self.coordinates : coordinates
 as Coordinates?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,whatsapp: freezed == whatsapp ? _self.whatsapp : whatsapp // ignore: cast_nullable_to_non_nullable
 as String?,shareUrl: null == shareUrl ? _self.shareUrl : shareUrl // ignore: cast_nullable_to_non_nullable
-as String,
+as String,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
+as String?,videoDurationSeconds: freezed == videoDurationSeconds ? _self.videoDurationSeconds : videoDurationSeconds // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 /// Create a copy of AnnouncementDetail
@@ -786,10 +788,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  AnnouncementSummary summary,  String? description,  String? address,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String shareUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  AnnouncementSummary summary,  String? description,  String? address,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String shareUrl,  String? videoUrl,  int? videoDurationSeconds)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AnnouncementDetail() when $default != null:
-return $default(_that.summary,_that.description,_that.address,_that.coordinates,_that.phone,_that.whatsapp,_that.shareUrl);case _:
+return $default(_that.summary,_that.description,_that.address,_that.coordinates,_that.phone,_that.whatsapp,_that.shareUrl,_that.videoUrl,_that.videoDurationSeconds);case _:
   return orElse();
 
 }
@@ -807,10 +809,10 @@ return $default(_that.summary,_that.description,_that.address,_that.coordinates,
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  AnnouncementSummary summary,  String? description,  String? address,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String shareUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  AnnouncementSummary summary,  String? description,  String? address,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String shareUrl,  String? videoUrl,  int? videoDurationSeconds)  $default,) {final _that = this;
 switch (_that) {
 case _AnnouncementDetail():
-return $default(_that.summary,_that.description,_that.address,_that.coordinates,_that.phone,_that.whatsapp,_that.shareUrl);case _:
+return $default(_that.summary,_that.description,_that.address,_that.coordinates,_that.phone,_that.whatsapp,_that.shareUrl,_that.videoUrl,_that.videoDurationSeconds);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -827,10 +829,10 @@ return $default(_that.summary,_that.description,_that.address,_that.coordinates,
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: readSelf, includeToJson: false)  AnnouncementSummary summary,  String? description,  String? address,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String shareUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: readSelf, includeToJson: false)  AnnouncementSummary summary,  String? description,  String? address,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String shareUrl,  String? videoUrl,  int? videoDurationSeconds)?  $default,) {final _that = this;
 switch (_that) {
 case _AnnouncementDetail() when $default != null:
-return $default(_that.summary,_that.description,_that.address,_that.coordinates,_that.phone,_that.whatsapp,_that.shareUrl);case _:
+return $default(_that.summary,_that.description,_that.address,_that.coordinates,_that.phone,_that.whatsapp,_that.shareUrl,_that.videoUrl,_that.videoDurationSeconds);case _:
   return null;
 
 }
@@ -842,7 +844,7 @@ return $default(_that.summary,_that.description,_that.address,_that.coordinates,
 @JsonSerializable()
 
 class _AnnouncementDetail extends AnnouncementDetail {
-  const _AnnouncementDetail({@JsonKey(readValue: readSelf, includeToJson: false) required this.summary, this.description, this.address, this.coordinates, this.phone, this.whatsapp, required this.shareUrl}): super._();
+  const _AnnouncementDetail({@JsonKey(readValue: readSelf, includeToJson: false) required this.summary, this.description, this.address, this.coordinates, this.phone, this.whatsapp, required this.shareUrl, this.videoUrl, this.videoDurationSeconds}): super._();
   factory _AnnouncementDetail.fromJson(Map<String, dynamic> json) => _$AnnouncementDetailFromJson(json);
 
 @override@JsonKey(readValue: readSelf, includeToJson: false) final  AnnouncementSummary summary;
@@ -852,6 +854,8 @@ class _AnnouncementDetail extends AnnouncementDetail {
 @override final  String? phone;
 @override final  String? whatsapp;
 @override final  String shareUrl;
+@override final  String? videoUrl;
+@override final  int? videoDurationSeconds;
 
 /// Create a copy of AnnouncementDetail
 /// with the given fields replaced by the non-null parameter values.
@@ -866,16 +870,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnnouncementDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.whatsapp, whatsapp) || other.whatsapp == whatsapp)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _AnnouncementDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.whatsapp, whatsapp) || other.whatsapp == whatsapp)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&(identical(other.videoDurationSeconds, videoDurationSeconds) || other.videoDurationSeconds == videoDurationSeconds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,summary,description,address,coordinates,phone,whatsapp,shareUrl);
+int get hashCode => Object.hash(runtimeType,summary,description,address,coordinates,phone,whatsapp,shareUrl,videoUrl,videoDurationSeconds);
 
 @override
 String toString() {
-  return 'AnnouncementDetail(summary: $summary, description: $description, address: $address, coordinates: $coordinates, phone: $phone, whatsapp: $whatsapp, shareUrl: $shareUrl)';
+  return 'AnnouncementDetail(summary: $summary, description: $description, address: $address, coordinates: $coordinates, phone: $phone, whatsapp: $whatsapp, shareUrl: $shareUrl, videoUrl: $videoUrl, videoDurationSeconds: $videoDurationSeconds)';
 }
 
 
@@ -886,7 +890,7 @@ abstract mixin class _$AnnouncementDetailCopyWith<$Res> implements $Announcement
   factory _$AnnouncementDetailCopyWith(_AnnouncementDetail value, $Res Function(_AnnouncementDetail) _then) = __$AnnouncementDetailCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(readValue: readSelf, includeToJson: false) AnnouncementSummary summary, String? description, String? address, Coordinates? coordinates, String? phone, String? whatsapp, String shareUrl
+@JsonKey(readValue: readSelf, includeToJson: false) AnnouncementSummary summary, String? description, String? address, Coordinates? coordinates, String? phone, String? whatsapp, String shareUrl, String? videoUrl, int? videoDurationSeconds
 });
 
 
@@ -903,7 +907,7 @@ class __$AnnouncementDetailCopyWithImpl<$Res>
 
 /// Create a copy of AnnouncementDetail
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? summary = null,Object? description = freezed,Object? address = freezed,Object? coordinates = freezed,Object? phone = freezed,Object? whatsapp = freezed,Object? shareUrl = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? summary = null,Object? description = freezed,Object? address = freezed,Object? coordinates = freezed,Object? phone = freezed,Object? whatsapp = freezed,Object? shareUrl = null,Object? videoUrl = freezed,Object? videoDurationSeconds = freezed,}) {
   return _then(_AnnouncementDetail(
 summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as AnnouncementSummary,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -912,7 +916,9 @@ as String?,coordinates: freezed == coordinates ? _self.coordinates : coordinates
 as Coordinates?,phone: freezed == phone ? _self.phone : phone // ignore: cast_nullable_to_non_nullable
 as String?,whatsapp: freezed == whatsapp ? _self.whatsapp : whatsapp // ignore: cast_nullable_to_non_nullable
 as String?,shareUrl: null == shareUrl ? _self.shareUrl : shareUrl // ignore: cast_nullable_to_non_nullable
-as String,
+as String,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
+as String?,videoDurationSeconds: freezed == videoDurationSeconds ? _self.videoDurationSeconds : videoDurationSeconds // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 

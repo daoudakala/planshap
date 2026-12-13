@@ -5,6 +5,7 @@ import 'package:planshap_core/planshap_core.dart';
 import 'package:planshap_ui/planshap_ui.dart';
 
 import '../../../router/router.dart';
+import '../../../shared/account_prompt.dart';
 import '../../../shared/detail_scaffold.dart';
 import '../../../shared/formatting.dart';
 import '../application/review_actions.dart';
@@ -269,47 +270,6 @@ class SpaceReviewsSection extends ConsumerWidget {
 }
 
 // ---------------------------------------------------------------------------
-// Compte requis
-// ---------------------------------------------------------------------------
-
-Future<bool> _requireAccount(BuildContext context, WidgetRef ref, String message) async {
-  if (ref.read(sessionProvider) is SessionSignedIn) return true;
-  final from = GoRouterState.of(context).uri.toString();
-  await showModalBottomSheet<void>(
-    context: context,
-    showDragHandle: true,
-    builder: (sheetContext) => SafeArea(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(AppSpacing.screen, 0, AppSpacing.screen, AppSpacing.lg),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              'Connexion requise',
-              textAlign: TextAlign.center,
-              style: Theme.of(sheetContext).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
-            ),
-            const SizedBox(height: AppSpacing.sm),
-            Text(message, textAlign: TextAlign.center),
-            const SizedBox(height: AppSpacing.xl),
-            FilledButton(
-              onPressed: () {
-                Navigator.of(sheetContext).pop();
-                context.push(Uri(path: Routes.auth, queryParameters: {'from': from}).toString());
-              },
-              child: const Text('Se connecter'),
-            ),
-            TextButton(onPressed: () => Navigator.of(sheetContext).pop(), child: const Text('Plus tard')),
-          ],
-        ),
-      ),
-    ),
-  );
-  return false;
-}
-
-// ---------------------------------------------------------------------------
 // Feuille « Mon avis »
 // ---------------------------------------------------------------------------
 
@@ -321,7 +281,7 @@ Future<void> openReviewEditor(
   required String spaceName,
   Review? existing,
 }) async {
-  if (!await _requireAccount(context, ref, 'Connectez-vous pour donner votre avis sur ce lieu.')) return;
+  if (!await ensureSignedIn(context, ref, message: 'Connectez-vous pour donner votre avis sur ce lieu.')) return;
   if (!context.mounted) return;
   final saved = await showModalBottomSheet<bool>(
     context: context,
@@ -452,7 +412,7 @@ class _ReviewEditorSheetState extends ConsumerState<_ReviewEditorSheet> {
 // ---------------------------------------------------------------------------
 
 Future<void> openReportSheet(BuildContext context, WidgetRef ref, {required Review review}) async {
-  if (!await _requireAccount(context, ref, 'Connectez-vous pour signaler un avis.')) return;
+  if (!await ensureSignedIn(context, ref, message: 'Connectez-vous pour signaler un avis.')) return;
   if (!context.mounted) return;
   final sent = await showModalBottomSheet<bool>(
     context: context,

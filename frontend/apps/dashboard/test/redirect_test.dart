@@ -9,6 +9,8 @@ String? redirect(AuthStatus status, String location, {DashboardAccess access = c
 const spacesOnly = DashboardAccess(spaces: true);
 const organizerOnly = DashboardAccess(organizer: true);
 const both = DashboardAccess(spaces: true, organizer: true);
+const adminOnly = DashboardAccess(admin: true);
+const adminOrganizer = DashboardAccess(organizer: true, admin: true);
 
 void main() {
   group('Reprise de session', () {
@@ -24,7 +26,10 @@ void main() {
 
     test('serveur injoignable → /offline, puis retour à la page après reconnexion', () {
       expect(redirect(AuthStatus.offline, '/announcements'), '/offline?from=%2Fannouncements');
-      expect(redirect(AuthStatus.signedIn, '/offline?from=%2Fannouncements', access: spacesOnly), '/announcements');
+      expect(
+        redirect(AuthStatus.signedIn, '/offline?from=%2Fannouncements', access: spacesOnly),
+        '/announcements',
+      );
     });
   });
 
@@ -48,13 +53,14 @@ void main() {
     test('sans rôle pro → /no-access', () {
       expect(redirect(AuthStatus.signedIn, '/spaces'), '/no-access');
       expect(redirect(AuthStatus.signedIn, '/no-access'), isNull);
-      expect(redirect(AuthStatus.signedIn, '/spaces', access: const DashboardAccess(admin: true)), '/no-access');
     });
 
     test('« / » → premier espace disponible', () {
       expect(redirect(AuthStatus.signedIn, '/', access: spacesOnly), '/spaces');
       expect(redirect(AuthStatus.signedIn, '/', access: organizerOnly), '/o');
       expect(redirect(AuthStatus.signedIn, '/', access: both), '/spaces');
+      expect(redirect(AuthStatus.signedIn, '/', access: adminOnly), '/admin');
+      expect(redirect(AuthStatus.signedIn, '/', access: adminOrganizer), '/admin');
     });
 
     test('après connexion : retour à la page demandée', () {
@@ -71,9 +77,46 @@ void main() {
       expect(redirect(AuthStatus.signedIn, '/o/42/events', access: spacesOnly), '/spaces');
     });
 
+    test('création d’un organisateur ouverte à tout compte connecté', () {
+      expect(redirect(AuthStatus.signedIn, '/o/new'), isNull);
+      expect(redirect(AuthStatus.signedIn, '/o/new', access: spacesOnly), isNull);
+      expect(redirect(AuthStatus.signedIn, '/o/new', access: organizerOnly), isNull);
+      // Le reste de l'espace Organisateur reste fermé sans rôle
+      expect(redirect(AuthStatus.signedIn, '/o'), '/no-access');
+      expect(redirect(AuthStatus.signedIn, '/o', access: spacesOnly), '/spaces');
+    });
+
     test('espace autorisé : pas de redirection', () {
       expect(redirect(AuthStatus.signedIn, '/spaces/abc', access: spacesOnly), isNull);
       expect(redirect(AuthStatus.signedIn, '/o/42/events/7', access: organizerOnly), isNull);
+    });
+  });
+
+  group('Espace Admin', () {
+    test('réservé aux administrateurs', () {
+      expect(redirect(AuthStatus.signedIn, '/admin', access: adminOnly), isNull);
+      expect(redirect(AuthStatus.signedIn, '/admin', access: both), '/spaces');
+      expect(redirect(AuthStatus.signedIn, '/admin/events', access: organizerOnly), '/o');
+      expect(redirect(AuthStatus.signedIn, '/admin'), '/no-access');
+    });
+
+    test('un admin seul n’a pas les espaces Business', () {
+      expect(redirect(AuthStatus.signedIn, '/spaces', access: adminOnly), '/admin');
+      expect(redirect(AuthStatus.signedIn, '/o/42', access: adminOnly), '/admin');
+      // Création d'un organisateur : ouverte à tout compte connecté
+      expect(redirect(AuthStatus.signedIn, '/o/new', access: adminOnly), isNull);
+    });
+
+    test('admin et organisateur : garde son espace Organisateur', () {
+      expect(redirect(AuthStatus.signedIn, '/o/42/events', access: adminOrganizer), isNull);
+      expect(redirect(AuthStatus.signedIn, '/login?from=%2Fo%2F42', access: adminOrganizer), '/o/42');
+      expect(redirect(AuthStatus.signedIn, '/login', access: adminOrganizer), '/admin');
+    });
+
+    test('un préfixe voisin n’est pas l’espace Admin', () {
+      expect(Routes.isAdminArea('/admin'), isTrue);
+      expect(Routes.isAdminArea('/admin/users'), isTrue);
+      expect(Routes.isAdminArea('/administration'), isFalse);
     });
   });
 
@@ -91,11 +134,63 @@ void main() {
     });
   });
 
+  group('Adresses organisateur', () {
+    test('identifiant de l’organisateur ouvert', () {
+      expect(Routes.organizerIdFrom('/o/42'), '42');
+      expect(Routes.organizerIdFrom('/o/42/team'), '42');
+      expect(Routes.organizerIdFrom('/o'), isNull);
+      expect(Routes.organizerIdFrom('/o/new'), isNull);
+      expect(Routes.organizerIdFrom('/spaces/42'), isNull);
+    });
+
+    test('changement d’organisateur : même rubrique, sans l’élément précis', () {
+      expect(Routes.switchOrganizer('/o/a', 'b'), '/o/b');
+      expect(Routes.switchOrganizer('/o/a/team', 'b'), '/o/b/team');
+      expect(Routes.switchOrganizer('/o/a/events/7', 'b'), '/o/b/events');
+    });
+  });
+
   group('Barre latérale', () {
+    List<String> labels(List<NavSection> sections, String title) =>
+        sections.firstWhere((s) => s.title == title).items.map((i) => i.label).toList();
+
     test('sections selon les droits', () {
       expect(navSectionsFor(const DashboardAccess()), isEmpty);
-      expect(navSectionsFor(spacesOnly).map((s) => s.title), ['Établissement']);
+      expect(navSectionsFor(spacesOnly).map((s) => s.title), ['Établissement', 'Organisateur']);
+      expect(labels(navSectionsFor(spacesOnly), 'Organisateur'), ['Devenir organisateur']);
       expect(navSectionsFor(both).map((s) => s.title), ['Établissement', 'Organisateur']);
+      expect(labels(navSectionsFor(both), 'Organisateur'), ['Mes organisateurs']);
+      expect(navSectionsFor(adminOnly).map((s) => s.title), ['Administration', '\u00C0 valider', 'Partenaires', 'Finance', 'Mod\u00E9ration', 'Supervision', 'R\u00E9f\u00E9rentiels', 'Comptes']);
+      expect(navSectionsFor(adminOrganizer).map((s) => s.title), ['Administration', '\u00C0 valider', 'Partenaires', 'Finance', 'Mod\u00E9ration', 'Supervision', 'R\u00E9f\u00E9rentiels', 'Comptes', 'Organisateur']);
+      expect(labels(navSectionsFor(adminOnly), 'Administration'), ["Vue d'ensemble"]);
+    });
+
+    test('vue d’ensemble admin active seulement sur /admin', () {
+      final overview = navSectionsFor(adminOnly).first.items.single;
+      expect(overview.isSelected('/admin'), isTrue);
+      expect(overview.isSelected('/admin/users'), isFalse);
+    });
+
+    test('organisateur ouvert : rubriques selon le rôle', () {
+      expect(labels(navSectionsFor(organizerOnly, organizerId: '42', canManage: true), 'Organisateur'), [
+        'Tableau de bord',
+        'Événements',
+        'Équipe',
+        'Finance',
+        'Profil',
+      ]);
+      // Contrôleur (ou rôle pas encore chargé)
+      expect(labels(navSectionsFor(organizerOnly, organizerId: '42'), 'Organisateur'), [
+        'Tableau de bord',
+        'Équipe',
+        'Profil',
+      ]);
+    });
+
+    test('tableau de bord actif seulement sur sa propre adresse', () {
+      final home = navSectionsFor(organizerOnly, organizerId: '42', canManage: true).single.items.first;
+      expect(home.isSelected('/o/42'), isTrue);
+      expect(home.isSelected('/o/42/team'), isFalse);
     });
 
     test('élément actif sur ses sous-pages, pas sur un préfixe voisin', () {

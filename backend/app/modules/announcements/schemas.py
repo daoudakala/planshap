@@ -10,6 +10,7 @@ from pydantic import AwareDatetime, BaseModel, Field, model_validator
 from app.core.enums import AnnouncementStatus, AnnouncementType
 from app.core.filters import DatePreset, PriceFilter
 from app.modules.geo.schemas import Coordinates
+from app.modules.media.schemas import VideoFields
 
 Title = Annotated[str, Field(min_length=3, max_length=150)]
 
@@ -68,6 +69,8 @@ class AnnouncementDetailOut(AnnouncementCardOut):
     phone: str | None                 # « Contacter »
     whatsapp: str | None
     share_url: str
+    video_url: str | None = None                 # vidéo de présentation (MP4, 90 s max)
+    video_duration_seconds: int | None = None
 
 
 class AnnouncementBusinessOut(AnnouncementDetailOut):
@@ -96,7 +99,7 @@ def _check_period_and_price(
         raise ValueError("Une annonce gratuite ne peut pas avoir de prix")
 
 
-class AnnouncementCreate(BaseModel):
+class AnnouncementCreate(VideoFields):
     space_id: uuid.UUID
     title: Title
     type: AnnouncementType
@@ -115,7 +118,7 @@ class AnnouncementCreate(BaseModel):
         return self
 
 
-class AnnouncementUpdate(BaseModel):
+class AnnouncementUpdate(VideoFields):
     """Le lieu d'une annonce ne change pas : en créer une nouvelle si besoin."""
     title: Title | None = None
     type: AnnouncementType | None = None

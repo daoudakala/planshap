@@ -17,6 +17,9 @@ class ApiException implements Exception {
   static const networkError = 'network_error';
   static const timeout = 'timeout';
   static const serverError = 'server_error';
+
+  /// 502 / 503 / 504 : proxy ou hébergeur sans réponse de l'API (redémarrage, mise en veille…).
+  static const serviceUnavailable = 'service_unavailable';
   static const cancelled = 'cancelled';
   static const invalidResponse = 'invalid_response';
   static const unknownError = 'unknown_error';
@@ -102,16 +105,23 @@ class ApiException implements Exception {
   bool get isNetwork => code == networkError || code == timeout;
   bool get isServer => (statusCode ?? 0) >= 500 || code == serverError;
 
+  /// Service momentanément indisponible (passerelle 502, 503, 504).
+  bool get isUnavailable => code == serviceUnavailable || const {502, 503, 504}.contains(statusCode);
+
   /// Message à afficher à l'utilisateur.
   String get userMessage {
+    if (isUnavailable) return _clientMessages[serviceUnavailable]!;
     if (isServer) return _clientMessages[serverError]!;
     return _clientMessages[code] ?? message;
   }
 
   static const Map<String, String> _clientMessages = {
+    // Sur le Web, une coupure internet et un serveur arrêté sont indiscernables : un seul message
     networkError:
-        'Pas de connexion internet. Vérifiez votre réseau puis réessayez.',
-    timeout: 'Le serveur met trop de temps à répondre. Réessayez.',
+        'Impossible de joindre PLAN SHAP. Vérifiez votre connexion internet ; '
+        'si elle fonctionne, le service est peut-être momentanément indisponible.',
+    timeout: 'Le serveur met trop de temps à répondre. Réessayez dans un instant.',
+    serviceUnavailable: 'Le service est momentanément indisponible. Réessayez dans quelques minutes.',
     serverError:
         'Un problème est survenu de notre côté. Réessayez dans un instant.',
     invalidResponse:
@@ -129,6 +139,7 @@ class ApiException implements Exception {
     409 => 'conflict',
     422 => 'validation_error',
     429 => 'rate_limited',
+    502 || 503 || 504 => serviceUnavailable,
     >= 500 => serverError,
     _ => 'http_$status',
   };

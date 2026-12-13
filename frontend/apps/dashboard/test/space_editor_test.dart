@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:planshap_core/planshap_core.dart';
 import 'package:planshap_dashboard/features/spaces/application/space_editor.dart';
+import 'package:planshap_dashboard/shared/location_fields.dart';
 
 void main() {
   group('Coordonnées depuis Google Maps', () {

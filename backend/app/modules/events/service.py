@@ -185,6 +185,8 @@ def _detail_data(e: Event, refs: _Refs, now: datetime) -> dict:
             "contact_phone": org.phone,
             "contact_whatsapp": org.whatsapp,
             "share_url": share_url(e.slug),
+            "video_url": e.video_url,
+            "video_duration_seconds": e.video_duration_seconds,
         }
     )
     return data
@@ -514,6 +516,8 @@ async def create_event(db: AsyncSession, user: User, data: EventCreate) -> Event
         title=data.title.strip(),
         description=data.description,
         cover_url=data.cover_url,
+        video_url=data.video_url,
+        video_duration_seconds=data.video_duration_seconds,
         starts_at=data.starts_at,
         ends_at=data.ends_at,
         capacity=data.capacity,

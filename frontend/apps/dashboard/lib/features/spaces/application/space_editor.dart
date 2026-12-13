@@ -2,46 +2,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:planshap_core/planshap_core.dart';
 
 // ---------------------------------------------------------------------------
-// Coordonnées GPS saisies à la main ou collées depuis Google Maps (fonctions pures, testées)
-// ---------------------------------------------------------------------------
-
-final _patterns = [
-  // Lieu précis d'une fiche Google Maps : …!3d5.3364!4d-4.0267
-  RegExp(r'!3d(-?\d+(?:\.\d+)?)!4d(-?\d+(?:\.\d+)?)'),
-  // Centre de la carte : …/@5.3364,-4.0267,17z
-  RegExp(r'@(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)'),
-  // Paramètres : ?q=5.3364,-4.0267 · ?query= · ?ll= · ?destination=
-  RegExp(r'[?&](?:q|query|ll|destination)=(-?\d+(?:\.\d+)?),\s*(-?\d+(?:\.\d+)?)'),
-  // Texte seul : « 5.3364, -4.0267 »
-  RegExp(r'^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$'),
-];
-
-/// Coordonnées depuis un lien Google Maps ou « latitude, longitude » ; null si introuvables
-/// ou hors limites. Les liens courts (maps.app.goo.gl) ne contiennent pas les coordonnées.
-Coordinates? parseCoordinates(String input) {
-  final text = Uri.decodeFull(input.trim());
-  if (text.isEmpty) return null;
-  for (final pattern in _patterns) {
-    final match = pattern.firstMatch(text);
-    if (match == null) continue;
-    final latitude = double.tryParse(match.group(1)!);
-    final longitude = double.tryParse(match.group(2)!);
-    if (latitude == null || longitude == null) continue;
-    if (latitude.abs() > 90 || longitude.abs() > 180) return null;
-    return Coordinates(latitude: latitude, longitude: longitude);
-  }
-  return null;
-}
-
-/// Coordonnées depuis les deux champs ; null si l'un est vide ou invalide.
-Coordinates? coordinatesFromFields(String latitude, String longitude) {
-  final lat = double.tryParse(latitude.trim().replaceAll(',', '.'));
-  final lng = double.tryParse(longitude.trim().replaceAll(',', '.'));
-  if (lat == null || lng == null || lat.abs() > 90 || lng.abs() > 180) return null;
-  return Coordinates(latitude: lat, longitude: lng);
-}
-
-// ---------------------------------------------------------------------------
 // Horaires de la semaine (immuable, fonctions pures, testées)
 // ---------------------------------------------------------------------------
 
@@ -85,8 +45,9 @@ class WeekHours {
 
   WeekHours close(int dayOfWeek) => _with(dayOfWeek, const []);
 
-  WeekHours allDay(int dayOfWeek) =>
-      _with(dayOfWeek, [OpeningSlot(dayOfWeek: dayOfWeek, opensAt: clockValue(0), closesAt: clockValue(0))]);
+  WeekHours allDay(int dayOfWeek) => _with(dayOfWeek, [
+    OpeningSlot(dayOfWeek: dayOfWeek, opensAt: clockValue(0), closesAt: clockValue(0)),
+  ]);
 
   /// Ajoute un créneau (8 h – 22 h si le jour est fermé ou 24h/24).
   WeekHours addSlot(int dayOfWeek) {

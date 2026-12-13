@@ -916,7 +916,7 @@ $EventOrganizerCopyWith<$Res> get organizer {
 /// @nodoc
 mixin _$EventDetail {
 
-@JsonKey(readValue: readSelf, includeToJson: false) EventSummary get summary; String? get description; String? get address; String? get neighborhoodName; Coordinates? get coordinates; int? get minAge; String? get contactPhone; String? get contactWhatsapp; String get shareUrl;
+@JsonKey(readValue: readSelf, includeToJson: false) EventSummary get summary; String? get description; String? get address; String? get neighborhoodName; Coordinates? get coordinates; int? get minAge; String? get contactPhone; String? get contactWhatsapp; String get shareUrl; String? get videoUrl; int? get videoDurationSeconds;
 /// Create a copy of EventDetail
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -929,16 +929,16 @@ $EventDetailCopyWith<EventDetail> get copyWith => _$EventDetailCopyWithImpl<Even
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.neighborhoodName, neighborhoodName) || other.neighborhoodName == neighborhoodName)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.contactWhatsapp, contactWhatsapp) || other.contactWhatsapp == contactWhatsapp)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.neighborhoodName, neighborhoodName) || other.neighborhoodName == neighborhoodName)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.contactWhatsapp, contactWhatsapp) || other.contactWhatsapp == contactWhatsapp)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&(identical(other.videoDurationSeconds, videoDurationSeconds) || other.videoDurationSeconds == videoDurationSeconds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,summary,description,address,neighborhoodName,coordinates,minAge,contactPhone,contactWhatsapp,shareUrl);
+int get hashCode => Object.hash(runtimeType,summary,description,address,neighborhoodName,coordinates,minAge,contactPhone,contactWhatsapp,shareUrl,videoUrl,videoDurationSeconds);
 
 @override
 String toString() {
-  return 'EventDetail(summary: $summary, description: $description, address: $address, neighborhoodName: $neighborhoodName, coordinates: $coordinates, minAge: $minAge, contactPhone: $contactPhone, contactWhatsapp: $contactWhatsapp, shareUrl: $shareUrl)';
+  return 'EventDetail(summary: $summary, description: $description, address: $address, neighborhoodName: $neighborhoodName, coordinates: $coordinates, minAge: $minAge, contactPhone: $contactPhone, contactWhatsapp: $contactWhatsapp, shareUrl: $shareUrl, videoUrl: $videoUrl, videoDurationSeconds: $videoDurationSeconds)';
 }
 
 
@@ -949,7 +949,7 @@ abstract mixin class $EventDetailCopyWith<$Res>  {
   factory $EventDetailCopyWith(EventDetail value, $Res Function(EventDetail) _then) = _$EventDetailCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(readValue: readSelf, includeToJson: false) EventSummary summary, String? description, String? address, String? neighborhoodName, Coordinates? coordinates, int? minAge, String? contactPhone, String? contactWhatsapp, String shareUrl
+@JsonKey(readValue: readSelf, includeToJson: false) EventSummary summary, String? description, String? address, String? neighborhoodName, Coordinates? coordinates, int? minAge, String? contactPhone, String? contactWhatsapp, String shareUrl, String? videoUrl, int? videoDurationSeconds
 });
 
 
@@ -966,7 +966,7 @@ class _$EventDetailCopyWithImpl<$Res>
 
 /// Create a copy of EventDetail
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? summary = null,Object? description = freezed,Object? address = freezed,Object? neighborhoodName = freezed,Object? coordinates = freezed,Object? minAge = freezed,Object? contactPhone = freezed,Object? contactWhatsapp = freezed,Object? shareUrl = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? summary = null,Object? description = freezed,Object? address = freezed,Object? neighborhoodName = freezed,Object? coordinates = freezed,Object? minAge = freezed,Object? contactPhone = freezed,Object? contactWhatsapp = freezed,Object? shareUrl = null,Object? videoUrl = freezed,Object? videoDurationSeconds = freezed,}) {
   return _then(_self.copyWith(
 summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as EventSummary,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -977,7 +977,9 @@ as Coordinates?,minAge: freezed == minAge ? _self.minAge : minAge // ignore: cas
 as int?,contactPhone: freezed == contactPhone ? _self.contactPhone : contactPhone // ignore: cast_nullable_to_non_nullable
 as String?,contactWhatsapp: freezed == contactWhatsapp ? _self.contactWhatsapp : contactWhatsapp // ignore: cast_nullable_to_non_nullable
 as String?,shareUrl: null == shareUrl ? _self.shareUrl : shareUrl // ignore: cast_nullable_to_non_nullable
-as String,
+as String,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
+as String?,videoDurationSeconds: freezed == videoDurationSeconds ? _self.videoDurationSeconds : videoDurationSeconds // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 /// Create a copy of EventDetail
@@ -1083,10 +1085,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  EventSummary summary,  String? description,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  int? minAge,  String? contactPhone,  String? contactWhatsapp,  String shareUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  EventSummary summary,  String? description,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  int? minAge,  String? contactPhone,  String? contactWhatsapp,  String shareUrl,  String? videoUrl,  int? videoDurationSeconds)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _EventDetail() when $default != null:
-return $default(_that.summary,_that.description,_that.address,_that.neighborhoodName,_that.coordinates,_that.minAge,_that.contactPhone,_that.contactWhatsapp,_that.shareUrl);case _:
+return $default(_that.summary,_that.description,_that.address,_that.neighborhoodName,_that.coordinates,_that.minAge,_that.contactPhone,_that.contactWhatsapp,_that.shareUrl,_that.videoUrl,_that.videoDurationSeconds);case _:
   return orElse();
 
 }
@@ -1104,10 +1106,10 @@ return $default(_that.summary,_that.description,_that.address,_that.neighborhood
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  EventSummary summary,  String? description,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  int? minAge,  String? contactPhone,  String? contactWhatsapp,  String shareUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  EventSummary summary,  String? description,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  int? minAge,  String? contactPhone,  String? contactWhatsapp,  String shareUrl,  String? videoUrl,  int? videoDurationSeconds)  $default,) {final _that = this;
 switch (_that) {
 case _EventDetail():
-return $default(_that.summary,_that.description,_that.address,_that.neighborhoodName,_that.coordinates,_that.minAge,_that.contactPhone,_that.contactWhatsapp,_that.shareUrl);case _:
+return $default(_that.summary,_that.description,_that.address,_that.neighborhoodName,_that.coordinates,_that.minAge,_that.contactPhone,_that.contactWhatsapp,_that.shareUrl,_that.videoUrl,_that.videoDurationSeconds);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1124,10 +1126,10 @@ return $default(_that.summary,_that.description,_that.address,_that.neighborhood
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: readSelf, includeToJson: false)  EventSummary summary,  String? description,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  int? minAge,  String? contactPhone,  String? contactWhatsapp,  String shareUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: readSelf, includeToJson: false)  EventSummary summary,  String? description,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  int? minAge,  String? contactPhone,  String? contactWhatsapp,  String shareUrl,  String? videoUrl,  int? videoDurationSeconds)?  $default,) {final _that = this;
 switch (_that) {
 case _EventDetail() when $default != null:
-return $default(_that.summary,_that.description,_that.address,_that.neighborhoodName,_that.coordinates,_that.minAge,_that.contactPhone,_that.contactWhatsapp,_that.shareUrl);case _:
+return $default(_that.summary,_that.description,_that.address,_that.neighborhoodName,_that.coordinates,_that.minAge,_that.contactPhone,_that.contactWhatsapp,_that.shareUrl,_that.videoUrl,_that.videoDurationSeconds);case _:
   return null;
 
 }
@@ -1139,7 +1141,7 @@ return $default(_that.summary,_that.description,_that.address,_that.neighborhood
 @JsonSerializable()
 
 class _EventDetail extends EventDetail {
-  const _EventDetail({@JsonKey(readValue: readSelf, includeToJson: false) required this.summary, this.description, this.address, this.neighborhoodName, this.coordinates, this.minAge, this.contactPhone, this.contactWhatsapp, required this.shareUrl}): super._();
+  const _EventDetail({@JsonKey(readValue: readSelf, includeToJson: false) required this.summary, this.description, this.address, this.neighborhoodName, this.coordinates, this.minAge, this.contactPhone, this.contactWhatsapp, required this.shareUrl, this.videoUrl, this.videoDurationSeconds}): super._();
   factory _EventDetail.fromJson(Map<String, dynamic> json) => _$EventDetailFromJson(json);
 
 @override@JsonKey(readValue: readSelf, includeToJson: false) final  EventSummary summary;
@@ -1151,6 +1153,8 @@ class _EventDetail extends EventDetail {
 @override final  String? contactPhone;
 @override final  String? contactWhatsapp;
 @override final  String shareUrl;
+@override final  String? videoUrl;
+@override final  int? videoDurationSeconds;
 
 /// Create a copy of EventDetail
 /// with the given fields replaced by the non-null parameter values.
@@ -1165,16 +1169,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.neighborhoodName, neighborhoodName) || other.neighborhoodName == neighborhoodName)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.contactWhatsapp, contactWhatsapp) || other.contactWhatsapp == contactWhatsapp)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.address, address) || other.address == address)&&(identical(other.neighborhoodName, neighborhoodName) || other.neighborhoodName == neighborhoodName)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.minAge, minAge) || other.minAge == minAge)&&(identical(other.contactPhone, contactPhone) || other.contactPhone == contactPhone)&&(identical(other.contactWhatsapp, contactWhatsapp) || other.contactWhatsapp == contactWhatsapp)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&(identical(other.videoDurationSeconds, videoDurationSeconds) || other.videoDurationSeconds == videoDurationSeconds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,summary,description,address,neighborhoodName,coordinates,minAge,contactPhone,contactWhatsapp,shareUrl);
+int get hashCode => Object.hash(runtimeType,summary,description,address,neighborhoodName,coordinates,minAge,contactPhone,contactWhatsapp,shareUrl,videoUrl,videoDurationSeconds);
 
 @override
 String toString() {
-  return 'EventDetail(summary: $summary, description: $description, address: $address, neighborhoodName: $neighborhoodName, coordinates: $coordinates, minAge: $minAge, contactPhone: $contactPhone, contactWhatsapp: $contactWhatsapp, shareUrl: $shareUrl)';
+  return 'EventDetail(summary: $summary, description: $description, address: $address, neighborhoodName: $neighborhoodName, coordinates: $coordinates, minAge: $minAge, contactPhone: $contactPhone, contactWhatsapp: $contactWhatsapp, shareUrl: $shareUrl, videoUrl: $videoUrl, videoDurationSeconds: $videoDurationSeconds)';
 }
 
 
@@ -1185,7 +1189,7 @@ abstract mixin class _$EventDetailCopyWith<$Res> implements $EventDetailCopyWith
   factory _$EventDetailCopyWith(_EventDetail value, $Res Function(_EventDetail) _then) = __$EventDetailCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(readValue: readSelf, includeToJson: false) EventSummary summary, String? description, String? address, String? neighborhoodName, Coordinates? coordinates, int? minAge, String? contactPhone, String? contactWhatsapp, String shareUrl
+@JsonKey(readValue: readSelf, includeToJson: false) EventSummary summary, String? description, String? address, String? neighborhoodName, Coordinates? coordinates, int? minAge, String? contactPhone, String? contactWhatsapp, String shareUrl, String? videoUrl, int? videoDurationSeconds
 });
 
 
@@ -1202,7 +1206,7 @@ class __$EventDetailCopyWithImpl<$Res>
 
 /// Create a copy of EventDetail
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? summary = null,Object? description = freezed,Object? address = freezed,Object? neighborhoodName = freezed,Object? coordinates = freezed,Object? minAge = freezed,Object? contactPhone = freezed,Object? contactWhatsapp = freezed,Object? shareUrl = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? summary = null,Object? description = freezed,Object? address = freezed,Object? neighborhoodName = freezed,Object? coordinates = freezed,Object? minAge = freezed,Object? contactPhone = freezed,Object? contactWhatsapp = freezed,Object? shareUrl = null,Object? videoUrl = freezed,Object? videoDurationSeconds = freezed,}) {
   return _then(_EventDetail(
 summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as EventSummary,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -1213,7 +1217,9 @@ as Coordinates?,minAge: freezed == minAge ? _self.minAge : minAge // ignore: cas
 as int?,contactPhone: freezed == contactPhone ? _self.contactPhone : contactPhone // ignore: cast_nullable_to_non_nullable
 as String?,contactWhatsapp: freezed == contactWhatsapp ? _self.contactWhatsapp : contactWhatsapp // ignore: cast_nullable_to_non_nullable
 as String?,shareUrl: null == shareUrl ? _self.shareUrl : shareUrl // ignore: cast_nullable_to_non_nullable
-as String,
+as String,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
+as String?,videoDurationSeconds: freezed == videoDurationSeconds ? _self.videoDurationSeconds : videoDurationSeconds // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 
@@ -1237,6 +1243,331 @@ $CoordinatesCopyWith<$Res>? get coordinates {
 
   return $CoordinatesCopyWith<$Res>(_self.coordinates!, (value) {
     return _then(_self.copyWith(coordinates: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$EventBusiness {
+
+@JsonKey(readValue: readSelf, includeToJson: false) EventDetail get detail;/// Identifiants de la localisation (formulaire du lieu libre).
+ String get cityId; String? get communeId; String? get neighborhoodId;@JsonKey(unknownEnumValue: EventStatus.unknown) EventStatus get status; int? get capacity; String? get rejectionReason; String? get cancellationReason; DateTime? get cancelledAt; int get viewCount; DateTime? get submittedAt; DateTime? get publishedAt; DateTime? get featuredUntil; DateTime get createdAt; DateTime get updatedAt;
+/// Create a copy of EventBusiness
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$EventBusinessCopyWith<EventBusiness> get copyWith => _$EventBusinessCopyWithImpl<EventBusiness>(this as EventBusiness, _$identity);
+
+  /// Serializes this EventBusiness to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is EventBusiness&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.communeId, communeId) || other.communeId == communeId)&&(identical(other.neighborhoodId, neighborhoodId) || other.neighborhoodId == neighborhoodId)&&(identical(other.status, status) || other.status == status)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&(identical(other.cancellationReason, cancellationReason) || other.cancellationReason == cancellationReason)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.viewCount, viewCount) || other.viewCount == viewCount)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.featuredUntil, featuredUntil) || other.featuredUntil == featuredUntil)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,detail,cityId,communeId,neighborhoodId,status,capacity,rejectionReason,cancellationReason,cancelledAt,viewCount,submittedAt,publishedAt,featuredUntil,createdAt,updatedAt);
+
+@override
+String toString() {
+  return 'EventBusiness(detail: $detail, cityId: $cityId, communeId: $communeId, neighborhoodId: $neighborhoodId, status: $status, capacity: $capacity, rejectionReason: $rejectionReason, cancellationReason: $cancellationReason, cancelledAt: $cancelledAt, viewCount: $viewCount, submittedAt: $submittedAt, publishedAt: $publishedAt, featuredUntil: $featuredUntil, createdAt: $createdAt, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $EventBusinessCopyWith<$Res>  {
+  factory $EventBusinessCopyWith(EventBusiness value, $Res Function(EventBusiness) _then) = _$EventBusinessCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(readValue: readSelf, includeToJson: false) EventDetail detail, String cityId, String? communeId, String? neighborhoodId,@JsonKey(unknownEnumValue: EventStatus.unknown) EventStatus status, int? capacity, String? rejectionReason, String? cancellationReason, DateTime? cancelledAt, int viewCount, DateTime? submittedAt, DateTime? publishedAt, DateTime? featuredUntil, DateTime createdAt, DateTime updatedAt
+});
+
+
+$EventDetailCopyWith<$Res> get detail;
+
+}
+/// @nodoc
+class _$EventBusinessCopyWithImpl<$Res>
+    implements $EventBusinessCopyWith<$Res> {
+  _$EventBusinessCopyWithImpl(this._self, this._then);
+
+  final EventBusiness _self;
+  final $Res Function(EventBusiness) _then;
+
+/// Create a copy of EventBusiness
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? detail = null,Object? cityId = null,Object? communeId = freezed,Object? neighborhoodId = freezed,Object? status = null,Object? capacity = freezed,Object? rejectionReason = freezed,Object? cancellationReason = freezed,Object? cancelledAt = freezed,Object? viewCount = null,Object? submittedAt = freezed,Object? publishedAt = freezed,Object? featuredUntil = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+  return _then(_self.copyWith(
+detail: null == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
+as EventDetail,cityId: null == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
+as String,communeId: freezed == communeId ? _self.communeId : communeId // ignore: cast_nullable_to_non_nullable
+as String?,neighborhoodId: freezed == neighborhoodId ? _self.neighborhoodId : neighborhoodId // ignore: cast_nullable_to_non_nullable
+as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as EventStatus,capacity: freezed == capacity ? _self.capacity : capacity // ignore: cast_nullable_to_non_nullable
+as int?,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
+as String?,cancellationReason: freezed == cancellationReason ? _self.cancellationReason : cancellationReason // ignore: cast_nullable_to_non_nullable
+as String?,cancelledAt: freezed == cancelledAt ? _self.cancelledAt : cancelledAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,viewCount: null == viewCount ? _self.viewCount : viewCount // ignore: cast_nullable_to_non_nullable
+as int,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,featuredUntil: freezed == featuredUntil ? _self.featuredUntil : featuredUntil // ignore: cast_nullable_to_non_nullable
+as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+/// Create a copy of EventBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EventDetailCopyWith<$Res> get detail {
+  
+  return $EventDetailCopyWith<$Res>(_self.detail, (value) {
+    return _then(_self.copyWith(detail: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [EventBusiness].
+extension EventBusinessPatterns on EventBusiness {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _EventBusiness value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _EventBusiness() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _EventBusiness value)  $default,){
+final _that = this;
+switch (_that) {
+case _EventBusiness():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _EventBusiness value)?  $default,){
+final _that = this;
+switch (_that) {
+case _EventBusiness() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  EventDetail detail,  String cityId,  String? communeId,  String? neighborhoodId, @JsonKey(unknownEnumValue: EventStatus.unknown)  EventStatus status,  int? capacity,  String? rejectionReason,  String? cancellationReason,  DateTime? cancelledAt,  int viewCount,  DateTime? submittedAt,  DateTime? publishedAt,  DateTime? featuredUntil,  DateTime createdAt,  DateTime updatedAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _EventBusiness() when $default != null:
+return $default(_that.detail,_that.cityId,_that.communeId,_that.neighborhoodId,_that.status,_that.capacity,_that.rejectionReason,_that.cancellationReason,_that.cancelledAt,_that.viewCount,_that.submittedAt,_that.publishedAt,_that.featuredUntil,_that.createdAt,_that.updatedAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  EventDetail detail,  String cityId,  String? communeId,  String? neighborhoodId, @JsonKey(unknownEnumValue: EventStatus.unknown)  EventStatus status,  int? capacity,  String? rejectionReason,  String? cancellationReason,  DateTime? cancelledAt,  int viewCount,  DateTime? submittedAt,  DateTime? publishedAt,  DateTime? featuredUntil,  DateTime createdAt,  DateTime updatedAt)  $default,) {final _that = this;
+switch (_that) {
+case _EventBusiness():
+return $default(_that.detail,_that.cityId,_that.communeId,_that.neighborhoodId,_that.status,_that.capacity,_that.rejectionReason,_that.cancellationReason,_that.cancelledAt,_that.viewCount,_that.submittedAt,_that.publishedAt,_that.featuredUntil,_that.createdAt,_that.updatedAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: readSelf, includeToJson: false)  EventDetail detail,  String cityId,  String? communeId,  String? neighborhoodId, @JsonKey(unknownEnumValue: EventStatus.unknown)  EventStatus status,  int? capacity,  String? rejectionReason,  String? cancellationReason,  DateTime? cancelledAt,  int viewCount,  DateTime? submittedAt,  DateTime? publishedAt,  DateTime? featuredUntil,  DateTime createdAt,  DateTime updatedAt)?  $default,) {final _that = this;
+switch (_that) {
+case _EventBusiness() when $default != null:
+return $default(_that.detail,_that.cityId,_that.communeId,_that.neighborhoodId,_that.status,_that.capacity,_that.rejectionReason,_that.cancellationReason,_that.cancelledAt,_that.viewCount,_that.submittedAt,_that.publishedAt,_that.featuredUntil,_that.createdAt,_that.updatedAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _EventBusiness extends EventBusiness {
+  const _EventBusiness({@JsonKey(readValue: readSelf, includeToJson: false) required this.detail, required this.cityId, this.communeId, this.neighborhoodId, @JsonKey(unknownEnumValue: EventStatus.unknown) required this.status, this.capacity, this.rejectionReason, this.cancellationReason, this.cancelledAt, this.viewCount = 0, this.submittedAt, this.publishedAt, this.featuredUntil, required this.createdAt, required this.updatedAt}): super._();
+  factory _EventBusiness.fromJson(Map<String, dynamic> json) => _$EventBusinessFromJson(json);
+
+@override@JsonKey(readValue: readSelf, includeToJson: false) final  EventDetail detail;
+/// Identifiants de la localisation (formulaire du lieu libre).
+@override final  String cityId;
+@override final  String? communeId;
+@override final  String? neighborhoodId;
+@override@JsonKey(unknownEnumValue: EventStatus.unknown) final  EventStatus status;
+@override final  int? capacity;
+@override final  String? rejectionReason;
+@override final  String? cancellationReason;
+@override final  DateTime? cancelledAt;
+@override@JsonKey() final  int viewCount;
+@override final  DateTime? submittedAt;
+@override final  DateTime? publishedAt;
+@override final  DateTime? featuredUntil;
+@override final  DateTime createdAt;
+@override final  DateTime updatedAt;
+
+/// Create a copy of EventBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$EventBusinessCopyWith<_EventBusiness> get copyWith => __$EventBusinessCopyWithImpl<_EventBusiness>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$EventBusinessToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _EventBusiness&&(identical(other.detail, detail) || other.detail == detail)&&(identical(other.cityId, cityId) || other.cityId == cityId)&&(identical(other.communeId, communeId) || other.communeId == communeId)&&(identical(other.neighborhoodId, neighborhoodId) || other.neighborhoodId == neighborhoodId)&&(identical(other.status, status) || other.status == status)&&(identical(other.capacity, capacity) || other.capacity == capacity)&&(identical(other.rejectionReason, rejectionReason) || other.rejectionReason == rejectionReason)&&(identical(other.cancellationReason, cancellationReason) || other.cancellationReason == cancellationReason)&&(identical(other.cancelledAt, cancelledAt) || other.cancelledAt == cancelledAt)&&(identical(other.viewCount, viewCount) || other.viewCount == viewCount)&&(identical(other.submittedAt, submittedAt) || other.submittedAt == submittedAt)&&(identical(other.publishedAt, publishedAt) || other.publishedAt == publishedAt)&&(identical(other.featuredUntil, featuredUntil) || other.featuredUntil == featuredUntil)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt)&&(identical(other.updatedAt, updatedAt) || other.updatedAt == updatedAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,detail,cityId,communeId,neighborhoodId,status,capacity,rejectionReason,cancellationReason,cancelledAt,viewCount,submittedAt,publishedAt,featuredUntil,createdAt,updatedAt);
+
+@override
+String toString() {
+  return 'EventBusiness(detail: $detail, cityId: $cityId, communeId: $communeId, neighborhoodId: $neighborhoodId, status: $status, capacity: $capacity, rejectionReason: $rejectionReason, cancellationReason: $cancellationReason, cancelledAt: $cancelledAt, viewCount: $viewCount, submittedAt: $submittedAt, publishedAt: $publishedAt, featuredUntil: $featuredUntil, createdAt: $createdAt, updatedAt: $updatedAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$EventBusinessCopyWith<$Res> implements $EventBusinessCopyWith<$Res> {
+  factory _$EventBusinessCopyWith(_EventBusiness value, $Res Function(_EventBusiness) _then) = __$EventBusinessCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(readValue: readSelf, includeToJson: false) EventDetail detail, String cityId, String? communeId, String? neighborhoodId,@JsonKey(unknownEnumValue: EventStatus.unknown) EventStatus status, int? capacity, String? rejectionReason, String? cancellationReason, DateTime? cancelledAt, int viewCount, DateTime? submittedAt, DateTime? publishedAt, DateTime? featuredUntil, DateTime createdAt, DateTime updatedAt
+});
+
+
+@override $EventDetailCopyWith<$Res> get detail;
+
+}
+/// @nodoc
+class __$EventBusinessCopyWithImpl<$Res>
+    implements _$EventBusinessCopyWith<$Res> {
+  __$EventBusinessCopyWithImpl(this._self, this._then);
+
+  final _EventBusiness _self;
+  final $Res Function(_EventBusiness) _then;
+
+/// Create a copy of EventBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? detail = null,Object? cityId = null,Object? communeId = freezed,Object? neighborhoodId = freezed,Object? status = null,Object? capacity = freezed,Object? rejectionReason = freezed,Object? cancellationReason = freezed,Object? cancelledAt = freezed,Object? viewCount = null,Object? submittedAt = freezed,Object? publishedAt = freezed,Object? featuredUntil = freezed,Object? createdAt = null,Object? updatedAt = null,}) {
+  return _then(_EventBusiness(
+detail: null == detail ? _self.detail : detail // ignore: cast_nullable_to_non_nullable
+as EventDetail,cityId: null == cityId ? _self.cityId : cityId // ignore: cast_nullable_to_non_nullable
+as String,communeId: freezed == communeId ? _self.communeId : communeId // ignore: cast_nullable_to_non_nullable
+as String?,neighborhoodId: freezed == neighborhoodId ? _self.neighborhoodId : neighborhoodId // ignore: cast_nullable_to_non_nullable
+as String?,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as EventStatus,capacity: freezed == capacity ? _self.capacity : capacity // ignore: cast_nullable_to_non_nullable
+as int?,rejectionReason: freezed == rejectionReason ? _self.rejectionReason : rejectionReason // ignore: cast_nullable_to_non_nullable
+as String?,cancellationReason: freezed == cancellationReason ? _self.cancellationReason : cancellationReason // ignore: cast_nullable_to_non_nullable
+as String?,cancelledAt: freezed == cancelledAt ? _self.cancelledAt : cancelledAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,viewCount: null == viewCount ? _self.viewCount : viewCount // ignore: cast_nullable_to_non_nullable
+as int,submittedAt: freezed == submittedAt ? _self.submittedAt : submittedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,publishedAt: freezed == publishedAt ? _self.publishedAt : publishedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,featuredUntil: freezed == featuredUntil ? _self.featuredUntil : featuredUntil // ignore: cast_nullable_to_non_nullable
+as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,updatedAt: null == updatedAt ? _self.updatedAt : updatedAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+/// Create a copy of EventBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$EventDetailCopyWith<$Res> get detail {
+  
+  return $EventDetailCopyWith<$Res>(_self.detail, (value) {
+    return _then(_self.copyWith(detail: value));
   });
 }
 }

@@ -8,7 +8,10 @@ import 'package:planshap_ui/planshap_ui.dart';
 import '../../../router/access.dart';
 import '../../../shared/form_layout.dart';
 import '../../../shared/image_upload_field.dart';
+import '../../../shared/location_fields.dart';
 import '../../../shared/system_screens.dart';
+import '../../../shared/unsaved_changes.dart';
+import '../../../shared/video_upload_field.dart';
 import '../application/space_editor.dart';
 import 'opening_hours_editor.dart';
 import 'space_media.dart';
@@ -71,13 +74,15 @@ class SpaceEditor extends ConsumerStatefulWidget {
 class _SpaceEditorState extends ConsumerState<SpaceEditor> {
   final _formKey = GlobalKey<FormState>();
 
+  /// Modifications non enregistrées (avertissement avant de quitter).
+  late final _changes = ChangeTracker(() => '${_input().toJson()}');
+
   final _name = TextEditingController();
   final _description = TextEditingController();
   final _priceIndicative = TextEditingController();
   final _address = TextEditingController();
   final _latitude = TextEditingController();
   final _longitude = TextEditingController();
-  final _mapsLink = TextEditingController();
   final _phone = TextEditingController();
   final _whatsapp = TextEditingController();
   final _website = TextEditingController();
@@ -91,14 +96,19 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
   Set<String> _serviceIds = {};
   WeekHours _hours = WeekHours.fromSlots(const []);
   String? _coverUrl;
+  PresentationVideo? _video;
   String? _logoUrl;
-  String? _mapsLinkError;
 
   SpaceBusiness? get _space => widget.space;
 
   @override
   void initState() {
     super.initState();
+    UnsavedChanges.register(this, () => _changes.isDirty);
+    // Référence prise une fois la fiche chargée dans les champs
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _changes.reset();
+    });
     final space = _space;
     if (space == null) return;
     final input = SpaceInput.fromBusiness(space);
@@ -120,6 +130,7 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
     _serviceIds = {...input.serviceIds};
     _hours = WeekHours.fromSlots(input.openingHours);
     _coverUrl = input.coverUrl;
+    _video = input.video;
     _logoUrl = input.logoUrl;
   }
 
@@ -132,13 +143,13 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
       _address,
       _latitude,
       _longitude,
-      _mapsLink,
       _phone,
       _whatsapp,
       _website,
     ]) {
       controller.dispose();
     }
+    UnsavedChanges.unregister(this);
     super.dispose();
   }
 
@@ -150,6 +161,7 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
     description: _description.text,
     logoUrl: _logoUrl,
     coverUrl: _coverUrl,
+    video: _video,
     address: _address.text,
     communeId: _communeId,
     neighborhoodId: _neighborhoodId,
@@ -171,6 +183,7 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
     final created = _space == null;
     final saved = await controller.save(id: _space?.id, input: _input());
     if (saved == null || !mounted) return;
+    _changes.reset();
     if (created) {
       _snack('Brouillon créé. Complétez la fiche, puis soumettez-la à validation.');
       context.go(Routes.space(saved.id));
@@ -182,30 +195,9 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
   Future<void> _submit() async {
     if (!_formKey.currentState!.validate()) return;
     final saved = await ref.read(spaceEditorProvider.notifier).saveAndSubmit(id: _space!.id, input: _input());
-    if (saved != null && mounted) _snack('Fiche envoyée à l’équipe PLAN SHAP pour validation.');
-  }
-
-  void _applyMapsLink() {
-    final coordinates = parseCoordinates(_mapsLink.text);
-    setState(() {
-      if (coordinates == null) {
-        _mapsLinkError =
-            'Coordonnées introuvables. Ouvrez le lieu dans Google Maps sur ordinateur et copiez '
-            'l’adresse de la page (les liens courts « maps.app.goo.gl » ne contiennent pas les coordonnées).';
-        return;
-      }
-      _mapsLinkError = null;
-      _latitude.text = coordinates.latitude.toString();
-      _longitude.text = coordinates.longitude.toString();
-      _mapsLink.clear();
-    });
-  }
-
-  String? _coordinateValidator(String? _) {
-    final lat = _latitude.text.trim();
-    final lng = _longitude.text.trim();
-    if (lat.isEmpty && lng.isEmpty) return null;
-    return coordinatesFromFields(lat, lng) == null ? 'Latitude (−90 à 90) et longitude (−180 à 180) valides' : null;
+    if (saved == null || !mounted) return;
+    _changes.reset();
+    _snack('Fiche envoyée à l’équipe PLAN SHAP pour validation.');
   }
 
   @override
@@ -232,6 +224,12 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
               ? 'Le lieu est créé en brouillon : il ne sera visible qu’après validation.'
               : space.detail.summary.cityName,
           actions: [
+            if (space != null)
+              OutlinedButton.icon(
+                onPressed: () => context.go(Routes.spaceStats(space.id)),
+                icon: const Icon(Icons.insights_outlined),
+                label: const Text('Statistiques'),
+              ),
             if (space != null && space.status != SpaceStatus.archived)
               OutlinedButton.icon(
                 onPressed: () => context.go(Routes.announcementNew(spaceId: space.id)),
@@ -254,6 +252,7 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
                 constraints: const BoxConstraints(maxWidth: formMaxWidth),
                 child: Form(
                   key: _formKey,
+                  onChanged: _changes.touch,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
@@ -359,53 +358,15 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
                       FormSection(
                         title: 'Localisation',
                         children: [
-                          FieldRow(
-                            children: [
-                              AsyncDropdown<City>(
-                                label: 'Ville',
-                                value: _cityId,
-                                items: ref.watch(citiesProvider),
-                                id: (c) => c.id,
-                                text: (c) => c.name,
-                                errorText: editor.fieldError('city_id'),
-                                validator: (value) => value == null ? 'Choisissez une ville' : null,
-                                onChanged: (value) => setState(() {
-                                  _cityId = value;
-                                  _communeId = null;
-                                  _neighborhoodId = null;
-                                  cleared('city_id');
-                                }),
-                              ),
-                              if (_cityId != null)
-                                AsyncDropdown<Commune>(
-                                  label: 'Commune',
-                                  value: _communeId,
-                                  items: ref.watch(communesProvider(_cityId!)),
-                                  id: (c) => c.id,
-                                  text: (c) => c.name,
-                                  noneLabel: 'Non précisée',
-                                  errorText: editor.fieldError('commune_id'),
-                                  onChanged: (value) => setState(() {
-                                    _communeId = value;
-                                    _neighborhoodId = null;
-                                  }),
-                                )
-                              else
-                                const SizedBox.shrink(),
-                              if (_communeId != null)
-                                AsyncDropdown<Neighborhood>(
-                                  label: 'Quartier',
-                                  value: _neighborhoodId,
-                                  items: ref.watch(neighborhoodsProvider(_communeId!)),
-                                  id: (n) => n.id,
-                                  text: (n) => n.name,
-                                  noneLabel: 'Non précisé',
-                                  errorText: editor.fieldError('neighborhood_id'),
-                                  onChanged: (value) => setState(() => _neighborhoodId = value),
-                                )
-                              else
-                                const SizedBox.shrink(),
-                            ],
+                          PlaceDropdowns(
+                            value: (cityId: _cityId, communeId: _communeId, neighborhoodId: _neighborhoodId),
+                            errorFor: editor.fieldError,
+                            onChanged: (place) => setState(() {
+                              _cityId = place.cityId;
+                              _communeId = place.communeId;
+                              _neighborhoodId = place.neighborhoodId;
+                              cleared('city_id');
+                            }),
                           ),
                           TextFormField(
                             controller: _address,
@@ -417,47 +378,15 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
                             ),
                             onChanged: (_) => cleared('address'),
                           ),
-                          Text(
-                            'Coordonnées GPS (exigées pour publier)',
-                            style: Theme.of(context).textTheme.titleSmall?.copyWith(fontWeight: FontWeight.w600),
-                          ),
-                          FieldRow(
-                            children: [
-                              TextFormField(
-                                controller: _latitude,
-                                decoration: decoration('Latitude', field: 'latitude', hint: 'ex. 5.3364'),
-                                validator: _coordinateValidator,
-                                onChanged: (_) => cleared('latitude'),
-                              ),
-                              TextFormField(
-                                controller: _longitude,
-                                decoration: decoration('Longitude', field: 'longitude', hint: 'ex. -4.0267'),
-                                validator: _coordinateValidator,
-                                onChanged: (_) => cleared('longitude'),
-                              ),
-                            ],
-                          ),
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Expanded(
-                                child: TextField(
-                                  controller: _mapsLink,
-                                  onSubmitted: (_) => _applyMapsLink(),
-                                  decoration: InputDecoration(
-                                    labelText: 'Ou collez un lien Google Maps',
-                                    hintText: 'https://www.google.com/maps/place/…',
-                                    errorText: _mapsLinkError,
-                                    errorMaxLines: 3,
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(width: AppSpacing.sm),
-                              Padding(
-                                padding: const EdgeInsets.only(top: AppSpacing.sm),
-                                child: OutlinedButton(onPressed: _applyMapsLink, child: const Text('Utiliser')),
-                              ),
-                            ],
+                          GpsFields(
+                            title: 'Coordonnées GPS (exigées pour publier)',
+                            latitude: _latitude,
+                            longitude: _longitude,
+                            errorFor: editor.fieldError,
+                            onEdited: () {
+                              cleared('latitude');
+                              cleared('longitude');
+                            },
                           ),
                         ],
                       ),
@@ -554,8 +483,23 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
                           else
                             Text(
                               'La galerie sera disponible après la création du brouillon.',
-                              style: Theme.of(context).textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
+                              style: Theme.of(
+                                context,
+                              ).textTheme.bodyMedium?.copyWith(color: AppColors.textSecondary),
                             ),
+                        ],
+                      ),
+
+                      // --- Vidéo ---
+                      FormSection(
+                        title: 'Vidéo',
+                        children: [
+                          VideoUploadField(
+                            purpose: MediaPurpose.spaceVideo,
+                            video: _video,
+                            errorText: editor.fieldError('video_duration_seconds') ?? editor.fieldError('video_url'),
+                            onChanged: (video) => setState(() => _video = video),
+                          ),
                         ],
                       ),
                     ],
@@ -569,7 +513,10 @@ class _SpaceEditorState extends ConsumerState<SpaceEditor> {
           message: editor.message,
           actions: [
             if (space != null && space.status.canSubmit)
-              OutlinedButton(onPressed: editor.busy ? null : _submit, child: const Text('Soumettre à validation')),
+              OutlinedButton(
+                onPressed: editor.busy ? null : _submit,
+                child: const Text('Soumettre à validation'),
+              ),
             FilledButton(
               onPressed: editor.busy ? null : _save,
               child: BusyLabel(busy: editor.busy, label: space == null ? 'Créer le brouillon' : 'Enregistrer'),

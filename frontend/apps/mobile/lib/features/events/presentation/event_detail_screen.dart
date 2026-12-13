@@ -9,6 +9,7 @@ import '../../../shared/contact_actions.dart';
 import '../../../shared/detail_scaffold.dart';
 import '../../../shared/external_actions.dart';
 import '../../../shared/formatting.dart';
+import '../../../shared/presentation_video.dart';
 import '../../../shared/favorite_action.dart';
 import '../../../shared/account_prompt.dart';
 
@@ -98,6 +99,8 @@ class _EventDetailBody extends ConsumerWidget {
           coordinates: coordinates,
           placeLabel: s.venue.name,
         ),
+        if (event.video case final video?)
+          PresentationVideoSection(video: video, posterUrl: s.coverUrl, title: s.title),
         if (event.description case final description? when description.trim().isNotEmpty)
           DetailSection(title: 'À propos', child: ExpandableText(description)),
         if (tickets.value case final types? when types.isNotEmpty)

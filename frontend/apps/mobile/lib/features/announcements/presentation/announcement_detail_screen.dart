@@ -9,6 +9,7 @@ import '../../../shared/contact_actions.dart';
 import '../../../shared/detail_scaffold.dart';
 import '../../../shared/external_actions.dart';
 import '../../../shared/formatting.dart';
+import '../../../shared/presentation_video.dart';
 import '../../../shared/favorite_action.dart';
 
 /// Fiche annonce (GET /announcements/{slug}), publique.
@@ -102,6 +103,8 @@ class _AnnouncementDetailBody extends ConsumerWidget {
           coordinates: announcement.coordinates,
           placeLabel: a.space.name,
         ),
+        if (announcement.video case final video?)
+          PresentationVideoSection(video: video, posterUrl: a.imageUrl, title: a.title),
         if (announcement.description case final description? when description.trim().isNotEmpty)
           DetailSection(title: 'Détails', child: ExpandableText(description)),
       ],

@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:planshap_core/planshap_core.dart';
 import 'package:planshap_ui/planshap_ui.dart';
 
-import '../../../shared/category_icons.dart';
 import '../../../shared/model_cards.dart';
 import '../../location/application/zone_controller.dart';
 import '../application/explore_filters.dart';

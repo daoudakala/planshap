@@ -63,6 +63,9 @@ class Space(UUIDMixin, TimestampMixin, Base):
     description: Mapped[str | None] = mapped_column(Text)
     logo_url: Mapped[str | None] = mapped_column(String(500))
     cover_url: Mapped[str | None] = mapped_column(String(500))
+    # Vidéo de présentation (MP4, 90 s max ; facultative, hors complétude)
+    video_url: Mapped[str | None] = mapped_column(String(500))
+    video_duration_seconds: Mapped[int | None] = mapped_column(SmallInteger)
 
     # --- Localisation ---
     address: Mapped[str | None] = mapped_column(String(255))

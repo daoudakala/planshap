@@ -4,6 +4,7 @@ import '../../filters/search_filters.dart';
 import '../../json_helpers.dart';
 import '../catalog/models.dart';
 import '../geo/models.dart';
+import '../media/video.dart';
 
 part 'models.freezed.dart';
 part 'models.g.dart';
@@ -123,10 +124,15 @@ abstract class SpaceDetail with _$SpaceDetail {
     String? openingSummary,
     @Default(<CatalogService>[]) List<CatalogService> services,
     required String shareUrl,
+    String? videoUrl,
+    int? videoDurationSeconds,
   }) = _SpaceDetail;
 
   factory SpaceDetail.fromJson(Map<String, dynamic> json) =>
       _$SpaceDetailFromJson(json);
+
+  /// Vidéo de présentation (null si absente).
+  PresentationVideo? get video => PresentationVideo.fromFields(videoUrl, videoDurationSeconds);
 
   List<SpaceMedia> get sortedGallery =>
       [...gallery]..sort((a, b) => a.sortOrder.compareTo(b.sortOrder));
@@ -227,6 +233,7 @@ class SpaceInput {
     this.description,
     this.logoUrl,
     this.coverUrl,
+    this.video,
     this.address,
     this.communeId,
     this.neighborhoodId,
@@ -251,6 +258,7 @@ class SpaceInput {
       description: detail.description,
       logoUrl: detail.logoUrl,
       coverUrl: space.summary.coverUrl,
+      video: detail.video,
       address: detail.address,
       communeId: space.communeId,
       neighborhoodId: space.neighborhoodId,
@@ -272,6 +280,9 @@ class SpaceInput {
   final String? description;
   final String? logoUrl;
   final String? coverUrl;
+
+  /// Vidéo de présentation ; null = aucune (retirée si la fiche en avait une).
+  final PresentationVideo? video;
   final String? address;
   final String? communeId;
   final String? neighborhoodId;
@@ -297,6 +308,7 @@ class SpaceInput {
     'description': _text(description),
     'logo_url': _text(logoUrl),
     'cover_url': _text(coverUrl),
+    ...PresentationVideo.toFields(video),
     'address': _text(address),
     'city_id': cityId,
     'commune_id': communeId,

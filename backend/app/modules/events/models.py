@@ -57,6 +57,9 @@ class Event(UUIDMixin, TimestampMixin, Base):
     title: Mapped[str] = mapped_column(String(150))
     description: Mapped[str | None] = mapped_column(Text)
     cover_url: Mapped[str | None] = mapped_column(String(500))   # affiche
+    # Vidéo de présentation (MP4, 90 s max ; facultative, hors complétude)
+    video_url: Mapped[str | None] = mapped_column(String(500))
+    video_duration_seconds: Mapped[int | None] = mapped_column(SmallInteger)
 
     # --- Période (UTC) ---
     starts_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))

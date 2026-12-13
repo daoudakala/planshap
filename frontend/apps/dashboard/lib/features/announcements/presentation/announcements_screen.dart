@@ -8,6 +8,7 @@ import '../../../router/access.dart';
 import '../../../shared/form_layout.dart';
 import '../../../shared/formatting.dart';
 import '../../../shared/image_upload_field.dart';
+import '../../../shared/paged_list.dart';
 import '../../../shared/system_screens.dart';
 import '../application/announcement_editor.dart';
 
@@ -67,50 +68,24 @@ class AnnouncementsScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     // Keep-alive de l'éditeur : les actions rapides gardent leur état pendant l'appel
     ref.watch(announcementEditorProvider);
-    final async = ref.watch(myAnnouncementsProvider(query));
-    final page = async.value;
     final filtered = query.spaceId != null || query.status != null;
-
-    Widget body;
-    if (page != null) {
-      body = page.items.isEmpty
-          ? EmptyState(
-              icon: Icons.campaign_outlined,
-              title: filtered ? 'Aucune annonce ne correspond' : 'Aucune annonce pour l’instant',
-              message: filtered
-                  ? 'Modifiez les filtres pour voir d’autres annonces.'
-                  : 'Promotions, happy hours, soirées : faites connaître l’actualité de vos lieux.',
-              actionLabel: filtered ? 'Retirer les filtres' : 'Créer une annonce',
-              onAction: () => filtered ? _go(context) : context.go(Routes.announcementNew()),
-            )
-          : Column(
-              children: [
-                Expanded(
-                  child: ListView.separated(
-                    padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl),
-                    itemCount: page.items.length,
-                    separatorBuilder: (_, _) => const Divider(height: 1, color: AppColors.divider),
-                    itemBuilder: (_, index) => _AnnouncementRow(announcement: page.items[index]),
-                  ),
-                ),
-                _Pagination(
-                  offset: query.offset,
-                  count: page.items.length,
-                  total: page.total,
-                  onPage: (number) => _go(context, spaceId: query.spaceId, status: query.status, page: number),
-                  current: pageOf(query),
-                ),
-              ],
-            );
-    } else if (async.hasError) {
-      final error = async.error;
-      body = ErrorState(
-        message: error is ApiException ? error.userMessage : null,
-        onRetry: () => ref.invalidate(myAnnouncementsProvider(query)),
-      );
-    } else {
-      body = const Center(child: CircularProgressIndicator());
-    }
+    final body = PagedList<AnnouncementBusiness>(
+      async: ref.watch(myAnnouncementsProvider(query)),
+      offset: query.offset,
+      pageSize: myAnnouncementsPageSize,
+      rowBuilder: (_, announcement) => _AnnouncementRow(announcement: announcement),
+      empty: EmptyState(
+        icon: Icons.campaign_outlined,
+        title: filtered ? 'Aucune annonce ne correspond' : 'Aucune annonce pour l’instant',
+        message: filtered
+            ? 'Modifiez les filtres pour voir d’autres annonces.'
+            : 'Promotions, happy hours, soirées : faites connaître l’actualité de vos lieux.',
+        actionLabel: filtered ? 'Retirer les filtres' : 'Créer une annonce',
+        onAction: () => filtered ? _go(context) : context.go(Routes.announcementNew()),
+      ),
+      onPage: (number) => _go(context, spaceId: query.spaceId, status: query.status, page: number),
+      onRetry: () => ref.invalidate(myAnnouncementsProvider(query)),
+    );
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -190,10 +165,7 @@ class _AnnouncementRow extends ConsumerWidget {
             final wide = constraints.maxWidth >= 900;
             return Row(
               children: [
-                SizedBox(
-                  width: 96,
-                  child: ImagePreview(url: summary.imageUrl, aspectRatio: 3 / 2),
-                ),
+                SizedBox(width: 96, child: ImagePreview(url: summary.imageUrl, aspectRatio: 3 / 2)),
                 const SizedBox(width: AppSpacing.md),
                 Expanded(
                   child: Column(
@@ -229,18 +201,13 @@ class _AnnouncementRow extends ConsumerWidget {
                 ],
                 SizedBox(
                   width: 190,
-                  child: Align(
-                    alignment: Alignment.centerLeft,
-                    child: AnnouncementStatusBadge(status: status),
-                  ),
+                  child: Align(alignment: Alignment.centerLeft, child: AnnouncementStatusBadge(status: status)),
                 ),
                 SizedBox(
                   width: 110,
                   child: status.canPublish
                       ? TextButton(
-                          onPressed: busy
-                              ? null
-                              : () => runAnnouncementAction(context, ref, announcement, publish: true),
+                          onPressed: busy ? null : () => runAnnouncementAction(context, ref, announcement, publish: true),
                           child: const Text('Publier'),
                         )
                       : status.canWithdraw
@@ -257,53 +224,6 @@ class _AnnouncementRow extends ConsumerWidget {
           },
         ),
       ),
-    );
-  }
-}
-
-class _Pagination extends StatelessWidget {
-  const _Pagination({
-    required this.offset,
-    required this.count,
-    required this.total,
-    required this.current,
-    required this.onPage,
-  });
-
-  final int offset;
-  final int count;
-  final int total;
-  final int current;
-  final ValueChanged<int> onPage;
-
-  @override
-  Widget build(BuildContext context) {
-    final hasNext = offset + count < total;
-    return Column(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        const Divider(height: 1, color: AppColors.divider),
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xl, vertical: AppSpacing.sm),
-          child: Row(
-            children: [
-              Text('${offset + 1}–${offset + count} sur $total', style: Theme.of(context).textTheme.bodySmall),
-              const Spacer(),
-              IconButton(
-                tooltip: 'Page précédente',
-                onPressed: current > 1 ? () => onPage(current - 1) : null,
-                icon: const Icon(Icons.chevron_left),
-              ),
-              Text('Page $current'),
-              IconButton(
-                tooltip: 'Page suivante',
-                onPressed: hasNext ? () => onPage(current + 1) : null,
-                icon: const Icon(Icons.chevron_right),
-              ),
-            ],
-          ),
-        ),
-      ],
     );
   }
 }

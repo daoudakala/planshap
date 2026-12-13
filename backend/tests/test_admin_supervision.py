@@ -163,9 +163,10 @@ async def test_audit_log_filters(client: AsyncClient, db: AsyncSession) -> None:
     assert "admin" in log["actor_roles"]
 
     # Actions d'un admin : les plus récentes d'abord
+    # Actions d'un admin (en test, une seule transaction : même created_at, ordre non garanti)
     mine = (await client.get("/admin/audit-logs", params={"actor_id": admin_id}, headers=admin)).json()["items"]
-    assert [entry["action"] for entry in mine] == ["POST /admin/geo/regions", "PUT /admin/users/{user_id}/status"]
-
+    assert sorted(entry["action"] for entry in mine) == ["POST /admin/geo/regions", "PUT /admin/users/{user_id}/status"]
+    
     # Tentative refusée d'un non-admin : tracée en échec
     attempts = (
         await client.get("/admin/audit-logs", params={"actor_id": intruder_id, "outcome": "failure"}, headers=admin)

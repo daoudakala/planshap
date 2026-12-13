@@ -1,6 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:planshap_core/planshap_core.dart';
 
+import '../../../shared/paged_list.dart';
+
 // ---------------------------------------------------------------------------
 // Filtres de la liste, lus depuis l'URL (fonctions pures, testées)
 // ---------------------------------------------------------------------------
@@ -12,33 +14,20 @@ MyAnnouncementsQuery announcementsQueryFromUri(Uri uri) {
   final status = AnnouncementStatus.values
       .where((s) => s != AnnouncementStatus.unknown && s.wire == statusWire)
       .firstOrNull;
-  final page = int.tryParse(params['page'] ?? '') ?? 1;
   final space = params['space'];
   return (
     spaceId: (space == null || space.isEmpty) ? null : space,
     status: status,
-    offset: (page < 1 ? 0 : page - 1) * myAnnouncementsPageSize,
+    offset: offsetOfPage(params['page'], myAnnouncementsPageSize),
   );
 }
 
 /// Numéro de page (1, 2…) d'un critère.
-int pageOf(MyAnnouncementsQuery query) => query.offset ~/ myAnnouncementsPageSize + 1;
+int pageOf(MyAnnouncementsQuery query) => pageNumber(query.offset, myAnnouncementsPageSize);
 
 // ---------------------------------------------------------------------------
-// Dates et heures d'Abidjan (UTC) saisies séparément (fonctions pures, testées)
+// Période proposée par défaut (fonction pure, testée)
 // ---------------------------------------------------------------------------
-
-/// Nouveau jour, même heure (UTC = heure d'Abidjan).
-DateTime withDate(DateTime current, DateTime day) {
-  final time = current.toUtc();
-  return DateTime.utc(day.year, day.month, day.day, time.hour, time.minute);
-}
-
-/// Même jour, nouvelle heure.
-DateTime withTime(DateTime current, int hour, int minute) {
-  final date = current.toUtc();
-  return DateTime.utc(date.year, date.month, date.day, hour, minute);
-}
 
 /// Créneau proposé pour une nouvelle annonce : demain 18 h → 23 h.
 ({DateTime start, DateTime end}) defaultAnnouncementPeriod(DateTime now) {
@@ -106,7 +95,8 @@ class AnnouncementEditorController extends Notifier<AnnouncementEditorState> {
   Future<AnnouncementBusiness?> create(AnnouncementInput input, {bool publish = false}) =>
       _run(() => _repository.create(input, publish: publish));
 
-  Future<AnnouncementBusiness?> update(String id, AnnouncementInput input) => _run(() => _repository.update(id, input));
+  Future<AnnouncementBusiness?> update(String id, AnnouncementInput input) =>
+      _run(() => _repository.update(id, input));
 
   /// Enregistre les modifications puis publie.
   Future<AnnouncementBusiness?> updateAndPublish(String id, AnnouncementInput input) => _run(() async {

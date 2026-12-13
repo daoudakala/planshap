@@ -10,6 +10,7 @@ from pydantic import AwareDatetime, BaseModel, Field, model_validator
 from app.core.enums import EventStatus
 from app.core.filters import DatePreset, PriceFilter
 from app.modules.geo.schemas import Coordinates
+from app.modules.media.schemas import VideoFields
 
 Title = Annotated[str, Field(min_length=3, max_length=150)]
 
@@ -79,6 +80,8 @@ class EventDetailOut(EventCardOut):
     contact_phone: str | None            # « Contacter » (téléphone de l'organisateur)
     contact_whatsapp: str | None
     share_url: str
+    video_url: str | None = None                 # vidéo de présentation (MP4, 90 s max)
+    video_duration_seconds: int | None = None
 
 
 class EventBusinessOut(EventDetailOut):
@@ -114,7 +117,7 @@ class _VenueFields(BaseModel):
     coordinates: Coordinates | None = None
 
 
-class EventCreate(_VenueFields):
+class EventCreate(_VenueFields, VideoFields):
     organizer_id: uuid.UUID
     title: Title
     description: str | None = Field(None, max_length=10000)
@@ -135,7 +138,7 @@ class EventCreate(_VenueFields):
         return self
 
 
-class EventUpdate(_VenueFields):
+class EventUpdate(_VenueFields, VideoFields):
     """
     Lieu : envoyer space_id pour (re)lier un lieu PLAN SHAP, ou les champs du lieu libre.
     L'organisateur d'un événement ne change pas.

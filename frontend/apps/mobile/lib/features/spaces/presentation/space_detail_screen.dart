@@ -7,6 +7,7 @@ import '../../../shared/contact_actions.dart';
 import '../../../shared/detail_scaffold.dart';
 import '../../../shared/external_actions.dart';
 import '../../../shared/opening_hours.dart';
+import '../../../shared/presentation_video.dart';
 import '../../../shared/favorite_action.dart';
 import '../../reviews/presentation/review_widgets.dart';
 
@@ -97,6 +98,8 @@ class _SpaceDetailBody extends ConsumerWidget {
           subtitle: space.address == null ? null : place,
           onTap: coordinates == null ? null : () => actions.directions(coordinates, label: s.name),
         ),
+        if (space.video case final video?)
+          PresentationVideoSection(video: video, posterUrl: s.coverUrl, title: s.name),
         if (space.description case final description? when description.trim().isNotEmpty)
           DetailSection(title: 'À propos', child: ExpandableText(description)),
         if (space.openingHours.isNotEmpty || space.openingSummary != null)

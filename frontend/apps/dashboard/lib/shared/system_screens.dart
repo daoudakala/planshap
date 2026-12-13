@@ -69,31 +69,58 @@ class OfflineScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => _CenteredState(
     child: ErrorState(
       icon: Icons.cloud_off_rounded,
-      title: 'Serveur injoignable',
-      message: 'Vérifiez votre connexion internet, puis réessayez.',
+      title: 'Connexion impossible',
+      message:
+          'Impossible de joindre PLAN SHAP. Vérifiez votre connexion internet ; '
+          'si elle fonctionne, le service est peut-être momentanément indisponible.',
       retryLabel: 'Réessayer',
       onRetry: () => ref.read(sessionProvider.notifier).restore(),
     ),
   );
 }
 
-/// Compte connecté sans rôle pro (visiteur, ou admin tant que l'espace Admin n'existe pas).
+/// Compte connecté sans rôle pro : création d'un profil organisateur possible ici
+/// (un compte Établissement se crée dans l'app mobile).
 class NoAccessScreen extends ConsumerWidget {
   const NoAccessScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final admin = ref.watch(sessionProvider.select(DashboardAccess.of)).admin;
+    final logout = TextButton(
+      onPressed: () => ref.read(sessionProvider.notifier).logout(),
+      child: const Text('Se déconnecter'),
+    );
+    if (admin) {
+      return _CenteredState(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const EmptyState(
+              icon: Icons.lock_outline_rounded,
+              title: 'Espace réservé aux professionnels',
+              message: 'L’espace Admin arrive dans une prochaine version.',
+            ),
+            logout,
+          ],
+        ),
+      );
+    }
     return _CenteredState(
-      child: ErrorState(
-        icon: Icons.lock_outline_rounded,
-        title: 'Espace réservé aux professionnels',
-        message: admin
-            ? 'L’espace Admin arrive dans une prochaine version.'
-            : 'Ce compte n’est ni Établissement ni Organisateur. Créez un compte pro depuis '
-                  'l’application mobile PLAN SHAP, ou devenez organisateur depuis votre profil.',
-        retryLabel: 'Se déconnecter',
-        onRetry: () => ref.read(sessionProvider.notifier).logout(),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          EmptyState(
+            icon: Icons.lock_outline_rounded,
+            title: 'Espace réservé aux professionnels',
+            message:
+                'Vous organisez des événements ? Créez votre profil organisateur pour gérer billets et équipe. '
+                'Pour un établissement (restaurant, hôtel…), créez un compte Établissement dans l’application mobile.',
+            actionLabel: 'Créer un profil organisateur',
+            onAction: () => context.go(Routes.organizerNew),
+          ),
+          logout,
+        ],
       ),
     );
   }

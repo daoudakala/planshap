@@ -1,5 +1,5 @@
 """
-Envoi des images : /api/v1/media/...
+Envoi des images et des vidéos : /api/v1/media/...
 
   POST /media/uploads           autorisation d'envoi (URL signée PUT)
   POST /media/uploads/confirm   vérification après envoi

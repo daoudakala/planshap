@@ -1165,7 +1165,7 @@ as String,
 /// @nodoc
 mixin _$SpaceDetail {
 
-@JsonKey(readValue: readSelf, includeToJson: false) SpaceSummary get summary; String? get description; String? get logoUrl; List<SpaceMedia> get gallery; String? get address; String? get neighborhoodName; Coordinates? get coordinates; String? get phone; String? get whatsapp; String? get website; List<OpeningSlot> get openingHours; String? get openingSummary; List<CatalogService> get services; String get shareUrl;
+@JsonKey(readValue: readSelf, includeToJson: false) SpaceSummary get summary; String? get description; String? get logoUrl; List<SpaceMedia> get gallery; String? get address; String? get neighborhoodName; Coordinates? get coordinates; String? get phone; String? get whatsapp; String? get website; List<OpeningSlot> get openingHours; String? get openingSummary; List<CatalogService> get services; String get shareUrl; String? get videoUrl; int? get videoDurationSeconds;
 /// Create a copy of SpaceDetail
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -1178,16 +1178,16 @@ $SpaceDetailCopyWith<SpaceDetail> get copyWith => _$SpaceDetailCopyWithImpl<Spac
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is SpaceDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&const DeepCollectionEquality().equals(other.gallery, gallery)&&(identical(other.address, address) || other.address == address)&&(identical(other.neighborhoodName, neighborhoodName) || other.neighborhoodName == neighborhoodName)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.whatsapp, whatsapp) || other.whatsapp == whatsapp)&&(identical(other.website, website) || other.website == website)&&const DeepCollectionEquality().equals(other.openingHours, openingHours)&&(identical(other.openingSummary, openingSummary) || other.openingSummary == openingSummary)&&const DeepCollectionEquality().equals(other.services, services)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is SpaceDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&const DeepCollectionEquality().equals(other.gallery, gallery)&&(identical(other.address, address) || other.address == address)&&(identical(other.neighborhoodName, neighborhoodName) || other.neighborhoodName == neighborhoodName)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.whatsapp, whatsapp) || other.whatsapp == whatsapp)&&(identical(other.website, website) || other.website == website)&&const DeepCollectionEquality().equals(other.openingHours, openingHours)&&(identical(other.openingSummary, openingSummary) || other.openingSummary == openingSummary)&&const DeepCollectionEquality().equals(other.services, services)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&(identical(other.videoDurationSeconds, videoDurationSeconds) || other.videoDurationSeconds == videoDurationSeconds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,summary,description,logoUrl,const DeepCollectionEquality().hash(gallery),address,neighborhoodName,coordinates,phone,whatsapp,website,const DeepCollectionEquality().hash(openingHours),openingSummary,const DeepCollectionEquality().hash(services),shareUrl);
+int get hashCode => Object.hash(runtimeType,summary,description,logoUrl,const DeepCollectionEquality().hash(gallery),address,neighborhoodName,coordinates,phone,whatsapp,website,const DeepCollectionEquality().hash(openingHours),openingSummary,const DeepCollectionEquality().hash(services),shareUrl,videoUrl,videoDurationSeconds);
 
 @override
 String toString() {
-  return 'SpaceDetail(summary: $summary, description: $description, logoUrl: $logoUrl, gallery: $gallery, address: $address, neighborhoodName: $neighborhoodName, coordinates: $coordinates, phone: $phone, whatsapp: $whatsapp, website: $website, openingHours: $openingHours, openingSummary: $openingSummary, services: $services, shareUrl: $shareUrl)';
+  return 'SpaceDetail(summary: $summary, description: $description, logoUrl: $logoUrl, gallery: $gallery, address: $address, neighborhoodName: $neighborhoodName, coordinates: $coordinates, phone: $phone, whatsapp: $whatsapp, website: $website, openingHours: $openingHours, openingSummary: $openingSummary, services: $services, shareUrl: $shareUrl, videoUrl: $videoUrl, videoDurationSeconds: $videoDurationSeconds)';
 }
 
 
@@ -1198,7 +1198,7 @@ abstract mixin class $SpaceDetailCopyWith<$Res>  {
   factory $SpaceDetailCopyWith(SpaceDetail value, $Res Function(SpaceDetail) _then) = _$SpaceDetailCopyWithImpl;
 @useResult
 $Res call({
-@JsonKey(readValue: readSelf, includeToJson: false) SpaceSummary summary, String? description, String? logoUrl, List<SpaceMedia> gallery, String? address, String? neighborhoodName, Coordinates? coordinates, String? phone, String? whatsapp, String? website, List<OpeningSlot> openingHours, String? openingSummary, List<CatalogService> services, String shareUrl
+@JsonKey(readValue: readSelf, includeToJson: false) SpaceSummary summary, String? description, String? logoUrl, List<SpaceMedia> gallery, String? address, String? neighborhoodName, Coordinates? coordinates, String? phone, String? whatsapp, String? website, List<OpeningSlot> openingHours, String? openingSummary, List<CatalogService> services, String shareUrl, String? videoUrl, int? videoDurationSeconds
 });
 
 
@@ -1215,7 +1215,7 @@ class _$SpaceDetailCopyWithImpl<$Res>
 
 /// Create a copy of SpaceDetail
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? summary = null,Object? description = freezed,Object? logoUrl = freezed,Object? gallery = null,Object? address = freezed,Object? neighborhoodName = freezed,Object? coordinates = freezed,Object? phone = freezed,Object? whatsapp = freezed,Object? website = freezed,Object? openingHours = null,Object? openingSummary = freezed,Object? services = null,Object? shareUrl = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? summary = null,Object? description = freezed,Object? logoUrl = freezed,Object? gallery = null,Object? address = freezed,Object? neighborhoodName = freezed,Object? coordinates = freezed,Object? phone = freezed,Object? whatsapp = freezed,Object? website = freezed,Object? openingHours = null,Object? openingSummary = freezed,Object? services = null,Object? shareUrl = null,Object? videoUrl = freezed,Object? videoDurationSeconds = freezed,}) {
   return _then(_self.copyWith(
 summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as SpaceSummary,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -1231,7 +1231,9 @@ as String?,openingHours: null == openingHours ? _self.openingHours : openingHour
 as List<OpeningSlot>,openingSummary: freezed == openingSummary ? _self.openingSummary : openingSummary // ignore: cast_nullable_to_non_nullable
 as String?,services: null == services ? _self.services : services // ignore: cast_nullable_to_non_nullable
 as List<CatalogService>,shareUrl: null == shareUrl ? _self.shareUrl : shareUrl // ignore: cast_nullable_to_non_nullable
-as String,
+as String,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
+as String?,videoDurationSeconds: freezed == videoDurationSeconds ? _self.videoDurationSeconds : videoDurationSeconds // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 /// Create a copy of SpaceDetail
@@ -1337,10 +1339,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  SpaceSummary summary,  String? description,  String? logoUrl,  List<SpaceMedia> gallery,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String? website,  List<OpeningSlot> openingHours,  String? openingSummary,  List<CatalogService> services,  String shareUrl)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  SpaceSummary summary,  String? description,  String? logoUrl,  List<SpaceMedia> gallery,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String? website,  List<OpeningSlot> openingHours,  String? openingSummary,  List<CatalogService> services,  String shareUrl,  String? videoUrl,  int? videoDurationSeconds)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _SpaceDetail() when $default != null:
-return $default(_that.summary,_that.description,_that.logoUrl,_that.gallery,_that.address,_that.neighborhoodName,_that.coordinates,_that.phone,_that.whatsapp,_that.website,_that.openingHours,_that.openingSummary,_that.services,_that.shareUrl);case _:
+return $default(_that.summary,_that.description,_that.logoUrl,_that.gallery,_that.address,_that.neighborhoodName,_that.coordinates,_that.phone,_that.whatsapp,_that.website,_that.openingHours,_that.openingSummary,_that.services,_that.shareUrl,_that.videoUrl,_that.videoDurationSeconds);case _:
   return orElse();
 
 }
@@ -1358,10 +1360,10 @@ return $default(_that.summary,_that.description,_that.logoUrl,_that.gallery,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  SpaceSummary summary,  String? description,  String? logoUrl,  List<SpaceMedia> gallery,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String? website,  List<OpeningSlot> openingHours,  String? openingSummary,  List<CatalogService> services,  String shareUrl)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  SpaceSummary summary,  String? description,  String? logoUrl,  List<SpaceMedia> gallery,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String? website,  List<OpeningSlot> openingHours,  String? openingSummary,  List<CatalogService> services,  String shareUrl,  String? videoUrl,  int? videoDurationSeconds)  $default,) {final _that = this;
 switch (_that) {
 case _SpaceDetail():
-return $default(_that.summary,_that.description,_that.logoUrl,_that.gallery,_that.address,_that.neighborhoodName,_that.coordinates,_that.phone,_that.whatsapp,_that.website,_that.openingHours,_that.openingSummary,_that.services,_that.shareUrl);case _:
+return $default(_that.summary,_that.description,_that.logoUrl,_that.gallery,_that.address,_that.neighborhoodName,_that.coordinates,_that.phone,_that.whatsapp,_that.website,_that.openingHours,_that.openingSummary,_that.services,_that.shareUrl,_that.videoUrl,_that.videoDurationSeconds);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -1378,10 +1380,10 @@ return $default(_that.summary,_that.description,_that.logoUrl,_that.gallery,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: readSelf, includeToJson: false)  SpaceSummary summary,  String? description,  String? logoUrl,  List<SpaceMedia> gallery,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String? website,  List<OpeningSlot> openingHours,  String? openingSummary,  List<CatalogService> services,  String shareUrl)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: readSelf, includeToJson: false)  SpaceSummary summary,  String? description,  String? logoUrl,  List<SpaceMedia> gallery,  String? address,  String? neighborhoodName,  Coordinates? coordinates,  String? phone,  String? whatsapp,  String? website,  List<OpeningSlot> openingHours,  String? openingSummary,  List<CatalogService> services,  String shareUrl,  String? videoUrl,  int? videoDurationSeconds)?  $default,) {final _that = this;
 switch (_that) {
 case _SpaceDetail() when $default != null:
-return $default(_that.summary,_that.description,_that.logoUrl,_that.gallery,_that.address,_that.neighborhoodName,_that.coordinates,_that.phone,_that.whatsapp,_that.website,_that.openingHours,_that.openingSummary,_that.services,_that.shareUrl);case _:
+return $default(_that.summary,_that.description,_that.logoUrl,_that.gallery,_that.address,_that.neighborhoodName,_that.coordinates,_that.phone,_that.whatsapp,_that.website,_that.openingHours,_that.openingSummary,_that.services,_that.shareUrl,_that.videoUrl,_that.videoDurationSeconds);case _:
   return null;
 
 }
@@ -1393,7 +1395,7 @@ return $default(_that.summary,_that.description,_that.logoUrl,_that.gallery,_tha
 @JsonSerializable()
 
 class _SpaceDetail extends SpaceDetail {
-  const _SpaceDetail({@JsonKey(readValue: readSelf, includeToJson: false) required this.summary, this.description, this.logoUrl, final  List<SpaceMedia> gallery = const <SpaceMedia>[], this.address, this.neighborhoodName, this.coordinates, this.phone, this.whatsapp, this.website, final  List<OpeningSlot> openingHours = const <OpeningSlot>[], this.openingSummary, final  List<CatalogService> services = const <CatalogService>[], required this.shareUrl}): _gallery = gallery,_openingHours = openingHours,_services = services,super._();
+  const _SpaceDetail({@JsonKey(readValue: readSelf, includeToJson: false) required this.summary, this.description, this.logoUrl, final  List<SpaceMedia> gallery = const <SpaceMedia>[], this.address, this.neighborhoodName, this.coordinates, this.phone, this.whatsapp, this.website, final  List<OpeningSlot> openingHours = const <OpeningSlot>[], this.openingSummary, final  List<CatalogService> services = const <CatalogService>[], required this.shareUrl, this.videoUrl, this.videoDurationSeconds}): _gallery = gallery,_openingHours = openingHours,_services = services,super._();
   factory _SpaceDetail.fromJson(Map<String, dynamic> json) => _$SpaceDetailFromJson(json);
 
 @override@JsonKey(readValue: readSelf, includeToJson: false) final  SpaceSummary summary;
@@ -1428,6 +1430,8 @@ class _SpaceDetail extends SpaceDetail {
 }
 
 @override final  String shareUrl;
+@override final  String? videoUrl;
+@override final  int? videoDurationSeconds;
 
 /// Create a copy of SpaceDetail
 /// with the given fields replaced by the non-null parameter values.
@@ -1442,16 +1446,16 @@ Map<String, dynamic> toJson() {
 
 @override
 bool operator ==(Object other) {
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SpaceDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&const DeepCollectionEquality().equals(other._gallery, _gallery)&&(identical(other.address, address) || other.address == address)&&(identical(other.neighborhoodName, neighborhoodName) || other.neighborhoodName == neighborhoodName)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.whatsapp, whatsapp) || other.whatsapp == whatsapp)&&(identical(other.website, website) || other.website == website)&&const DeepCollectionEquality().equals(other._openingHours, _openingHours)&&(identical(other.openingSummary, openingSummary) || other.openingSummary == openingSummary)&&const DeepCollectionEquality().equals(other._services, _services)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _SpaceDetail&&(identical(other.summary, summary) || other.summary == summary)&&(identical(other.description, description) || other.description == description)&&(identical(other.logoUrl, logoUrl) || other.logoUrl == logoUrl)&&const DeepCollectionEquality().equals(other._gallery, _gallery)&&(identical(other.address, address) || other.address == address)&&(identical(other.neighborhoodName, neighborhoodName) || other.neighborhoodName == neighborhoodName)&&(identical(other.coordinates, coordinates) || other.coordinates == coordinates)&&(identical(other.phone, phone) || other.phone == phone)&&(identical(other.whatsapp, whatsapp) || other.whatsapp == whatsapp)&&(identical(other.website, website) || other.website == website)&&const DeepCollectionEquality().equals(other._openingHours, _openingHours)&&(identical(other.openingSummary, openingSummary) || other.openingSummary == openingSummary)&&const DeepCollectionEquality().equals(other._services, _services)&&(identical(other.shareUrl, shareUrl) || other.shareUrl == shareUrl)&&(identical(other.videoUrl, videoUrl) || other.videoUrl == videoUrl)&&(identical(other.videoDurationSeconds, videoDurationSeconds) || other.videoDurationSeconds == videoDurationSeconds));
 }
 
 @JsonKey(includeFromJson: false, includeToJson: false)
 @override
-int get hashCode => Object.hash(runtimeType,summary,description,logoUrl,const DeepCollectionEquality().hash(_gallery),address,neighborhoodName,coordinates,phone,whatsapp,website,const DeepCollectionEquality().hash(_openingHours),openingSummary,const DeepCollectionEquality().hash(_services),shareUrl);
+int get hashCode => Object.hash(runtimeType,summary,description,logoUrl,const DeepCollectionEquality().hash(_gallery),address,neighborhoodName,coordinates,phone,whatsapp,website,const DeepCollectionEquality().hash(_openingHours),openingSummary,const DeepCollectionEquality().hash(_services),shareUrl,videoUrl,videoDurationSeconds);
 
 @override
 String toString() {
-  return 'SpaceDetail(summary: $summary, description: $description, logoUrl: $logoUrl, gallery: $gallery, address: $address, neighborhoodName: $neighborhoodName, coordinates: $coordinates, phone: $phone, whatsapp: $whatsapp, website: $website, openingHours: $openingHours, openingSummary: $openingSummary, services: $services, shareUrl: $shareUrl)';
+  return 'SpaceDetail(summary: $summary, description: $description, logoUrl: $logoUrl, gallery: $gallery, address: $address, neighborhoodName: $neighborhoodName, coordinates: $coordinates, phone: $phone, whatsapp: $whatsapp, website: $website, openingHours: $openingHours, openingSummary: $openingSummary, services: $services, shareUrl: $shareUrl, videoUrl: $videoUrl, videoDurationSeconds: $videoDurationSeconds)';
 }
 
 
@@ -1462,7 +1466,7 @@ abstract mixin class _$SpaceDetailCopyWith<$Res> implements $SpaceDetailCopyWith
   factory _$SpaceDetailCopyWith(_SpaceDetail value, $Res Function(_SpaceDetail) _then) = __$SpaceDetailCopyWithImpl;
 @override @useResult
 $Res call({
-@JsonKey(readValue: readSelf, includeToJson: false) SpaceSummary summary, String? description, String? logoUrl, List<SpaceMedia> gallery, String? address, String? neighborhoodName, Coordinates? coordinates, String? phone, String? whatsapp, String? website, List<OpeningSlot> openingHours, String? openingSummary, List<CatalogService> services, String shareUrl
+@JsonKey(readValue: readSelf, includeToJson: false) SpaceSummary summary, String? description, String? logoUrl, List<SpaceMedia> gallery, String? address, String? neighborhoodName, Coordinates? coordinates, String? phone, String? whatsapp, String? website, List<OpeningSlot> openingHours, String? openingSummary, List<CatalogService> services, String shareUrl, String? videoUrl, int? videoDurationSeconds
 });
 
 
@@ -1479,7 +1483,7 @@ class __$SpaceDetailCopyWithImpl<$Res>
 
 /// Create a copy of SpaceDetail
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? summary = null,Object? description = freezed,Object? logoUrl = freezed,Object? gallery = null,Object? address = freezed,Object? neighborhoodName = freezed,Object? coordinates = freezed,Object? phone = freezed,Object? whatsapp = freezed,Object? website = freezed,Object? openingHours = null,Object? openingSummary = freezed,Object? services = null,Object? shareUrl = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? summary = null,Object? description = freezed,Object? logoUrl = freezed,Object? gallery = null,Object? address = freezed,Object? neighborhoodName = freezed,Object? coordinates = freezed,Object? phone = freezed,Object? whatsapp = freezed,Object? website = freezed,Object? openingHours = null,Object? openingSummary = freezed,Object? services = null,Object? shareUrl = null,Object? videoUrl = freezed,Object? videoDurationSeconds = freezed,}) {
   return _then(_SpaceDetail(
 summary: null == summary ? _self.summary : summary // ignore: cast_nullable_to_non_nullable
 as SpaceSummary,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
@@ -1495,7 +1499,9 @@ as String?,openingHours: null == openingHours ? _self._openingHours : openingHou
 as List<OpeningSlot>,openingSummary: freezed == openingSummary ? _self.openingSummary : openingSummary // ignore: cast_nullable_to_non_nullable
 as String?,services: null == services ? _self._services : services // ignore: cast_nullable_to_non_nullable
 as List<CatalogService>,shareUrl: null == shareUrl ? _self.shareUrl : shareUrl // ignore: cast_nullable_to_non_nullable
-as String,
+as String,videoUrl: freezed == videoUrl ? _self.videoUrl : videoUrl // ignore: cast_nullable_to_non_nullable
+as String?,videoDurationSeconds: freezed == videoDurationSeconds ? _self.videoDurationSeconds : videoDurationSeconds // ignore: cast_nullable_to_non_nullable
+as int?,
   ));
 }
 

@@ -161,6 +161,8 @@ def _detail_data(a: Announcement, refs: _Refs, now: datetime) -> dict:
             "phone": space.phone,
             "whatsapp": space.whatsapp,
             "share_url": share_url(a.slug),
+            "video_url": a.video_url,
+            "video_duration_seconds": a.video_duration_seconds,
         }
     )
     return data
@@ -407,6 +409,8 @@ async def create_announcement(
         type=data.type,
         description=data.description,
         image_url=data.image_url,
+        video_url=data.video_url,
+        video_duration_seconds=data.video_duration_seconds,
         starts_at=data.starts_at,
         ends_at=data.ends_at,
         is_free=data.is_free,

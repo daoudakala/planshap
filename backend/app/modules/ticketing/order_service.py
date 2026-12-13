@@ -23,7 +23,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
-from app.core.enums import OrderStatus, TicketStatus ;
+from app.core.enums import OrderStatus, TicketStatus
 from app.core.exceptions import (
     BadRequestError,
     BusinessRuleError,

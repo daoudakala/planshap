@@ -136,6 +136,8 @@ _SpaceDetail _$SpaceDetailFromJson(Map<String, dynamic> json) => _SpaceDetail(
           .toList() ??
       const <CatalogService>[],
   shareUrl: json['share_url'] as String,
+  videoUrl: json['video_url'] as String?,
+  videoDurationSeconds: (json['video_duration_seconds'] as num?)?.toInt(),
 );
 
 Map<String, dynamic> _$SpaceDetailToJson(_SpaceDetail instance) =>
@@ -153,6 +155,8 @@ Map<String, dynamic> _$SpaceDetailToJson(_SpaceDetail instance) =>
       'opening_summary': instance.openingSummary,
       'services': instance.services.map((e) => e.toJson()).toList(),
       'share_url': instance.shareUrl,
+      'video_url': instance.videoUrl,
+      'video_duration_seconds': instance.videoDurationSeconds,
     };
 
 _SpaceBusiness _$SpaceBusinessFromJson(Map<String, dynamic> json) =>

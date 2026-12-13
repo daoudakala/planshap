@@ -2362,4 +2362,908 @@ $TicketEventCopyWith<$Res> get event {
 }
 }
 
+
+/// @nodoc
+mixin _$TicketTypeBusiness {
+
+ String get id; String get eventId; String get name; String? get description; int get price; int get quantity; int get soldCount; int get reservedCount;/// Places encore disponibles (quantité − vendus − réservés).
+ int get available;@JsonKey(unknownEnumValue: TicketAvailability.unknown) TicketAvailability get availability; DateTime? get salesStartAt; DateTime? get salesEndAt; int get maxPerOrder; bool get requiresAttendeeName; int get sortOrder; bool get isActive; DateTime get createdAt;
+/// Create a copy of TicketTypeBusiness
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TicketTypeBusinessCopyWith<TicketTypeBusiness> get copyWith => _$TicketTypeBusinessCopyWithImpl<TicketTypeBusiness>(this as TicketTypeBusiness, _$identity);
+
+  /// Serializes this TicketTypeBusiness to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TicketTypeBusiness&&(identical(other.id, id) || other.id == id)&&(identical(other.eventId, eventId) || other.eventId == eventId)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.price, price) || other.price == price)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.soldCount, soldCount) || other.soldCount == soldCount)&&(identical(other.reservedCount, reservedCount) || other.reservedCount == reservedCount)&&(identical(other.available, available) || other.available == available)&&(identical(other.availability, availability) || other.availability == availability)&&(identical(other.salesStartAt, salesStartAt) || other.salesStartAt == salesStartAt)&&(identical(other.salesEndAt, salesEndAt) || other.salesEndAt == salesEndAt)&&(identical(other.maxPerOrder, maxPerOrder) || other.maxPerOrder == maxPerOrder)&&(identical(other.requiresAttendeeName, requiresAttendeeName) || other.requiresAttendeeName == requiresAttendeeName)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,eventId,name,description,price,quantity,soldCount,reservedCount,available,availability,salesStartAt,salesEndAt,maxPerOrder,requiresAttendeeName,sortOrder,isActive,createdAt);
+
+@override
+String toString() {
+  return 'TicketTypeBusiness(id: $id, eventId: $eventId, name: $name, description: $description, price: $price, quantity: $quantity, soldCount: $soldCount, reservedCount: $reservedCount, available: $available, availability: $availability, salesStartAt: $salesStartAt, salesEndAt: $salesEndAt, maxPerOrder: $maxPerOrder, requiresAttendeeName: $requiresAttendeeName, sortOrder: $sortOrder, isActive: $isActive, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TicketTypeBusinessCopyWith<$Res>  {
+  factory $TicketTypeBusinessCopyWith(TicketTypeBusiness value, $Res Function(TicketTypeBusiness) _then) = _$TicketTypeBusinessCopyWithImpl;
+@useResult
+$Res call({
+ String id, String eventId, String name, String? description, int price, int quantity, int soldCount, int reservedCount, int available,@JsonKey(unknownEnumValue: TicketAvailability.unknown) TicketAvailability availability, DateTime? salesStartAt, DateTime? salesEndAt, int maxPerOrder, bool requiresAttendeeName, int sortOrder, bool isActive, DateTime createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$TicketTypeBusinessCopyWithImpl<$Res>
+    implements $TicketTypeBusinessCopyWith<$Res> {
+  _$TicketTypeBusinessCopyWithImpl(this._self, this._then);
+
+  final TicketTypeBusiness _self;
+  final $Res Function(TicketTypeBusiness) _then;
+
+/// Create a copy of TicketTypeBusiness
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? eventId = null,Object? name = null,Object? description = freezed,Object? price = null,Object? quantity = null,Object? soldCount = null,Object? reservedCount = null,Object? available = null,Object? availability = null,Object? salesStartAt = freezed,Object? salesEndAt = freezed,Object? maxPerOrder = null,Object? requiresAttendeeName = null,Object? sortOrder = null,Object? isActive = null,Object? createdAt = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,eventId: null == eventId ? _self.eventId : eventId // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as int,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as int,soldCount: null == soldCount ? _self.soldCount : soldCount // ignore: cast_nullable_to_non_nullable
+as int,reservedCount: null == reservedCount ? _self.reservedCount : reservedCount // ignore: cast_nullable_to_non_nullable
+as int,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
+as int,availability: null == availability ? _self.availability : availability // ignore: cast_nullable_to_non_nullable
+as TicketAvailability,salesStartAt: freezed == salesStartAt ? _self.salesStartAt : salesStartAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,salesEndAt: freezed == salesEndAt ? _self.salesEndAt : salesEndAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,maxPerOrder: null == maxPerOrder ? _self.maxPerOrder : maxPerOrder // ignore: cast_nullable_to_non_nullable
+as int,requiresAttendeeName: null == requiresAttendeeName ? _self.requiresAttendeeName : requiresAttendeeName // ignore: cast_nullable_to_non_nullable
+as bool,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as int,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [TicketTypeBusiness].
+extension TicketTypeBusinessPatterns on TicketTypeBusiness {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TicketTypeBusiness value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TicketTypeBusiness() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TicketTypeBusiness value)  $default,){
+final _that = this;
+switch (_that) {
+case _TicketTypeBusiness():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TicketTypeBusiness value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TicketTypeBusiness() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String eventId,  String name,  String? description,  int price,  int quantity,  int soldCount,  int reservedCount,  int available, @JsonKey(unknownEnumValue: TicketAvailability.unknown)  TicketAvailability availability,  DateTime? salesStartAt,  DateTime? salesEndAt,  int maxPerOrder,  bool requiresAttendeeName,  int sortOrder,  bool isActive,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TicketTypeBusiness() when $default != null:
+return $default(_that.id,_that.eventId,_that.name,_that.description,_that.price,_that.quantity,_that.soldCount,_that.reservedCount,_that.available,_that.availability,_that.salesStartAt,_that.salesEndAt,_that.maxPerOrder,_that.requiresAttendeeName,_that.sortOrder,_that.isActive,_that.createdAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String eventId,  String name,  String? description,  int price,  int quantity,  int soldCount,  int reservedCount,  int available, @JsonKey(unknownEnumValue: TicketAvailability.unknown)  TicketAvailability availability,  DateTime? salesStartAt,  DateTime? salesEndAt,  int maxPerOrder,  bool requiresAttendeeName,  int sortOrder,  bool isActive,  DateTime createdAt)  $default,) {final _that = this;
+switch (_that) {
+case _TicketTypeBusiness():
+return $default(_that.id,_that.eventId,_that.name,_that.description,_that.price,_that.quantity,_that.soldCount,_that.reservedCount,_that.available,_that.availability,_that.salesStartAt,_that.salesEndAt,_that.maxPerOrder,_that.requiresAttendeeName,_that.sortOrder,_that.isActive,_that.createdAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String eventId,  String name,  String? description,  int price,  int quantity,  int soldCount,  int reservedCount,  int available, @JsonKey(unknownEnumValue: TicketAvailability.unknown)  TicketAvailability availability,  DateTime? salesStartAt,  DateTime? salesEndAt,  int maxPerOrder,  bool requiresAttendeeName,  int sortOrder,  bool isActive,  DateTime createdAt)?  $default,) {final _that = this;
+switch (_that) {
+case _TicketTypeBusiness() when $default != null:
+return $default(_that.id,_that.eventId,_that.name,_that.description,_that.price,_that.quantity,_that.soldCount,_that.reservedCount,_that.available,_that.availability,_that.salesStartAt,_that.salesEndAt,_that.maxPerOrder,_that.requiresAttendeeName,_that.sortOrder,_that.isActive,_that.createdAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _TicketTypeBusiness extends TicketTypeBusiness {
+  const _TicketTypeBusiness({required this.id, required this.eventId, required this.name, this.description, required this.price, required this.quantity, this.soldCount = 0, this.reservedCount = 0, this.available = 0, @JsonKey(unknownEnumValue: TicketAvailability.unknown) this.availability = TicketAvailability.unknown, this.salesStartAt, this.salesEndAt, this.maxPerOrder = 10, this.requiresAttendeeName = false, this.sortOrder = 0, this.isActive = true, required this.createdAt}): super._();
+  factory _TicketTypeBusiness.fromJson(Map<String, dynamic> json) => _$TicketTypeBusinessFromJson(json);
+
+@override final  String id;
+@override final  String eventId;
+@override final  String name;
+@override final  String? description;
+@override final  int price;
+@override final  int quantity;
+@override@JsonKey() final  int soldCount;
+@override@JsonKey() final  int reservedCount;
+/// Places encore disponibles (quantité − vendus − réservés).
+@override@JsonKey() final  int available;
+@override@JsonKey(unknownEnumValue: TicketAvailability.unknown) final  TicketAvailability availability;
+@override final  DateTime? salesStartAt;
+@override final  DateTime? salesEndAt;
+@override@JsonKey() final  int maxPerOrder;
+@override@JsonKey() final  bool requiresAttendeeName;
+@override@JsonKey() final  int sortOrder;
+@override@JsonKey() final  bool isActive;
+@override final  DateTime createdAt;
+
+/// Create a copy of TicketTypeBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TicketTypeBusinessCopyWith<_TicketTypeBusiness> get copyWith => __$TicketTypeBusinessCopyWithImpl<_TicketTypeBusiness>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TicketTypeBusinessToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TicketTypeBusiness&&(identical(other.id, id) || other.id == id)&&(identical(other.eventId, eventId) || other.eventId == eventId)&&(identical(other.name, name) || other.name == name)&&(identical(other.description, description) || other.description == description)&&(identical(other.price, price) || other.price == price)&&(identical(other.quantity, quantity) || other.quantity == quantity)&&(identical(other.soldCount, soldCount) || other.soldCount == soldCount)&&(identical(other.reservedCount, reservedCount) || other.reservedCount == reservedCount)&&(identical(other.available, available) || other.available == available)&&(identical(other.availability, availability) || other.availability == availability)&&(identical(other.salesStartAt, salesStartAt) || other.salesStartAt == salesStartAt)&&(identical(other.salesEndAt, salesEndAt) || other.salesEndAt == salesEndAt)&&(identical(other.maxPerOrder, maxPerOrder) || other.maxPerOrder == maxPerOrder)&&(identical(other.requiresAttendeeName, requiresAttendeeName) || other.requiresAttendeeName == requiresAttendeeName)&&(identical(other.sortOrder, sortOrder) || other.sortOrder == sortOrder)&&(identical(other.isActive, isActive) || other.isActive == isActive)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,eventId,name,description,price,quantity,soldCount,reservedCount,available,availability,salesStartAt,salesEndAt,maxPerOrder,requiresAttendeeName,sortOrder,isActive,createdAt);
+
+@override
+String toString() {
+  return 'TicketTypeBusiness(id: $id, eventId: $eventId, name: $name, description: $description, price: $price, quantity: $quantity, soldCount: $soldCount, reservedCount: $reservedCount, available: $available, availability: $availability, salesStartAt: $salesStartAt, salesEndAt: $salesEndAt, maxPerOrder: $maxPerOrder, requiresAttendeeName: $requiresAttendeeName, sortOrder: $sortOrder, isActive: $isActive, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$TicketTypeBusinessCopyWith<$Res> implements $TicketTypeBusinessCopyWith<$Res> {
+  factory _$TicketTypeBusinessCopyWith(_TicketTypeBusiness value, $Res Function(_TicketTypeBusiness) _then) = __$TicketTypeBusinessCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String eventId, String name, String? description, int price, int quantity, int soldCount, int reservedCount, int available,@JsonKey(unknownEnumValue: TicketAvailability.unknown) TicketAvailability availability, DateTime? salesStartAt, DateTime? salesEndAt, int maxPerOrder, bool requiresAttendeeName, int sortOrder, bool isActive, DateTime createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$TicketTypeBusinessCopyWithImpl<$Res>
+    implements _$TicketTypeBusinessCopyWith<$Res> {
+  __$TicketTypeBusinessCopyWithImpl(this._self, this._then);
+
+  final _TicketTypeBusiness _self;
+  final $Res Function(_TicketTypeBusiness) _then;
+
+/// Create a copy of TicketTypeBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? eventId = null,Object? name = null,Object? description = freezed,Object? price = null,Object? quantity = null,Object? soldCount = null,Object? reservedCount = null,Object? available = null,Object? availability = null,Object? salesStartAt = freezed,Object? salesEndAt = freezed,Object? maxPerOrder = null,Object? requiresAttendeeName = null,Object? sortOrder = null,Object? isActive = null,Object? createdAt = null,}) {
+  return _then(_TicketTypeBusiness(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,eventId: null == eventId ? _self.eventId : eventId // ignore: cast_nullable_to_non_nullable
+as String,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
+as String,description: freezed == description ? _self.description : description // ignore: cast_nullable_to_non_nullable
+as String?,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as int,quantity: null == quantity ? _self.quantity : quantity // ignore: cast_nullable_to_non_nullable
+as int,soldCount: null == soldCount ? _self.soldCount : soldCount // ignore: cast_nullable_to_non_nullable
+as int,reservedCount: null == reservedCount ? _self.reservedCount : reservedCount // ignore: cast_nullable_to_non_nullable
+as int,available: null == available ? _self.available : available // ignore: cast_nullable_to_non_nullable
+as int,availability: null == availability ? _self.availability : availability // ignore: cast_nullable_to_non_nullable
+as TicketAvailability,salesStartAt: freezed == salesStartAt ? _self.salesStartAt : salesStartAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,salesEndAt: freezed == salesEndAt ? _self.salesEndAt : salesEndAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,maxPerOrder: null == maxPerOrder ? _self.maxPerOrder : maxPerOrder // ignore: cast_nullable_to_non_nullable
+as int,requiresAttendeeName: null == requiresAttendeeName ? _self.requiresAttendeeName : requiresAttendeeName // ignore: cast_nullable_to_non_nullable
+as bool,sortOrder: null == sortOrder ? _self.sortOrder : sortOrder // ignore: cast_nullable_to_non_nullable
+as int,isActive: null == isActive ? _self.isActive : isActive // ignore: cast_nullable_to_non_nullable
+as bool,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+
+}
+
+
+/// @nodoc
+mixin _$TicketOrderBusiness {
+
+@JsonKey(readValue: readSelf, includeToJson: false) TicketOrder get order; String get buyerName; String get buyerPhone; String? get buyerEmail;/// subtotal = commission + frais du prestataire + net organisateur.
+ int get commissionAmount; int get paymentFeeAmount; int get netAmount;
+/// Create a copy of TicketOrderBusiness
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TicketOrderBusinessCopyWith<TicketOrderBusiness> get copyWith => _$TicketOrderBusinessCopyWithImpl<TicketOrderBusiness>(this as TicketOrderBusiness, _$identity);
+
+  /// Serializes this TicketOrderBusiness to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TicketOrderBusiness&&(identical(other.order, order) || other.order == order)&&(identical(other.buyerName, buyerName) || other.buyerName == buyerName)&&(identical(other.buyerPhone, buyerPhone) || other.buyerPhone == buyerPhone)&&(identical(other.buyerEmail, buyerEmail) || other.buyerEmail == buyerEmail)&&(identical(other.commissionAmount, commissionAmount) || other.commissionAmount == commissionAmount)&&(identical(other.paymentFeeAmount, paymentFeeAmount) || other.paymentFeeAmount == paymentFeeAmount)&&(identical(other.netAmount, netAmount) || other.netAmount == netAmount));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,order,buyerName,buyerPhone,buyerEmail,commissionAmount,paymentFeeAmount,netAmount);
+
+@override
+String toString() {
+  return 'TicketOrderBusiness(order: $order, buyerName: $buyerName, buyerPhone: $buyerPhone, buyerEmail: $buyerEmail, commissionAmount: $commissionAmount, paymentFeeAmount: $paymentFeeAmount, netAmount: $netAmount)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TicketOrderBusinessCopyWith<$Res>  {
+  factory $TicketOrderBusinessCopyWith(TicketOrderBusiness value, $Res Function(TicketOrderBusiness) _then) = _$TicketOrderBusinessCopyWithImpl;
+@useResult
+$Res call({
+@JsonKey(readValue: readSelf, includeToJson: false) TicketOrder order, String buyerName, String buyerPhone, String? buyerEmail, int commissionAmount, int paymentFeeAmount, int netAmount
+});
+
+
+$TicketOrderCopyWith<$Res> get order;
+
+}
+/// @nodoc
+class _$TicketOrderBusinessCopyWithImpl<$Res>
+    implements $TicketOrderBusinessCopyWith<$Res> {
+  _$TicketOrderBusinessCopyWithImpl(this._self, this._then);
+
+  final TicketOrderBusiness _self;
+  final $Res Function(TicketOrderBusiness) _then;
+
+/// Create a copy of TicketOrderBusiness
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? order = null,Object? buyerName = null,Object? buyerPhone = null,Object? buyerEmail = freezed,Object? commissionAmount = null,Object? paymentFeeAmount = null,Object? netAmount = null,}) {
+  return _then(_self.copyWith(
+order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
+as TicketOrder,buyerName: null == buyerName ? _self.buyerName : buyerName // ignore: cast_nullable_to_non_nullable
+as String,buyerPhone: null == buyerPhone ? _self.buyerPhone : buyerPhone // ignore: cast_nullable_to_non_nullable
+as String,buyerEmail: freezed == buyerEmail ? _self.buyerEmail : buyerEmail // ignore: cast_nullable_to_non_nullable
+as String?,commissionAmount: null == commissionAmount ? _self.commissionAmount : commissionAmount // ignore: cast_nullable_to_non_nullable
+as int,paymentFeeAmount: null == paymentFeeAmount ? _self.paymentFeeAmount : paymentFeeAmount // ignore: cast_nullable_to_non_nullable
+as int,netAmount: null == netAmount ? _self.netAmount : netAmount // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+/// Create a copy of TicketOrderBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TicketOrderCopyWith<$Res> get order {
+  
+  return $TicketOrderCopyWith<$Res>(_self.order, (value) {
+    return _then(_self.copyWith(order: value));
+  });
+}
+}
+
+
+/// Adds pattern-matching-related methods to [TicketOrderBusiness].
+extension TicketOrderBusinessPatterns on TicketOrderBusiness {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TicketOrderBusiness value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TicketOrderBusiness() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TicketOrderBusiness value)  $default,){
+final _that = this;
+switch (_that) {
+case _TicketOrderBusiness():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TicketOrderBusiness value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TicketOrderBusiness() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  TicketOrder order,  String buyerName,  String buyerPhone,  String? buyerEmail,  int commissionAmount,  int paymentFeeAmount,  int netAmount)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TicketOrderBusiness() when $default != null:
+return $default(_that.order,_that.buyerName,_that.buyerPhone,_that.buyerEmail,_that.commissionAmount,_that.paymentFeeAmount,_that.netAmount);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function(@JsonKey(readValue: readSelf, includeToJson: false)  TicketOrder order,  String buyerName,  String buyerPhone,  String? buyerEmail,  int commissionAmount,  int paymentFeeAmount,  int netAmount)  $default,) {final _that = this;
+switch (_that) {
+case _TicketOrderBusiness():
+return $default(_that.order,_that.buyerName,_that.buyerPhone,_that.buyerEmail,_that.commissionAmount,_that.paymentFeeAmount,_that.netAmount);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function(@JsonKey(readValue: readSelf, includeToJson: false)  TicketOrder order,  String buyerName,  String buyerPhone,  String? buyerEmail,  int commissionAmount,  int paymentFeeAmount,  int netAmount)?  $default,) {final _that = this;
+switch (_that) {
+case _TicketOrderBusiness() when $default != null:
+return $default(_that.order,_that.buyerName,_that.buyerPhone,_that.buyerEmail,_that.commissionAmount,_that.paymentFeeAmount,_that.netAmount);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _TicketOrderBusiness extends TicketOrderBusiness {
+  const _TicketOrderBusiness({@JsonKey(readValue: readSelf, includeToJson: false) required this.order, required this.buyerName, required this.buyerPhone, this.buyerEmail, this.commissionAmount = 0, this.paymentFeeAmount = 0, this.netAmount = 0}): super._();
+  factory _TicketOrderBusiness.fromJson(Map<String, dynamic> json) => _$TicketOrderBusinessFromJson(json);
+
+@override@JsonKey(readValue: readSelf, includeToJson: false) final  TicketOrder order;
+@override final  String buyerName;
+@override final  String buyerPhone;
+@override final  String? buyerEmail;
+/// subtotal = commission + frais du prestataire + net organisateur.
+@override@JsonKey() final  int commissionAmount;
+@override@JsonKey() final  int paymentFeeAmount;
+@override@JsonKey() final  int netAmount;
+
+/// Create a copy of TicketOrderBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TicketOrderBusinessCopyWith<_TicketOrderBusiness> get copyWith => __$TicketOrderBusinessCopyWithImpl<_TicketOrderBusiness>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TicketOrderBusinessToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TicketOrderBusiness&&(identical(other.order, order) || other.order == order)&&(identical(other.buyerName, buyerName) || other.buyerName == buyerName)&&(identical(other.buyerPhone, buyerPhone) || other.buyerPhone == buyerPhone)&&(identical(other.buyerEmail, buyerEmail) || other.buyerEmail == buyerEmail)&&(identical(other.commissionAmount, commissionAmount) || other.commissionAmount == commissionAmount)&&(identical(other.paymentFeeAmount, paymentFeeAmount) || other.paymentFeeAmount == paymentFeeAmount)&&(identical(other.netAmount, netAmount) || other.netAmount == netAmount));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,order,buyerName,buyerPhone,buyerEmail,commissionAmount,paymentFeeAmount,netAmount);
+
+@override
+String toString() {
+  return 'TicketOrderBusiness(order: $order, buyerName: $buyerName, buyerPhone: $buyerPhone, buyerEmail: $buyerEmail, commissionAmount: $commissionAmount, paymentFeeAmount: $paymentFeeAmount, netAmount: $netAmount)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$TicketOrderBusinessCopyWith<$Res> implements $TicketOrderBusinessCopyWith<$Res> {
+  factory _$TicketOrderBusinessCopyWith(_TicketOrderBusiness value, $Res Function(_TicketOrderBusiness) _then) = __$TicketOrderBusinessCopyWithImpl;
+@override @useResult
+$Res call({
+@JsonKey(readValue: readSelf, includeToJson: false) TicketOrder order, String buyerName, String buyerPhone, String? buyerEmail, int commissionAmount, int paymentFeeAmount, int netAmount
+});
+
+
+@override $TicketOrderCopyWith<$Res> get order;
+
+}
+/// @nodoc
+class __$TicketOrderBusinessCopyWithImpl<$Res>
+    implements _$TicketOrderBusinessCopyWith<$Res> {
+  __$TicketOrderBusinessCopyWithImpl(this._self, this._then);
+
+  final _TicketOrderBusiness _self;
+  final $Res Function(_TicketOrderBusiness) _then;
+
+/// Create a copy of TicketOrderBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? order = null,Object? buyerName = null,Object? buyerPhone = null,Object? buyerEmail = freezed,Object? commissionAmount = null,Object? paymentFeeAmount = null,Object? netAmount = null,}) {
+  return _then(_TicketOrderBusiness(
+order: null == order ? _self.order : order // ignore: cast_nullable_to_non_nullable
+as TicketOrder,buyerName: null == buyerName ? _self.buyerName : buyerName // ignore: cast_nullable_to_non_nullable
+as String,buyerPhone: null == buyerPhone ? _self.buyerPhone : buyerPhone // ignore: cast_nullable_to_non_nullable
+as String,buyerEmail: freezed == buyerEmail ? _self.buyerEmail : buyerEmail // ignore: cast_nullable_to_non_nullable
+as String?,commissionAmount: null == commissionAmount ? _self.commissionAmount : commissionAmount // ignore: cast_nullable_to_non_nullable
+as int,paymentFeeAmount: null == paymentFeeAmount ? _self.paymentFeeAmount : paymentFeeAmount // ignore: cast_nullable_to_non_nullable
+as int,netAmount: null == netAmount ? _self.netAmount : netAmount // ignore: cast_nullable_to_non_nullable
+as int,
+  ));
+}
+
+/// Create a copy of TicketOrderBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override
+@pragma('vm:prefer-inline')
+$TicketOrderCopyWith<$Res> get order {
+  
+  return $TicketOrderCopyWith<$Res>(_self.order, (value) {
+    return _then(_self.copyWith(order: value));
+  });
+}
+}
+
+
+/// @nodoc
+mixin _$TicketBusiness {
+
+ String get id; String get code;@JsonKey(unknownEnumValue: TicketStatus.unknown) TicketStatus get status; String get ticketTypeName; int get price; String? get attendeeName; String get buyerName; String get orderReference; DateTime? get usedAt; DateTime get createdAt;
+/// Create a copy of TicketBusiness
+/// with the given fields replaced by the non-null parameter values.
+@JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+$TicketBusinessCopyWith<TicketBusiness> get copyWith => _$TicketBusinessCopyWithImpl<TicketBusiness>(this as TicketBusiness, _$identity);
+
+  /// Serializes this TicketBusiness to a JSON map.
+  Map<String, dynamic> toJson();
+
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is TicketBusiness&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.status, status) || other.status == status)&&(identical(other.ticketTypeName, ticketTypeName) || other.ticketTypeName == ticketTypeName)&&(identical(other.price, price) || other.price == price)&&(identical(other.attendeeName, attendeeName) || other.attendeeName == attendeeName)&&(identical(other.buyerName, buyerName) || other.buyerName == buyerName)&&(identical(other.orderReference, orderReference) || other.orderReference == orderReference)&&(identical(other.usedAt, usedAt) || other.usedAt == usedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,code,status,ticketTypeName,price,attendeeName,buyerName,orderReference,usedAt,createdAt);
+
+@override
+String toString() {
+  return 'TicketBusiness(id: $id, code: $code, status: $status, ticketTypeName: $ticketTypeName, price: $price, attendeeName: $attendeeName, buyerName: $buyerName, orderReference: $orderReference, usedAt: $usedAt, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class $TicketBusinessCopyWith<$Res>  {
+  factory $TicketBusinessCopyWith(TicketBusiness value, $Res Function(TicketBusiness) _then) = _$TicketBusinessCopyWithImpl;
+@useResult
+$Res call({
+ String id, String code,@JsonKey(unknownEnumValue: TicketStatus.unknown) TicketStatus status, String ticketTypeName, int price, String? attendeeName, String buyerName, String orderReference, DateTime? usedAt, DateTime createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class _$TicketBusinessCopyWithImpl<$Res>
+    implements $TicketBusinessCopyWith<$Res> {
+  _$TicketBusinessCopyWithImpl(this._self, this._then);
+
+  final TicketBusiness _self;
+  final $Res Function(TicketBusiness) _then;
+
+/// Create a copy of TicketBusiness
+/// with the given fields replaced by the non-null parameter values.
+@pragma('vm:prefer-inline') @override $Res call({Object? id = null,Object? code = null,Object? status = null,Object? ticketTypeName = null,Object? price = null,Object? attendeeName = freezed,Object? buyerName = null,Object? orderReference = null,Object? usedAt = freezed,Object? createdAt = null,}) {
+  return _then(_self.copyWith(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as TicketStatus,ticketTypeName: null == ticketTypeName ? _self.ticketTypeName : ticketTypeName // ignore: cast_nullable_to_non_nullable
+as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as int,attendeeName: freezed == attendeeName ? _self.attendeeName : attendeeName // ignore: cast_nullable_to_non_nullable
+as String?,buyerName: null == buyerName ? _self.buyerName : buyerName // ignore: cast_nullable_to_non_nullable
+as String,orderReference: null == orderReference ? _self.orderReference : orderReference // ignore: cast_nullable_to_non_nullable
+as String,usedAt: freezed == usedAt ? _self.usedAt : usedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+}
+
+
+/// Adds pattern-matching-related methods to [TicketBusiness].
+extension TicketBusinessPatterns on TicketBusiness {
+/// A variant of `map` that fallback to returning `orElse`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeMap<TResult extends Object?>(TResult Function( _TicketBusiness value)?  $default,{required TResult orElse(),}){
+final _that = this;
+switch (_that) {
+case _TicketBusiness() when $default != null:
+return $default(_that);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// Callbacks receives the raw object, upcasted.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case final Subclass2 value:
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult map<TResult extends Object?>(TResult Function( _TicketBusiness value)  $default,){
+final _that = this;
+switch (_that) {
+case _TicketBusiness():
+return $default(_that);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `map` that fallback to returning `null`.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case final Subclass value:
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? mapOrNull<TResult extends Object?>(TResult? Function( _TicketBusiness value)?  $default,){
+final _that = this;
+switch (_that) {
+case _TicketBusiness() when $default != null:
+return $default(_that);case _:
+  return null;
+
+}
+}
+/// A variant of `when` that fallback to an `orElse` callback.
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return orElse();
+/// }
+/// ```
+
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String id,  String code, @JsonKey(unknownEnumValue: TicketStatus.unknown)  TicketStatus status,  String ticketTypeName,  int price,  String? attendeeName,  String buyerName,  String orderReference,  DateTime? usedAt,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+switch (_that) {
+case _TicketBusiness() when $default != null:
+return $default(_that.id,_that.code,_that.status,_that.ticketTypeName,_that.price,_that.attendeeName,_that.buyerName,_that.orderReference,_that.usedAt,_that.createdAt);case _:
+  return orElse();
+
+}
+}
+/// A `switch`-like method, using callbacks.
+///
+/// As opposed to `map`, this offers destructuring.
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case Subclass2(:final field2):
+///     return ...;
+/// }
+/// ```
+
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String id,  String code, @JsonKey(unknownEnumValue: TicketStatus.unknown)  TicketStatus status,  String ticketTypeName,  int price,  String? attendeeName,  String buyerName,  String orderReference,  DateTime? usedAt,  DateTime createdAt)  $default,) {final _that = this;
+switch (_that) {
+case _TicketBusiness():
+return $default(_that.id,_that.code,_that.status,_that.ticketTypeName,_that.price,_that.attendeeName,_that.buyerName,_that.orderReference,_that.usedAt,_that.createdAt);case _:
+  throw StateError('Unexpected subclass');
+
+}
+}
+/// A variant of `when` that fallback to returning `null`
+///
+/// It is equivalent to doing:
+/// ```dart
+/// switch (sealedClass) {
+///   case Subclass(:final field):
+///     return ...;
+///   case _:
+///     return null;
+/// }
+/// ```
+
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String id,  String code, @JsonKey(unknownEnumValue: TicketStatus.unknown)  TicketStatus status,  String ticketTypeName,  int price,  String? attendeeName,  String buyerName,  String orderReference,  DateTime? usedAt,  DateTime createdAt)?  $default,) {final _that = this;
+switch (_that) {
+case _TicketBusiness() when $default != null:
+return $default(_that.id,_that.code,_that.status,_that.ticketTypeName,_that.price,_that.attendeeName,_that.buyerName,_that.orderReference,_that.usedAt,_that.createdAt);case _:
+  return null;
+
+}
+}
+
+}
+
+/// @nodoc
+@JsonSerializable()
+
+class _TicketBusiness implements TicketBusiness {
+  const _TicketBusiness({required this.id, required this.code, @JsonKey(unknownEnumValue: TicketStatus.unknown) required this.status, required this.ticketTypeName, required this.price, this.attendeeName, required this.buyerName, required this.orderReference, this.usedAt, required this.createdAt});
+  factory _TicketBusiness.fromJson(Map<String, dynamic> json) => _$TicketBusinessFromJson(json);
+
+@override final  String id;
+@override final  String code;
+@override@JsonKey(unknownEnumValue: TicketStatus.unknown) final  TicketStatus status;
+@override final  String ticketTypeName;
+@override final  int price;
+@override final  String? attendeeName;
+@override final  String buyerName;
+@override final  String orderReference;
+@override final  DateTime? usedAt;
+@override final  DateTime createdAt;
+
+/// Create a copy of TicketBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @JsonKey(includeFromJson: false, includeToJson: false)
+@pragma('vm:prefer-inline')
+_$TicketBusinessCopyWith<_TicketBusiness> get copyWith => __$TicketBusinessCopyWithImpl<_TicketBusiness>(this, _$identity);
+
+@override
+Map<String, dynamic> toJson() {
+  return _$TicketBusinessToJson(this, );
+}
+
+@override
+bool operator ==(Object other) {
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is _TicketBusiness&&(identical(other.id, id) || other.id == id)&&(identical(other.code, code) || other.code == code)&&(identical(other.status, status) || other.status == status)&&(identical(other.ticketTypeName, ticketTypeName) || other.ticketTypeName == ticketTypeName)&&(identical(other.price, price) || other.price == price)&&(identical(other.attendeeName, attendeeName) || other.attendeeName == attendeeName)&&(identical(other.buyerName, buyerName) || other.buyerName == buyerName)&&(identical(other.orderReference, orderReference) || other.orderReference == orderReference)&&(identical(other.usedAt, usedAt) || other.usedAt == usedAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+}
+
+@JsonKey(includeFromJson: false, includeToJson: false)
+@override
+int get hashCode => Object.hash(runtimeType,id,code,status,ticketTypeName,price,attendeeName,buyerName,orderReference,usedAt,createdAt);
+
+@override
+String toString() {
+  return 'TicketBusiness(id: $id, code: $code, status: $status, ticketTypeName: $ticketTypeName, price: $price, attendeeName: $attendeeName, buyerName: $buyerName, orderReference: $orderReference, usedAt: $usedAt, createdAt: $createdAt)';
+}
+
+
+}
+
+/// @nodoc
+abstract mixin class _$TicketBusinessCopyWith<$Res> implements $TicketBusinessCopyWith<$Res> {
+  factory _$TicketBusinessCopyWith(_TicketBusiness value, $Res Function(_TicketBusiness) _then) = __$TicketBusinessCopyWithImpl;
+@override @useResult
+$Res call({
+ String id, String code,@JsonKey(unknownEnumValue: TicketStatus.unknown) TicketStatus status, String ticketTypeName, int price, String? attendeeName, String buyerName, String orderReference, DateTime? usedAt, DateTime createdAt
+});
+
+
+
+
+}
+/// @nodoc
+class __$TicketBusinessCopyWithImpl<$Res>
+    implements _$TicketBusinessCopyWith<$Res> {
+  __$TicketBusinessCopyWithImpl(this._self, this._then);
+
+  final _TicketBusiness _self;
+  final $Res Function(_TicketBusiness) _then;
+
+/// Create a copy of TicketBusiness
+/// with the given fields replaced by the non-null parameter values.
+@override @pragma('vm:prefer-inline') $Res call({Object? id = null,Object? code = null,Object? status = null,Object? ticketTypeName = null,Object? price = null,Object? attendeeName = freezed,Object? buyerName = null,Object? orderReference = null,Object? usedAt = freezed,Object? createdAt = null,}) {
+  return _then(_TicketBusiness(
+id: null == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
+as String,code: null == code ? _self.code : code // ignore: cast_nullable_to_non_nullable
+as String,status: null == status ? _self.status : status // ignore: cast_nullable_to_non_nullable
+as TicketStatus,ticketTypeName: null == ticketTypeName ? _self.ticketTypeName : ticketTypeName // ignore: cast_nullable_to_non_nullable
+as String,price: null == price ? _self.price : price // ignore: cast_nullable_to_non_nullable
+as int,attendeeName: freezed == attendeeName ? _self.attendeeName : attendeeName // ignore: cast_nullable_to_non_nullable
+as String?,buyerName: null == buyerName ? _self.buyerName : buyerName // ignore: cast_nullable_to_non_nullable
+as String,orderReference: null == orderReference ? _self.orderReference : orderReference // ignore: cast_nullable_to_non_nullable
+as String,usedAt: freezed == usedAt ? _self.usedAt : usedAt // ignore: cast_nullable_to_non_nullable
+as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
+as DateTime,
+  ));
+}
+
+
+}
+
 // dart format on
