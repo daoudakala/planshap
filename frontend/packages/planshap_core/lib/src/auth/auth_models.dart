@@ -25,7 +25,8 @@ enum AccountType {
 abstract class TokenPair with _$TokenPair {
   const factory TokenPair({
     required String accessToken,
-    required String refreshToken,
+    /// null pour le dashboard Web : refresh token en cookie HttpOnly posé par le backend.
+    String? refreshToken,
     @Default('bearer') String tokenType,
 
     /// Durée de validité de l'access token, en secondes.

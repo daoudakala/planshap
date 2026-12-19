@@ -1,3 +1,6 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'auth/auth_repository.dart';
@@ -12,9 +15,15 @@ final appConfigProvider = Provider<AppConfig>(
   (ref) => AppConfig.fromEnvironment(),
 );
 
-final tokenStorageProvider = Provider<TokenStorage>(
-  (ref) => SecureTokenStorage(),
-);
+/// Mobile : trousseau chiffré. Dashboard Web : cookie HttpOnly posé par le backend (rien en local ;
+/// l'ancien jeton stocké par le navigateur est effacé).
+final tokenStorageProvider = Provider<TokenStorage>((ref) {
+  if (kIsWeb) {
+    unawaited(forgetLegacyWebRefreshToken());
+    return const CookieTokenStorage();
+  }
+  return SecureTokenStorage();
+});
 
 final tokenManagerProvider = Provider<TokenManager>((ref) {
   // Client « nu » réservé à /auth/refresh : aucun intercepteur, donc aucune boucle de 401

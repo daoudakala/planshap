@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 
 import '../config/app_config.dart';
 import '../errors/api_exception.dart';
@@ -21,13 +22,23 @@ class ApiClient {
   /// passent uniquement par les méthodes ci-dessous.
   final Dio dio;
 
+  /// Dashboard Web : en-tête attendu par le backend pour le refresh token en cookie HttpOnly,
+  /// et cookies envoyés à l'API (autre sous-domaine : app.… → api.…).
+  static const webClientHeader = 'X-PlanShap-Client';
+
   static BaseOptions _options(AppConfig config) => BaseOptions(
     baseUrl: config.apiUrl,
     connectTimeout: const Duration(seconds: 10),
     receiveTimeout: const Duration(seconds: 20),
     responseType: ResponseType.json,
     listFormat: ListFormat.multi,
-    headers: const {'Accept': 'application/json', 'Accept-Language': 'fr'},
+    headers: {
+      'Accept': 'application/json',
+      'Accept-Language': 'fr',
+      if (kIsWeb) webClientHeader: 'web',
+    },
+    // Lu par l'adaptateur navigateur de dio ; sans effet hors Web
+    extra: {if (kIsWeb) 'withCredentials': true},
   );
 
   /// Pour les réponses sans contenu (204) : `parse: ApiClient.noContent`.

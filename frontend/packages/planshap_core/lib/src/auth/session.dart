@@ -156,7 +156,7 @@ class SessionController extends Notifier<SessionState> {
     try {
       if (everywhere) {
         await _auth.logoutAll();
-      } else if (refreshToken != null) {
+      } else if (refreshToken != null || _tokens.usesCookie) {
         await _auth.logout(refreshToken);
       }
     } on ApiException {

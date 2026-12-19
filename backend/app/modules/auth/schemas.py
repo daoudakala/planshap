@@ -48,7 +48,8 @@ class ChangePasswordRequest(BaseModel):
 
 class TokenPair(BaseModel):
     access_token: str
-    refresh_token: str
+    # null pour le dashboard Web (en-tête X-PlanShap-Client: web) : refresh token en cookie HttpOnly
+    refresh_token: str | None
     token_type: str = "bearer"
     expires_in: int  # secondes de validité de l'access token
     user: UserOut

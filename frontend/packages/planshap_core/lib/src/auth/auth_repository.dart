@@ -57,10 +57,10 @@ class AuthRepository {
     parse: _tokenPair,
   );
 
-  /// Révoque ce refresh token côté serveur.
-  Future<void> logout(String refreshToken) => _api.post(
+  /// Révoque ce refresh token côté serveur (null : mode cookie, le backend lit et efface le cookie).
+  Future<void> logout(String? refreshToken) => _api.post(
     '/auth/logout',
-    body: {'refresh_token': refreshToken},
+    body: refreshToken == null ? null : {'refresh_token': refreshToken},
     parse: ApiClient.noContent,
   );
 
@@ -80,12 +80,13 @@ class AuthRepository {
   Future<Me> me() => _api.get('/me', parse: (data) => Me.fromJson(_json(data)));
 
   /// /auth/refresh avec un client SANS intercepteur d'authentification (pas de boucle de 401).
+  /// [refreshToken] null : mode cookie (corps vide, cookie envoyé par le navigateur).
   static Future<TokenPair> refreshWith(
     ApiClient bareClient,
-    String refreshToken,
+    String? refreshToken,
   ) => bareClient.post(
     '/auth/refresh',
-    body: {'refresh_token': refreshToken},
+    body: refreshToken == null ? null : {'refresh_token': refreshToken},
     parse: _tokenPair,
   );
 }

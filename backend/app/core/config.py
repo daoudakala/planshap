@@ -44,6 +44,11 @@ class Settings(BaseSettings):
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 15
     REFRESH_TOKEN_EXPIRE_DAYS: int = 30
 
+    # --- Refresh token du dashboard Web (cookie HttpOnly ; les apps mobiles gardent le corps) ---
+    REFRESH_COOKIE_NAME: str = "planshap_refresh"
+    REFRESH_COOKIE_SECURE: bool = True      # les navigateurs l'acceptent aussi sur http://localhost
+    REFRESH_COOKIE_DOMAIN: str = ""         # vide = hôte de l'API seulement (recommandé)
+
     # --- Signature des QR codes ---
     QR_SIGNING_PRIVATE_KEY: str = ""
     QR_SIGNING_PUBLIC_KEY: str = ""
@@ -119,6 +124,10 @@ class Settings(BaseSettings):
             errors.append("DEBUG doit être à false")
         if self.PAYMENT_PROVIDER == "mock":
             errors.append("PAYMENT_PROVIDER ne peut pas être 'mock'")
+        if not self.REFRESH_COOKIE_SECURE:
+            errors.append("REFRESH_COOKIE_SECURE doit être à true")
+        if not self.cors_origins_list:
+            errors.append("CORS_ORIGINS doit lister l'adresse du dashboard Web")
 
         if errors:
             raise ValueError("Configuration de production invalide : " + " ; ".join(errors))
@@ -135,6 +144,11 @@ class Settings(BaseSettings):
     @property
     def google_client_ids_list(self) -> list[str]:
         return [c.strip() for c in self.GOOGLE_CLIENT_IDS.split(",") if c.strip()]
+
+    @property
+    def refresh_cookie_path(self) -> str:
+        """Le cookie ne part que vers les routes d'authentification."""
+        return f"{self.API_V1_PREFIX}/auth"
 
     @property
     def is_production(self) -> bool:

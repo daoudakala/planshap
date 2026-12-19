@@ -15,7 +15,8 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$TokenPair {
 
- String get accessToken; String get refreshToken; String get tokenType;/// Durée de validité de l'access token, en secondes.
+ String get accessToken;/// null pour le dashboard Web : refresh token en cookie HttpOnly posé par le backend.
+ String? get refreshToken; String get tokenType;/// Durée de validité de l'access token, en secondes.
  int get expiresIn; User get user;
 /// Create a copy of TokenPair
 /// with the given fields replaced by the non-null parameter values.
@@ -49,7 +50,7 @@ abstract mixin class $TokenPairCopyWith<$Res>  {
   factory $TokenPairCopyWith(TokenPair value, $Res Function(TokenPair) _then) = _$TokenPairCopyWithImpl;
 @useResult
 $Res call({
- String accessToken, String refreshToken, String tokenType, int expiresIn, User user
+ String accessToken, String? refreshToken, String tokenType, int expiresIn, User user
 });
 
 
@@ -66,11 +67,11 @@ class _$TokenPairCopyWithImpl<$Res>
 
 /// Create a copy of TokenPair
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? accessToken = null,Object? refreshToken = null,Object? tokenType = null,Object? expiresIn = null,Object? user = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? accessToken = null,Object? refreshToken = freezed,Object? tokenType = null,Object? expiresIn = null,Object? user = null,}) {
   return _then(_self.copyWith(
 accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
-as String,refreshToken: null == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
-as String,tokenType: null == tokenType ? _self.tokenType : tokenType // ignore: cast_nullable_to_non_nullable
+as String,refreshToken: freezed == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
+as String?,tokenType: null == tokenType ? _self.tokenType : tokenType // ignore: cast_nullable_to_non_nullable
 as String,expiresIn: null == expiresIn ? _self.expiresIn : expiresIn // ignore: cast_nullable_to_non_nullable
 as int,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as User,
@@ -167,7 +168,7 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accessToken,  String refreshToken,  String tokenType,  int expiresIn,  User user)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String accessToken,  String? refreshToken,  String tokenType,  int expiresIn,  User user)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _TokenPair() when $default != null:
 return $default(_that.accessToken,_that.refreshToken,_that.tokenType,_that.expiresIn,_that.user);case _:
@@ -188,7 +189,7 @@ return $default(_that.accessToken,_that.refreshToken,_that.tokenType,_that.expir
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accessToken,  String refreshToken,  String tokenType,  int expiresIn,  User user)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String accessToken,  String? refreshToken,  String tokenType,  int expiresIn,  User user)  $default,) {final _that = this;
 switch (_that) {
 case _TokenPair():
 return $default(_that.accessToken,_that.refreshToken,_that.tokenType,_that.expiresIn,_that.user);case _:
@@ -208,7 +209,7 @@ return $default(_that.accessToken,_that.refreshToken,_that.tokenType,_that.expir
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accessToken,  String refreshToken,  String tokenType,  int expiresIn,  User user)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String accessToken,  String? refreshToken,  String tokenType,  int expiresIn,  User user)?  $default,) {final _that = this;
 switch (_that) {
 case _TokenPair() when $default != null:
 return $default(_that.accessToken,_that.refreshToken,_that.tokenType,_that.expiresIn,_that.user);case _:
@@ -223,11 +224,12 @@ return $default(_that.accessToken,_that.refreshToken,_that.tokenType,_that.expir
 @JsonSerializable()
 
 class _TokenPair implements TokenPair {
-  const _TokenPair({required this.accessToken, required this.refreshToken, this.tokenType = 'bearer', required this.expiresIn, required this.user});
+  const _TokenPair({required this.accessToken, this.refreshToken, this.tokenType = 'bearer', required this.expiresIn, required this.user});
   factory _TokenPair.fromJson(Map<String, dynamic> json) => _$TokenPairFromJson(json);
 
 @override final  String accessToken;
-@override final  String refreshToken;
+/// null pour le dashboard Web : refresh token en cookie HttpOnly posé par le backend.
+@override final  String? refreshToken;
 @override@JsonKey() final  String tokenType;
 /// Durée de validité de l'access token, en secondes.
 @override final  int expiresIn;
@@ -266,7 +268,7 @@ abstract mixin class _$TokenPairCopyWith<$Res> implements $TokenPairCopyWith<$Re
   factory _$TokenPairCopyWith(_TokenPair value, $Res Function(_TokenPair) _then) = __$TokenPairCopyWithImpl;
 @override @useResult
 $Res call({
- String accessToken, String refreshToken, String tokenType, int expiresIn, User user
+ String accessToken, String? refreshToken, String tokenType, int expiresIn, User user
 });
 
 
@@ -283,11 +285,11 @@ class __$TokenPairCopyWithImpl<$Res>
 
 /// Create a copy of TokenPair
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? accessToken = null,Object? refreshToken = null,Object? tokenType = null,Object? expiresIn = null,Object? user = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? accessToken = null,Object? refreshToken = freezed,Object? tokenType = null,Object? expiresIn = null,Object? user = null,}) {
   return _then(_TokenPair(
 accessToken: null == accessToken ? _self.accessToken : accessToken // ignore: cast_nullable_to_non_nullable
-as String,refreshToken: null == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
-as String,tokenType: null == tokenType ? _self.tokenType : tokenType // ignore: cast_nullable_to_non_nullable
+as String,refreshToken: freezed == refreshToken ? _self.refreshToken : refreshToken // ignore: cast_nullable_to_non_nullable
+as String?,tokenType: null == tokenType ? _self.tokenType : tokenType // ignore: cast_nullable_to_non_nullable
 as String,expiresIn: null == expiresIn ? _self.expiresIn : expiresIn // ignore: cast_nullable_to_non_nullable
 as int,user: null == user ? _self.user : user // ignore: cast_nullable_to_non_nullable
 as User,

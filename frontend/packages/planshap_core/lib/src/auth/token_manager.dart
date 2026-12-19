@@ -16,7 +16,8 @@ enum SessionEvent {
 }
 
 /// Appel réseau /auth/refresh (client SANS intercepteur d'authentification).
-typedef TokenRefresher = Future<TokenPair> Function(String refreshToken);
+/// [refreshToken] null : mode cookie (dashboard Web), le navigateur envoie le cookie.
+typedef TokenRefresher = Future<TokenPair> Function(String? refreshToken);
 
 /// Détient l'access token (mémoire) et orchestre le rafraîchissement.
 ///
@@ -32,15 +33,24 @@ class TokenManager {
   String? _accessToken;
   Future<TokenPair?>? _inFlight;
 
+  /// Une session a été ouverte pendant ce lancement (mode cookie : distingue « pas de session »
+  /// au démarrage, silencieux, d'une session qui expire, signalée).
+  bool _opened = false;
+
   Stream<SessionEvent> get events => _events.stream;
   String? get accessToken => _accessToken;
 
   Future<String?> readRefreshToken() => _storage.readRefreshToken();
 
+  /// Refresh token en cookie HttpOnly (dashboard Web).
+  bool get usesCookie => _storage.usesCookie;
+
   /// Après login / register / google / refresh.
   Future<void> save(TokenPair pair) async {
     _accessToken = pair.accessToken;
-    await _storage.writeRefreshToken(pair.refreshToken);
+    _opened = true;
+    final refreshToken = pair.refreshToken;
+    if (refreshToken != null && !_storage.usesCookie) await _storage.writeRefreshToken(refreshToken);
   }
 
   /// Rafraîchit les tokens. Les appels simultanés partagent la même requête.
@@ -52,7 +62,8 @@ class TokenManager {
 
   Future<TokenPair?> _doRefresh() async {
     final refreshToken = await _storage.readRefreshToken();
-    if (refreshToken == null) return null;
+    // Mode cookie : on tente toujours, le navigateur envoie le cookie s'il existe
+    if (refreshToken == null && !_storage.usesCookie) return null;
 
     try {
       final pair = await _refresher(refreshToken);
@@ -63,8 +74,10 @@ class TokenManager {
       if (error.isSuspended) {
         await reportSuspended();
       } else {
+        // Mode cookie, aucune session ouverte : simple visiteur, pas d'alerte « session expirée »
+        final silent = _storage.usesCookie && !_opened;
         await clear();
-        _events.add(SessionEvent.expired);
+        if (!silent) _events.add(SessionEvent.expired);
       }
       return null;
     }
@@ -79,6 +92,7 @@ class TokenManager {
   /// Déconnexion locale (le refresh token est oublié).
   Future<void> clear() async {
     _accessToken = null;
+    _opened = false;
     await _storage.clear();
   }
 
